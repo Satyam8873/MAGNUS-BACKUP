@@ -43,12 +43,12 @@
 
 <p align="center">
   <a href="https://github.com/VD171/VD-Backup/releases">Releases</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/in-Home">Wiki</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/in-USER-GUIDE">Panduan pengguna</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/in-AI-AGENTS">Agen AI</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/in-ARCHITECTURE">Arsitektur</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/in-BINARIES">Biner bawaan</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/in-CHANGELOG">Changelog</a> ·
+  <a href="https://github.com/VD171/VD-Backup/wiki/id-Home">Wiki</a> ·
+  <a href="https://github.com/VD171/VD-Backup/wiki/id-USER-GUIDE">Panduan pengguna</a> ·
+  <a href="https://github.com/VD171/VD-Backup/wiki/id-AI-AGENTS">Agen AI</a> ·
+  <a href="https://github.com/VD171/VD-Backup/wiki/id-ARCHITECTURE">Arsitektur</a> ·
+  <a href="https://github.com/VD171/VD-Backup/wiki/id-BINARIES">Biner bawaan</a> ·
+  <a href="https://github.com/VD171/VD-Backup/wiki/id-CHANGELOG">Changelog</a> ·
   <a href="https://xdaforums.com/t/VD-Backup.4807267/">XDA thread</a>
 </p>
 
@@ -159,14 +159,14 @@ penurunan versi diblokir, `.zip` lengkap tetap valid sebagai cadangan.
 
 ## Dokumentasi
 
-- **[Wiki](https://github.com/VD171/VD-Backup/wiki/in-Home)**: dokumentasi, dapat dijelajahi daring.
-- **[Panduan pengguna](https://github.com/VD171/VD-Backup/wiki/in-USER-GUIDE)**: menyeluruh, dari pemasangan hingga pemulihan.
-- **[Agen AI](https://github.com/VD171/VD-Backup/wiki/in-AI-AGENTS)**: kendalikan setiap tindakan tanpa antarmuka melalui JSON API.
-- **[Arsitektur](https://github.com/VD171/VD-Backup/wiki/in-ARCHITECTURE)** dan **[Struktur berkas](https://github.com/VD171/VD-Backup/wiki/in-FILE-STRUCTURE)**: cara kerjanya.
-- **[Biner bawaan](https://github.com/VD171/VD-Backup/wiki/in-BINARIES)**: asal-usul dan SHA-256 setiap biner prakompilasi, untuk audit penuh.
-- **[Pemulihan](https://github.com/VD171/VD-Backup/wiki/in-RECOVERY)**: buka dan dekripsi cadangan di PC, tanpa modul.
-- **[Berkontribusi](https://github.com/VD171/VD-Backup/wiki/in-CONTRIBUTING)** dan **[Keamanan](https://github.com/VD171/VD-Backup/wiki/in-SECURITY)**.
-- **[Changelog](https://github.com/VD171/VD-Backup/wiki/in-CHANGELOG)** dan **[Pedoman Perilaku](https://github.com/VD171/VD-Backup/wiki/in-CODE_OF_CONDUCT)**.
+- **[Wiki](https://github.com/VD171/VD-Backup/wiki/id-Home)**: dokumentasi, dapat dijelajahi daring.
+- **[Panduan pengguna](https://github.com/VD171/VD-Backup/wiki/id-USER-GUIDE)**: menyeluruh, dari pemasangan hingga pemulihan.
+- **[Agen AI](https://github.com/VD171/VD-Backup/wiki/id-AI-AGENTS)**: kendalikan setiap tindakan tanpa antarmuka melalui JSON API.
+- **[Arsitektur](https://github.com/VD171/VD-Backup/wiki/id-ARCHITECTURE)** dan **[Struktur berkas](https://github.com/VD171/VD-Backup/wiki/id-FILE-STRUCTURE)**: cara kerjanya.
+- **[Biner bawaan](https://github.com/VD171/VD-Backup/wiki/id-BINARIES)**: asal-usul dan SHA-256 setiap biner prakompilasi, untuk audit penuh.
+- **[Pemulihan](https://github.com/VD171/VD-Backup/wiki/id-RECOVERY)**: buka dan dekripsi cadangan di PC, tanpa modul.
+- **[Berkontribusi](https://github.com/VD171/VD-Backup/wiki/id-CONTRIBUTING)** dan **[Keamanan](https://github.com/VD171/VD-Backup/wiki/id-SECURITY)**.
+- **[Changelog](https://github.com/VD171/VD-Backup/wiki/id-CHANGELOG)** dan **[Pedoman Perilaku](https://github.com/VD171/VD-Backup/wiki/id-CODE_OF_CONDUCT)**.
 
 <!-- /vd-docs -->
 
