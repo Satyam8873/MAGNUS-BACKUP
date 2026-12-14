@@ -38,6 +38,28 @@
 # Exit: 0 Pages head AND every raw per-variant feed == released code; 1 any feed STALE/unpublished;
 #       2 usage / Pages feed unreachable or malformed.
 set -eu
+
+if [ "${1:-}" = "--self-test" ]; then
+	# Stub curl so the check runs OFFLINE (emits a manifest whose version is $VLF_HEAD); assert head==code
+	# passes, a stale head FAILs, and a non-numeric code is a usage error. Run from a clean non-git dir so
+	# the per-variant feed loop (git root / module/update*.json) finds nothing and only the Pages head runs.
+	self=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
+	st=$(mktemp -d); mkdir -p "$st/bin"
+	cat > "$st/bin/curl" <<'EOS'
+#!/bin/sh
+printf '{"schema":1,"module":"Fixture","version":%s,"files":[]}\n' "${VLF_HEAD:-0}"
+EOS
+	chmod +x "$st/bin/curl"
+	( cd "$st" && VLF_HEAD=11600 PATH="$st/bin:$PATH" "$self" Fixture 11600 ) >/dev/null 2>&1 && _ok=0 || _ok=$?
+	( cd "$st" && VLF_HEAD=11400 PATH="$st/bin:$PATH" "$self" Fixture 11600 ) >/dev/null 2>&1 && _stale=0 || _stale=$?
+	( cd "$st" && PATH="$st/bin:$PATH" "$self" Fixture notanumber ) >/dev/null 2>&1 && _use=0 || _use=$?
+	rm -rf "$st"
+	if [ "${_ok:-9}" = 0 ] && [ "${_stale:-9}" = 1 ] && [ "${_use:-9}" = 2 ]; then
+		echo "SELF-TEST OK: head==code passes, stale feed FAILs, non-numeric code is a usage error"; exit 0
+	fi
+	echo "SELF-TEST FAIL: ok=$_ok(0) stale=$_stale(1) usage=$_use(2)"; exit 1
+fi
+
 mod="${1:?usage: verify-live-feed.sh <module> <expected_versionCode>}"
 want="${2:?usage: verify-live-feed.sh <module> <expected_versionCode>}"
 case "$want" in ''|*[!0-9]*) echo "verify-live-feed: versionCode must be numeric: $want" >&2; exit 2 ;; esac

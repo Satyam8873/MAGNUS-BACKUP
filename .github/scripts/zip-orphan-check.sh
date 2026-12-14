@@ -40,6 +40,25 @@
 # Exit: 0 all zips clean (or no lister available - skip-safe) · 1 an orphan .sha256 was found · 2 bad usage.
 set -eu
 
+if [ "${1:-}" = "--self-test" ]; then
+	# Inject an orphan .sha256 (companion present, target absent) and assert it is caught; skip cleanly
+	# if zip tooling is absent (the guard itself is skip-safe without a lister). Travels with the copy.
+	if ! { command -v zip >/dev/null 2>&1 && { command -v zipinfo >/dev/null 2>&1 || command -v unzip >/dev/null 2>&1; }; }; then
+		echo "SELF-TEST SKIP: zip + zipinfo/unzip not both available"; exit 0
+	fi
+	st=$(mktemp -d); printf 'payload\n' > "$st/foo"; ( cd "$st" && sha256sum foo > foo.sha256 )
+	( cd "$st" && zip -q clean.zip foo foo.sha256 )
+	printf 'deadbeef  orphan\n' > "$st/orphan.sha256"
+	( cd "$st" && zip -q dirty.zip foo foo.sha256 orphan.sha256 )
+	"$0" "$st/clean.zip" >/dev/null 2>&1 && _ok=0 || _ok=$?
+	"$0" "$st/dirty.zip" >/dev/null 2>&1 && _bad=0 || _bad=$?
+	rm -rf "$st"
+	if [ "${_ok:-9}" = 0 ] && [ "${_bad:-9}" = 1 ]; then
+		echo "SELF-TEST OK: clean zip passes, orphan .sha256 fails"; exit 0
+	fi
+	echo "SELF-TEST FAIL: clean=$_ok (want 0), orphan=$_bad (want 1)"; exit 1
+fi
+
 [ "$#" -ge 1 ] || { echo "usage: zip-orphan-check.sh <zip> [<zip>...]" >&2; exit 2; }
 
 # Pick a zip entry lister. Prefer zipinfo/unzip; if neither exists, SKIP cleanly (rc 0) so a CI runner
@@ -82,7 +101,7 @@ for zip; do
 	done
 
 	if [ "$orphans" -gt 0 ]; then
-		echo "zip-orphan-check: $zip -> $orphans orphan .sha256 companion(s) - would abort the flash" >&2
+		echo "zip-orphan-check: $zip -> $orphans orphan .sha256 companion(s), would abort the flash" >&2
 		rc=1
 	else
 		echo "zip-orphan-check: $zip -> OK (no orphan .sha256)"

@@ -1106,21 +1106,24 @@ transfer_full() {
             if [ -z "$DPATH" ]; then tg_cmd init-storage >/dev/null 2>&1
             else case "$DPATH" in *[!0-9-]*) tg_cmd init-storage --title "$DPATH" >/dev/null 2>&1 ;;
                                    *) tg_cmd init-storage --channel-id "$DPATH" >/dev/null 2>&1 ;; esac; fi
-            # Telegram stores by message-id, not path: pack the whole backup dir into ONE
-            # self-describing archive (name encodes pkg/timestamp/versioncode) so list-remote
-            # alone identifies it; the channel is the authoritative index (restorable offsite).
-            _tstg="$STATE/staging/tgup.$OPID"; rm -rf "$_tstg"; mkdir -p "$_tstg"
-            # packing the backup into one archive needs about its own size free again on /data; name it
-            # clearly instead of failing deep in tar. mtproto-store itself chunks any size on upload.
-            _tgneed="$(du_bytes "$DEST")"; _tgfree="$(fs_free "$STATE")"
-            ngt "$_tgfree" 0 && ngt "${_tgneed:-0}" 0 && ngt "$(nsum "${_tgneed:-0}" 10485760)" "$_tgfree" \
-              && { rm -rf "$_tstg"; audit "no staging space for telegram pack $PKG (need ~$_tgneed)"; finish false ERR_NO_SPACE; return 1; }
-            exec_ns "$TAR" -C "$DEST" -c -f "$_tstg/${PKG}__${TS}_${VC}.vdb.tar" . \
-              || { rm -rf "$_tstg"; audit "telegram pack failed $PKG"; finish false ERR_TRANSFER; return 1; }
+            # Telegram stores by message-id, not path: stream the whole backup dir as ONE self-describing
+            # archive (name encodes pkg/timestamp/versioncode) so list-remote alone identifies it. The tar
+            # is piped straight into the uploader (which chunks it), so no full second copy is staged on
+            # /data; the uploader buffers only one chunk at a time in its own state dir.
             TG_LABEL=""; [ -n "${LABEL:-}" ] && [ "$LABEL" != "$PKG" ] && TG_LABEL="$LABEL"
-            tg_ok "$(tg_cmd upload --dir "$_tstg" --opid "$OPID")" \
-              || { rm -rf "$_tstg"; audit "telegram upload failed $PKG"; finish false ERR_TRANSFER; return 1; }
-            rm -rf "$_tstg" ;;
+            _tgname="${PKG}__${TS}_${VC}.vdb.tar"
+            # pipefail is NOT assumed here: a sentinel catches a tar failure (the command substitution
+            # otherwise only sees the uploader's exit), so a short stream never passes as a good upload.
+            _tgsent="$STATE/staging/tgsent.$OPID"; rm -f "$_tgsent"; mkdir -p "$STATE/staging"
+            _tgout="$( { exec_ns "$TAR" -C "$DEST" -c . || : > "$_tgsent"; } | tg_cmd upload --stdin --name "$_tgname" --opid "$OPID" )"
+            if [ -f "$_tgsent" ] || ! tg_ok "$_tgout"; then
+              rm -f "$_tgsent"
+              # a mid-stream tar failure can leave a truncated object; drop it if the uploader returned an id
+              _tgmid="$(printf '%s' "$_tgout" | "$JQ" -r '.message_id // empty' 2>/dev/null)"
+              [ -n "$_tgmid" ] && tg_cmd delete --ref "$_tgmid" >/dev/null 2>&1
+              audit "telegram upload failed $PKG"; finish false ERR_TRANSFER; return 1
+            fi
+            rm -f "$_tgsent" ;;
     local)  if [ -n "$DPATH" ] && [ "$DPATH" != "$BACKUPS" ]; then
               safe_local_dest "$DPATH" || { audit "refused unsafe local dest $DPATH $PKG"; finish false ERR_DEST_UNSAFE; return 1; }
               _lsz="$(du_bytes "$DEST")"; _lfree="$(fs_free "$DPATH")"
@@ -3234,15 +3237,22 @@ do_telegram_pull() {   # download a backup from Telegram into local storage; it 
   [ -x "$TGBIN" ] || { finish false ERR_TG_BIN; return; }
   tg_authed || { finish false ERR_TG_AUTH; return; }
   BACKUPS="$(backups_dir "$U")"; _ddir="$BACKUPS/$PKG/$_tsvc"
-  _dl="$STATE/staging/tgpull.$OPID"; rm -rf "$_dl"; mkdir -p "$_dl"
   prog 10 fetching "$PKG"; audit "telegram-pull start $PKG msg $MID"
-  tg_ok "$(tg_cmd download --ref "$MID" --out "$_dl/$NAME" --opid "$OPID")" \
-    || { rm -rf "$_dl"; audit "telegram-pull download failed $PKG"; finish false ERR_DOWNLOAD; return; }
-  prog 75 extracting "$PKG"
-  media_own "$BACKUPS"; media_own "$BACKUPS/$PKG"; rm -rf "$_ddir"; mkdir -p "$_ddir"
-  exec_ns "$TAR" -C "$_ddir" -x -f "$_dl/$NAME" \
-    || { rm -rf "$_dl" "$_ddir"; audit "telegram-pull extract failed $PKG"; finish false ERR_RESTORE; return; }
-  rm -rf "$_dl"; media_own -R "$_ddir"
+  media_own "$BACKUPS"; media_own "$BACKUPS/$PKG"
+  _dpart="$_ddir.part.$OPID"; rm -rf "$_dpart"; mkdir -p "$_dpart"
+  prog 30 extracting "$PKG"
+  # stream the reassembled object straight into tar: no full copy staged. pipefail is NOT assumed here,
+  # so a sentinel catches a download failure (the pipeline otherwise only sees tar's exit). A short or
+  # failed stream (sentinel set, or tar error) extracts a partial tree into the adjacent .part dir, which
+  # is discarded; only a clean run is swapped into the real backup dir (a same-volume rename, atomic).
+  _dlsent="$STATE/staging/dlsent.$OPID"; rm -f "$_dlsent"; mkdir -p "$STATE/staging"
+  { tg_cmd download --ref "$MID" --stdout --opid "$OPID" || : > "$_dlsent"; } | exec_ns "$TAR" -C "$_dpart" -x
+  _tarrc=$?
+  if [ -f "$_dlsent" ] || [ "$_tarrc" != 0 ]; then
+    rm -f "$_dlsent"; rm -rf "$_dpart"; audit "telegram-pull download/extract failed $PKG"; finish false ERR_DOWNLOAD; return; fi
+  rm -f "$_dlsent"
+  rm -rf "$_ddir"; mv "$_dpart" "$_ddir" || { rm -rf "$_dpart"; audit "telegram-pull swap failed $PKG"; finish false ERR_RESTORE; return; }
+  media_own -R "$_ddir"
   prog 97 done "$PKG"; audit "telegram-pull done $PKG -> $_ddir"
   finish true ERR_NONE
 }

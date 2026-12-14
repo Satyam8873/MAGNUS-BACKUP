@@ -35,7 +35,6 @@
 #    bump   feature bump (fleet: counter+1, patch->0 ; minor: minor+1)
 #    major  major + 1, lower components -> 0
 #    patch  fleet: patch + 1 (binary-refresh bump) ; minor: same as bump
-
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PROP="$ROOT/module/module.prop"
@@ -133,7 +132,7 @@ new_zip="${old_zip//"$cur_name"/$NAME}"
 # A SUFFIX module whose release zip carries the BARE version (no suffix) will not match cur_name,
 # so this substitution is a no-op and the zipUrl stays stale. Warn loud (non-fatal: don't break releases).
 if [ -n "$old_zip" ] && [ "$NAME" != "$cur_name" ] && [ "$new_zip" = "$old_zip" ]; then
-  echo "::warning::version.sh: zipUrl not updated - it does not contain '$cur_name'; a SUFFIX module whose release zip omits the suffix will advertise a stale download link" >&2
+  echo "::warning::version.sh: zipUrl not updated, it does not contain '$cur_name'; a SUFFIX module whose release zip omits the suffix will advertise a stale download link" >&2
 fi
 [ -n "$old_cl" ] || old_cl="https://raw.githubusercontent.com/${REPO}/main/CHANGELOG.md"
 ZIP="$(basename "$new_zip")"

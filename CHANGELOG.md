@@ -27,6 +27,16 @@
 
 All notable changes to VDBackup are documented here. English only.
 
+## v1.26
+
+Improved:
+
+- Backing up a very large app to a Telegram destination no longer needs a second full copy of the backup on the device. The archive is streamed straight into the upload, one chunk at a time, so a backup of any size goes through.
+
+Fixed:
+
+- The scheduled-job app picker showed empty tiles with the app name pushed off to the side. App names now render in place.
+
 ## v1.25
 
 New:

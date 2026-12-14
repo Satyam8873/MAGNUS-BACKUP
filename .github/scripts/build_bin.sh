@@ -177,7 +177,7 @@ fetch_abx() {
 # newest tag, the provenance records package/version so the lock catches a change, and bin-refresh does a
 # .patch bump on its own. No manual pin bump when mtproto-store ships a new version. MTPROTO_FALLBACK is the
 # floor used only when the GitHub API is unreachable at build time.
-MTPROTO_FALLBACK="v1.2.0"
+MTPROTO_FALLBACK="v1.4.0"
 mtproto_latest() {
   local url="https://api.github.com/repos/VictorGabriel7Dev/mtproto-store/releases/latest"
   if [ -n "${GITHUB_TOKEN:-}" ]; then
