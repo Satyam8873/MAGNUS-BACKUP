@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# VDBackup, بازیابی یک بکاپ روی یک کامپیوتر (ویندوز / مک‌او‌اس / لینوکس)
+# Magnus Backup, بازیابی یک بکاپ روی یک کامپیوتر (ویندوز / مک‌او‌اس / لینوکس)
 
-بکاپ‌های VDBackup شما از **فرمت‌های استاندارد** استفاده می‌کنند، پس می‌توانید آن‌ها را هر جا،
+بکاپ‌های Magnus Backup شما از **فرمت‌های استاندارد** استفاده می‌کنند، پس می‌توانید آن‌ها را هر جا،
 بدون این ماژول، باز کنید. یک پوشه بکاپ شامل یک `manifest.json`، APK‌ها
 (`*.apk.zst`) و آرشیوهای داده (`<item>.tar.zst`، `.tar.gz` یا `.tar.lz4`) است،
 به‌صورت اختیاری رمزنگاری‌شده با یک `.age` دنباله‌ای.

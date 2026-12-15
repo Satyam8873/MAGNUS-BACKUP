@@ -1,6 +1,6 @@
 /*
  * ======================================================================
- *  VD BACKUP  ::  root backup & restore, no grant prompt
+ *  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
  *  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
  *
  *  Copyright (C) 2026  VD171
@@ -71,7 +71,7 @@ window.__I18N_EN = {
   "backup": "Back up",
   "msg_err_dest_has_backups": "This destination still holds backups. Move or delete them first.",
   "msg_err_crypto_pass": "This backup is encrypted. Enter its passphrase.",
-  "msg_err_crypto_unavail": "Encryption is unavailable on this device: a required bundled binary is missing. Reinstall or update VDBackup, then try again.",
+  "msg_err_crypto_unavail": "Encryption is unavailable on this device: a required bundled binary is missing. Reinstall or update Magnus Backup, then try again.",
   "msg_err_meta_enc": "The backup data was saved, but its metadata could not be encrypted. Check the passphrase and try again.",
   "msg_restore_passphrase": "${name} is encrypted. Enter the passphrase to restore it.",
   "backup_passphrase": "Encryption passphrase",
@@ -373,9 +373,9 @@ window.__I18N_EN = {
   "msg_err_authorize": "Could not start the browser sign-in. Please try again.",
   "tab_about": "About",
   "settings_thermal": "Pause to cool down when the device gets hot",
-  "settings_thermal_hint": "During a long backup, VDBackup waits a moment between apps if the device is running hot, so a big batch cannot overheat it. On by default.",
+  "settings_thermal_hint": "During a long backup, Magnus Backup waits a moment between apps if the device is running hot, so a big batch cannot overheat it. On by default.",
   "settings_space_preflight": "Check free space before a batch backup",
-  "settings_space_preflight_hint": "Before backing up many apps to local storage, VDBackup estimates whether they fit and stops up front with a clear message if not, instead of filling the disk partway through. On by default.",
+  "settings_space_preflight_hint": "Before backing up many apps to local storage, Magnus Backup estimates whether they fit and stops up front with a clear message if not, instead of filling the disk partway through. On by default.",
   "settings_theme": "Theme",
   "opt_theme_auto": "System",
   "opt_theme_dark": "Dark",
@@ -536,14 +536,14 @@ window.__I18N_EN = {
   "ui_sysmount_title": "Mount as system app",
   "ui_sysmount_app": "Regular system app (/system/app)",
   "ui_sysmount_priv": "Privileged system app (/system/priv-app)",
-  "ui_sysmount_note": "This never changes the real /system partition. It adds the app through a VDBackup sub-module that the root manager mounts. Privileged apps may also need a privapp-permissions allowlist.",
+  "ui_sysmount_note": "This never changes the real /system partition. It adds the app through a Magnus Backup sub-module that the root manager mounts. Privileged apps may also need a privapp-permissions allowlist.",
   "ui_sysmount_live": "This device can mount it instantly, no reboot (NoMount).",
   "ui_sysmount_reboot": "It will be mounted after a reboot.",
   "ui_sysmount_nonomount": "No mount metamodule found. Mounting an app as a system app needs one. Install NoMount for instant mounts where the kernel supports it, or Magic Mount or Hybrid Mount otherwise.",
   "msg_sysmount_live": "${pkg} is now mounted as a system app.",
   "msg_sysmount_reboot": "${pkg} will be mounted as a system app after a reboot.",
   "ui_sysapk_title": "Mount an APK as system app",
-  "ui_sysapk_hint": "Mount an APK file directly as a system app, without installing it first. A fresh mount records no install source, so it looks like a built-in app. This never changes the real /system partition; it adds the app through a VDBackup sub-module that the root manager mounts.",
+  "ui_sysapk_hint": "Mount an APK file directly as a system app, without installing it first. A fresh mount records no install source, so it looks like a built-in app. This never changes the real /system partition; it adds the app through a Magnus Backup sub-module that the root manager mounts.",
   "ui_sysapk_path_ph": "Absolute path to an APK (e.g. /storage/emulated/0/Download/app.apk)",
   "ui_sysapk_note": "A privileged (priv-app) APK does not get its privapp-permissions allowlist generated here, because the APK is not installed first. If a privileged app needs its privileged permissions, install it and use Mount as system from the app instead.",
   "ui_sysapk_do": "Mount as system",
@@ -590,8 +590,8 @@ window.__I18N_EN = {
   "about_sib_vddropbear": "a standalone rooted SSH daemon (Dropbear).",
   "about_sib_vdinstaller": "a frictionless root installer for sideloaded APKs: no grant-su prompt, no terminal, no Play Protect fight.",
   "about_disclaimer": "Disclaimer",
-  "about_disclaimer_safety": "VD Backup is free software provided as is, with no warranty of any kind. Restoring overwrites what is currently on your device and can cause data loss, so review each operation before you run it and keep your own copy of anything you cannot afford to lose. Your backups contain your personal data, so store them somewhere you trust.",
-  "about_disclaimer_tm": "VD Backup is an independent, unofficial project. It is not affiliated with, endorsed by, or sponsored by Google LLC or any other vendor. \"Google Drive\", \"Android\" and related names and logos are trademarks of their respective owners. VD Backup runs on your device and uploads only to the destinations you configure.",
+  "about_disclaimer_safety": "Magnus Backup is free software provided as is, with no warranty of any kind. Restoring overwrites what is currently on your device and can cause data loss, so review each operation before you run it and keep your own copy of anything you cannot afford to lose. Your backups contain your personal data, so store them somewhere you trust.",
+  "about_disclaimer_tm": "Magnus Backup is an independent, unofficial project. It is not affiliated with, endorsed by, or sponsored by Google LLC or any other vendor. \"Google Drive\", \"Android\" and related names and logos are trademarks of their respective owners. Magnus Backup runs on your device and uploads only to the destinations you configure.",
   "ui_browse": "Browse",
   "ui_dir_title": "Choose a folder",
   "ui_dir_use": "Use this folder",

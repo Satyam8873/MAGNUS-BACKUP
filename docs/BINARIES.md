@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,7 +29,7 @@
 
 # Bundled binaries: provenance and auditing
 
-Privacy and security are not optional in VDBackup. A backup tool runs as root over
+Privacy and security are not optional in Magnus Backup. A backup tool runs as root over
 your most personal data, so you must be able to see exactly what ships inside it. This
 page documents every prebuilt binary and library the module carries, where each comes
 from, and how to verify that nothing opaque was slipped in.

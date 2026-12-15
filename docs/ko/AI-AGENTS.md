@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# AI 에이전트에서 VDBackup 구동하기
+# AI 에이전트에서 Magnus Backup 구동하기
 
-VDBackup은 AI 어시스턴트나 에이전트가 사람이 WebUI로 하는 것과 똑같이, 모듈의 **모든**
+Magnus Backup은 AI 어시스턴트나 에이전트가 사람이 WebUI로 하는 것과 똑같이, 모듈의 **모든**
 콘텐츠와 동작을 헤드리스로 관리할 수 있도록 만들어졌습니다. WebUI는 작은 JSON API의 한
 클라이언트일 뿐이며, 당신의 에이전트는 또 다른 클라이언트입니다. API를 사용하고, WebUI를
 스크래핑하지 마세요.
@@ -357,7 +357,7 @@ Mirror 복원)은 먼저 활성 전송 수단을 확인하고, 일치하지 않�
 
 `path-backup` / `path-restore`는 per-app 모델 밖에서, 공유 저장소나 `/data` 아래의 **임의의
 절대 경로**: 폴더나 단일 파일, 를 백업하고 복원합니다. 아카이브는 backups 디렉터리의
-`.paths/` 아래에 VDBackup 고유 형식의 `tar.zst`와 `manifest.json`로 기록됩니다(SHA-256으로
+`.paths/` 아래에 Magnus Backup 고유 형식의 `tar.zst`와 `manifest.json`로 기록됩니다(SHA-256으로
 봉인되며, 암호화된 경우 RECOVERY 키트 포함).
 
 ```json

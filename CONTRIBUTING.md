@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,14 +27,14 @@
 
 ---
 
-# Contributing to VDBackup
+# Contributing to Magnus Backup
 
-Thanks for helping! VDBackup is meant to be easy to contribute to. This guide tells
+Thanks for helping! Magnus Backup is meant to be easy to contribute to. This guide tells
 you where things live and the few conventions we follow.
 
 ## Project at a glance
 
-VDBackup is a **KernelSU/APatch/Magisk WebUI module**: shell scripts + a vanilla-JS
+Magnus Backup is a **KernelSU/APatch/Magisk WebUI module**: shell scripts + a vanilla-JS
 WebUI + per-ABI static binaries. No app is required for the core features. See
 [ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/FILE-STRUCTURE.md](docs/FILE-STRUCTURE.md).
 
@@ -54,7 +54,7 @@ AI assistants and agents are first-class contributors here, not an afterthought.
   [docs/AI-AGENTS.md](docs/AI-AGENTS.md).
 - AI-assisted patches are reviewed and accepted on the same terms as any other, by
   correctness, clarity and the conventions below, not by who (or what) wrote them.
-- If you drive VDBackup from an agent, use the JSON output of `helper.sh` as the
+- If you drive Magnus Backup from an agent, use the JSON output of `helper.sh` as the
   contract, do not scrape the WebUI.
 - Same bar for everyone: real features are never weakened, secrets and device data
   never land in the repo (see the strict [.gitignore](.gitignore)), and mutating
@@ -63,7 +63,7 @@ AI assistants and agents are first-class contributors here, not an afterthought.
 ## Dev setup
 
 - You need a rooted device/emulator (KernelSU, APatch or Magisk) to test.
-- Build the flashable zip: `cd module && zip -r9 ../VD-Backup-dev.zip .` then flash it.
+- Build the flashable zip: `cd module && zip -r9 ../MAGNUS-BACKUP-dev.zip .` then flash it.
 - The WebUI is `module/webroot/` (open it from the root manager). The backend is
   `module/helper.sh` (dispatcher) and `module/worker.sh` (detached engine).
 - Native binaries live in `module/bin/<abi>/` and are produced by CI

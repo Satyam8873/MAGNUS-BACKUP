@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -23,17 +23,17 @@
   ======================================================================
 -->
 
-# VD Backup
+# Magnus Backup
 
 <p align="center">
-  <img src="module/webroot/assets/logo-wordmark.png" alt="VD Backup" width="320">
+  <img src="module/webroot/assets/logo-wordmark.png" alt="Magnus Backup" width="320">
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases/latest"><img src="https://img.shields.io/github/v/release/VD171/VD-Backup?label=release&color=0969da" alt="Release"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases/latest"><img src="https://img.shields.io/github/v/release/Satyam8873/MAGNUS-BACKUP?label=release&color=0969da" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-1a7f37" alt="License"></a>
-  <a href="https://github.com/VD171/VD-Backup/releases"><img src="https://img.shields.io/github/downloads/VD171/VD-Backup/total?label=downloads&color=8250df" alt="Downloads"></a>
-  <a href="https://github.com/VD171/VD-Backup/stargazers"><img src="https://img.shields.io/github/stars/VD171/VD-Backup?color=d29922" alt="Stars"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases"><img src="https://img.shields.io/github/downloads/Satyam8873/MAGNUS-BACKUP/total?label=downloads&color=8250df" alt="Downloads"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/stargazers"><img src="https://img.shields.io/github/stars/Satyam8873/MAGNUS-BACKUP?color=d29922" alt="Stars"></a>
 </p>
 
 <p align="center">
@@ -42,13 +42,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases">Releases</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/vi-Home">Wiki</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/vi-USER-GUIDE">Hướng dẫn người dùng</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/vi-AI-AGENTS">Tác nhân AI</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/vi-ARCHITECTURE">Kiến trúc</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/vi-BINARIES">Tệp nhị phân đi kèm</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/vi-CHANGELOG">Nhật ký thay đổi</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases">Releases</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-Home">Wiki</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-USER-GUIDE">Hướng dẫn người dùng</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-AI-AGENTS">Tác nhân AI</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-ARCHITECTURE">Kiến trúc</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-BINARIES">Tệp nhị phân đi kèm</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-CHANGELOG">Nhật ký thay đổi</a> ·
   <a href="https://xdaforums.com/t/VD-Backup.4807267/">XDA thread</a>
 </p>
 
@@ -64,7 +64,7 @@
 
 ## Tại sao
 
-VDBackup là một **mô-đun WebUI** root giúp sao lưu và khôi phục các ứng dụng cùng dữ liệu của chúng
+Magnus Backup là một **mô-đun WebUI** root giúp sao lưu và khôi phục các ứng dụng cùng dữ liệu của chúng
 **mà không cần ứng dụng đồng hành cho các tính năng cốt lõi**: bởi vì mô-đun đã sẵn là root, nên
 không có gì để "cho phép". Nó hướng tới việc gói gọn mọi thứ mà các ứng dụng sao lưu phổ biến làm
 được vào một nơi, với một WebUI gọn gàng.
@@ -114,7 +114,7 @@ các bản sao lưu Neo-Backup và Android-DataBackup hiện có để bạn chu
 
 ## Tác nhân AI
 
-VDBackup được xây dựng để chào đón các trợ lý và tác nhân AI, không chỉ con người. Engine nói JSON
+Magnus Backup được xây dựng để chào đón các trợ lý và tác nhân AI, không chỉ con người. Engine nói JSON
 (mọi verb của `helper.sh` trả về một đối tượng JSON duy nhất), mã nguồn, tài liệu và cấu trúc tệp
 được bố trí để máy đọc, và các đóng góp có hỗ trợ của AI được xem xét và chấp nhận như mọi đóng góp
 khác. Một tác nhân có thể quản trị **mọi** hành động của mô-đun theo kiểu không giao diện qua cùng
@@ -123,17 +123,17 @@ API mà WebUI dùng, xem toàn bộ bề mặt điều khiển tại **[docs/AI-
 
 ## Cài đặt
 
-1. Tải `VD-Backup-vX.Y.zip` mới nhất từ [Bản phát hành](https://github.com/VD171/VD-Backup/releases).
+1. Tải `MAGNUS-BACKUP-vX.Y.zip` mới nhất từ [Bản phát hành](https://github.com/Satyam8873/MAGNUS-BACKUP/releases).
 2. Flash nó trong trình quản lý KernelSU / APatch / Magisk, dùng được ngay, không cần khởi động lại.
 3. Mở **WebUI** của mô-đun để cấu hình và chạy sao lưu. Vậy là xong.
 
-**Các phiên bản.** Mỗi bản phát hành gồm sáu zip. `universal-full`, mọi kiến trúc và mọi tệp nhị phân được nhúng sẵn (gồm `rclone` cho nhà cung cấp đám mây và `restic` cho ảnh chụp nhanh), hoàn toàn ngoại tuyến, không bao giờ tải xuống bất cứ thứ gì, mọi thiết bị, lớn nhất. `universal-lite`, mọi kiến trúc nhưng bỏ hai tệp nhị phân lớn nhất (`rclone`, `restic`), nhỏ nhất, vẫn sao lưu được cục bộ, SSH/SFTP và `rsync` mà không cần tải xuống, và lần đầu tiên bạn dùng đích đám mây (`rclone`) hoặc chế độ ảnh chụp nhanh (`restic`), nó sẽ đề nghị tải phần bổ trợ nhỏ theo kiến trúc đó một lần (được xác minh bằng SHA-256) và lưu vào bộ nhớ đệm, sau đó các tính năng ấy cũng hoạt động. `<abi>-full` (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), một kiến trúc duy nhất với mọi tệp nhị phân được nhúng sẵn, nhỏ hơn `universal-full`. Biết kiến trúc của bạn -> chọn `<abi>-full`, muốn nhỏ nhất và không ngại một lần tải xuống cho đám mây hoặc ảnh chụp nhanh -> `universal-lite`, muốn mọi thứ được nhúng sẵn mà không tải xuống gì (ngoại tuyến / khôi phục) -> một phiên bản full. Xem [Bản phát hành](https://github.com/VD171/VD-Backup/releases).
+**Các phiên bản.** Mỗi bản phát hành gồm sáu zip. `universal-full`, mọi kiến trúc và mọi tệp nhị phân được nhúng sẵn (gồm `rclone` cho nhà cung cấp đám mây và `restic` cho ảnh chụp nhanh), hoàn toàn ngoại tuyến, không bao giờ tải xuống bất cứ thứ gì, mọi thiết bị, lớn nhất. `universal-lite`, mọi kiến trúc nhưng bỏ hai tệp nhị phân lớn nhất (`rclone`, `restic`), nhỏ nhất, vẫn sao lưu được cục bộ, SSH/SFTP và `rsync` mà không cần tải xuống, và lần đầu tiên bạn dùng đích đám mây (`rclone`) hoặc chế độ ảnh chụp nhanh (`restic`), nó sẽ đề nghị tải phần bổ trợ nhỏ theo kiến trúc đó một lần (được xác minh bằng SHA-256) và lưu vào bộ nhớ đệm, sau đó các tính năng ấy cũng hoạt động. `<abi>-full` (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), một kiến trúc duy nhất với mọi tệp nhị phân được nhúng sẵn, nhỏ hơn `universal-full`. Biết kiến trúc của bạn -> chọn `<abi>-full`, muốn nhỏ nhất và không ngại một lần tải xuống cho đám mây hoặc ảnh chụp nhanh -> `universal-lite`, muốn mọi thứ được nhúng sẵn mà không tải xuống gì (ngoại tuyến / khôi phục) -> một phiên bản full. Xem [Bản phát hành](https://github.com/Satyam8873/MAGNUS-BACKUP/releases).
 
 Mới làm quen? [Hướng dẫn người dùng](docs/USER-GUIDE.md) sẽ dẫn bạn từ cài đặt đến khôi phục.
 
 ## Bảo mật
 
-VDBackup chạy với quyền root và xử lý dữ liệu ứng dụng của bạn và, tùy chọn, thông tin đăng nhập cùng cụm mật khẩu mã hóa của bạn, một bản sao lưu có thể chứa dữ liệu nhạy cảm, vì vậy hãy bảo vệ nó bằng một cụm mật khẩu và lưu ở nơi bạn tin tưởng. Thông tin đăng nhập được lưu trữ ở dạng mã hóa khi ở trạng thái nghỉ, không bao giờ ở dạng văn bản thuần, và việc mã hóa không bao giờ gắn với phần cứng thiết bị, nên cụm mật khẩu chính là thứ bảo vệ một bản sao lưu đã mã hóa. Hãy báo cáo lỗ hổng theo [SECURITY.md](SECURITY.md).
+Magnus Backup chạy với quyền root và xử lý dữ liệu ứng dụng của bạn và, tùy chọn, thông tin đăng nhập cùng cụm mật khẩu mã hóa của bạn, một bản sao lưu có thể chứa dữ liệu nhạy cảm, vì vậy hãy bảo vệ nó bằng một cụm mật khẩu và lưu ở nơi bạn tin tưởng. Thông tin đăng nhập được lưu trữ ở dạng mã hóa khi ở trạng thái nghỉ, không bao giờ ở dạng văn bản thuần, và việc mã hóa không bao giờ gắn với phần cứng thiết bị, nên cụm mật khẩu chính là thứ bảo vệ một bản sao lưu đã mã hóa. Hãy báo cáo lỗ hổng theo [SECURITY.md](SECURITY.md).
 
 ## Xây dựng (Build)
 
@@ -150,7 +150,7 @@ chứa các lệnh chính xác để giải mã và giải nén trên PC.
 
 ## Cập nhật tăng dần (VDLU)
 
-VD Backup đi kèm engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (được nhúng trong `vdlu/`): mô-đun tự cập nhật bằng cách chỉ tải về những
+Magnus Backup đi kèm engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (được nhúng trong `vdlu/`): mô-đun tự cập nhật bằng cách chỉ tải về những
 tệp đã thay đổi (các blob định địa chỉ theo nội dung + một `manifest.json` đã ký), thay vì tải lại toàn bộ
 `.zip`. Hồ sơ **được gia cố**: chữ ký ed25519 là bắt buộc và việc hạ cấp bị chặn, `.zip` đầy đủ vẫn hợp lệ
 như một phương án dự phòng.
@@ -161,14 +161,14 @@ như một phương án dự phòng.
 
 ## Tài liệu
 
-- **[Wiki](https://github.com/VD171/VD-Backup/wiki/vi-Home)**: tài liệu, duyệt trực tuyến.
-- **[Hướng dẫn người dùng](https://github.com/VD171/VD-Backup/wiki/vi-USER-GUIDE)**: từ đầu đến cuối, từ cài đặt đến khôi phục.
-- **[Tác nhân AI](https://github.com/VD171/VD-Backup/wiki/vi-AI-AGENTS)**: điều khiển mọi hành động không giao diện qua JSON API.
-- **[Kiến trúc](https://github.com/VD171/VD-Backup/wiki/vi-ARCHITECTURE)** và **[Cấu trúc tệp](https://github.com/VD171/VD-Backup/wiki/vi-FILE-STRUCTURE)**: cách nó hoạt động.
-- **[Tệp nhị phân đi kèm](https://github.com/VD171/VD-Backup/wiki/vi-BINARIES)**: nguồn gốc và SHA-256 của mọi tệp nhị phân biên dịch sẵn, để kiểm tra đầy đủ.
-- **[Khôi phục](https://github.com/VD171/VD-Backup/wiki/vi-RECOVERY)**: mở và giải mã bản sao lưu trên PC, không cần mô-đun.
-- **[Đóng góp](https://github.com/VD171/VD-Backup/wiki/vi-CONTRIBUTING)** và **[Bảo mật](https://github.com/VD171/VD-Backup/wiki/vi-SECURITY)**.
-- **[Nhật ký thay đổi](https://github.com/VD171/VD-Backup/wiki/vi-CHANGELOG)** và **[Quy tắc ứng xử](https://github.com/VD171/VD-Backup/wiki/vi-CODE_OF_CONDUCT)**.
+- **[Wiki](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-Home)**: tài liệu, duyệt trực tuyến.
+- **[Hướng dẫn người dùng](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-USER-GUIDE)**: từ đầu đến cuối, từ cài đặt đến khôi phục.
+- **[Tác nhân AI](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-AI-AGENTS)**: điều khiển mọi hành động không giao diện qua JSON API.
+- **[Kiến trúc](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-ARCHITECTURE)** và **[Cấu trúc tệp](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-FILE-STRUCTURE)**: cách nó hoạt động.
+- **[Tệp nhị phân đi kèm](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-BINARIES)**: nguồn gốc và SHA-256 của mọi tệp nhị phân biên dịch sẵn, để kiểm tra đầy đủ.
+- **[Khôi phục](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-RECOVERY)**: mở và giải mã bản sao lưu trên PC, không cần mô-đun.
+- **[Đóng góp](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-CONTRIBUTING)** và **[Bảo mật](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-SECURITY)**.
+- **[Nhật ký thay đổi](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-CHANGELOG)** và **[Quy tắc ứng xử](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/vi-CODE_OF_CONDUCT)**.
 
 <!-- /vd-docs -->
 
@@ -204,7 +204,7 @@ dạng một dịch vụ, bạn phải cung cấp mã nguồn của nó.
 
 ## Thương hiệu
 
-VD Backup là một dự án độc lập, không chính thức. Nó không liên kết với, không được chứng thực hay tài trợ bởi Google LLC hoặc bất kỳ nhà cung cấp nào khác. "Google Drive", "Android" cùng các tên gọi và logo liên quan là thương hiệu của các chủ sở hữu tương ứng. VD Backup chạy trên thiết bị của bạn và chỉ tải lên các đích đến mà bạn cấu hình.
+Magnus Backup là một dự án độc lập, không chính thức. Nó không liên kết với, không được chứng thực hay tài trợ bởi Google LLC hoặc bất kỳ nhà cung cấp nào khác. "Google Drive", "Android" cùng các tên gọi và logo liên quan là thương hiệu của các chủ sở hữu tương ứng. Magnus Backup chạy trên thiết bị của bạn và chỉ tải lên các đích đến mà bạn cấu hình.
 
 ## Tags
 

@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# Điều khiển VDBackup từ một tác nhân AI
+# Điều khiển Magnus Backup từ một tác nhân AI
 
-VDBackup được xây dựng để một trợ lý hoặc tác nhân AI có thể quản trị **mọi** nội dung và
+Magnus Backup được xây dựng để một trợ lý hoặc tác nhân AI có thể quản trị **mọi** nội dung và
 hành động của mô-đun theo kiểu headless, giống như cách một người làm qua WebUI. WebUI chỉ
 là một trong các máy khách của một API JSON nhỏ, tác nhân của bạn là một máy khách khác. Hãy
 dùng API, đừng quét (scrape) WebUI.
@@ -368,7 +368,7 @@ cầu trực tiếp, có chủ ý của người dùng.
 
 `path-backup` / `path-restore` sao lưu và khôi phục **bất kỳ đường dẫn tuyệt đối nào**: một thư mục
 hoặc một tệp đơn, trên bộ nhớ dùng chung hoặc dưới `/data`, bên ngoài mô hình theo từng ứng dụng.
-Kho lưu trữ được ghi dưới dạng `tar.zst` cộng một `manifest.json` theo định dạng riêng của VDBackup
+Kho lưu trữ được ghi dưới dạng `tar.zst` cộng một `manifest.json` theo định dạng riêng của Magnus Backup
 (được niêm phong bằng SHA-256, kèm một bộ RECOVERY khi được mã hóa) dưới `.paths/` trong thư mục
 backups.
 

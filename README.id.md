@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -23,17 +23,17 @@
   ======================================================================
 -->
 
-# VD Backup
+# Magnus Backup
 
 <p align="center">
-  <img src="module/webroot/assets/logo-wordmark.png" alt="VD Backup" width="320">
+  <img src="module/webroot/assets/logo-wordmark.png" alt="Magnus Backup" width="320">
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases/latest"><img src="https://img.shields.io/github/v/release/VD171/VD-Backup?label=release&color=0969da" alt="Release"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases/latest"><img src="https://img.shields.io/github/v/release/Satyam8873/MAGNUS-BACKUP?label=release&color=0969da" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-1a7f37" alt="License"></a>
-  <a href="https://github.com/VD171/VD-Backup/releases"><img src="https://img.shields.io/github/downloads/VD171/VD-Backup/total?label=downloads&color=8250df" alt="Downloads"></a>
-  <a href="https://github.com/VD171/VD-Backup/stargazers"><img src="https://img.shields.io/github/stars/VD171/VD-Backup?color=d29922" alt="Stars"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases"><img src="https://img.shields.io/github/downloads/Satyam8873/MAGNUS-BACKUP/total?label=downloads&color=8250df" alt="Downloads"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/stargazers"><img src="https://img.shields.io/github/stars/Satyam8873/MAGNUS-BACKUP?color=d29922" alt="Stars"></a>
 </p>
 
 <p align="center">
@@ -42,13 +42,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases">Releases</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/id-Home">Wiki</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/id-USER-GUIDE">Panduan pengguna</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/id-AI-AGENTS">Agen AI</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/id-ARCHITECTURE">Arsitektur</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/id-BINARIES">Biner bawaan</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/id-CHANGELOG">Changelog</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases">Releases</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-Home">Wiki</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-USER-GUIDE">Panduan pengguna</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-AI-AGENTS">Agen AI</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-ARCHITECTURE">Arsitektur</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-BINARIES">Biner bawaan</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-CHANGELOG">Changelog</a> ·
   <a href="https://xdaforums.com/t/VD-Backup.4807267/">XDA thread</a>
 </p>
 
@@ -64,7 +64,7 @@
 
 ## Mengapa
 
-VDBackup adalah **modul WebUI** root yang mencadangkan dan memulihkan aplikasi Anda beserta
+Magnus Backup adalah **modul WebUI** root yang mencadangkan dan memulihkan aplikasi Anda beserta
 datanya **tanpa aplikasi pendamping untuk fitur inti**: karena modulnya sudah root, tidak ada yang
 perlu "diizinkan". Tujuannya mencakup segala hal yang dilakukan aplikasi pencadangan populer, dalam
 satu tempat, dengan WebUI yang rapi.
@@ -112,7 +112,7 @@ mengimpor cadangan Neo-Backup dan Android-DataBackup yang sudah ada agar Anda bi
 
 ## Agen AI
 
-VDBackup dibangun agar menyambut asisten dan agen AI, bukan hanya orang. Mesinnya berbicara JSON
+Magnus Backup dibangun agar menyambut asisten dan agen AI, bukan hanya orang. Mesinnya berbicara JSON
 (setiap verba `helper.sh` mengembalikan satu objek JSON), kode, dokumentasi, dan struktur berkasnya
 ditata untuk pembacaan mesin, dan kontribusi berbantuan AI ditinjau serta diterima seperti kontribusi
 lainnya. Sebuah agen dapat mengelola **setiap** tindakan modul tanpa antarmuka melalui API yang sama
@@ -121,17 +121,17 @@ lengkap, dan [CONTRIBUTING.md](CONTRIBUTING.md#ai-contributors-welcome) untuk be
 
 ## Pemasangan
 
-1. Unduh `VD-Backup-vX.Y.zip` terbaru dari [Rilis](https://github.com/VD171/VD-Backup/releases).
+1. Unduh `MAGNUS-BACKUP-vX.Y.zip` terbaru dari [Rilis](https://github.com/Satyam8873/MAGNUS-BACKUP/releases).
 2. Flash di manajer KernelSU / APatch / Magisk, langsung bisa dipakai, tanpa perlu reboot.
 3. Buka **WebUI** modul untuk mengonfigurasi dan menjalankan pencadangan. Selesai.
 
-**Edisi.** Setiap rilis hadir sebagai enam zip. `universal-full`, setiap arsitektur dan setiap biner tertanam (termasuk `rclone` untuk penyedia cloud dan `restic` untuk snapshot), sepenuhnya offline, tidak pernah ada yang diunduh, perangkat apa pun, terbesar. `universal-lite`, setiap arsitektur tanpa dua biner terbesar (`rclone`, `restic`), terkecil, tetap bisa backup lokal, SSH/SFTP dan `rsync` tanpa unduhan, dan pertama kali kamu memakai tujuan cloud (`rclone`) atau mode snapshot (`restic`) ia menawarkan untuk mengunduh addon kecil per-arsitektur itu sekali (diverifikasi dengan SHA-256) lalu menyimpannya di cache, sehingga fitur-fitur itu pun berfungsi. `<abi>-full` (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), satu arsitektur dengan setiap biner tertanam, lebih kecil dari `universal-full`. Tahu arsitekturmu -> pilih `<abi>-full`, mau yang terkecil dan tidak keberatan dengan satu kali unduhan untuk cloud atau snapshot -> `universal-lite`, mau semuanya tertanam tanpa unduhan apa pun (offline / pemulihan) -> edisi full. Lihat [Rilis](https://github.com/VD171/VD-Backup/releases).
+**Edisi.** Setiap rilis hadir sebagai enam zip. `universal-full`, setiap arsitektur dan setiap biner tertanam (termasuk `rclone` untuk penyedia cloud dan `restic` untuk snapshot), sepenuhnya offline, tidak pernah ada yang diunduh, perangkat apa pun, terbesar. `universal-lite`, setiap arsitektur tanpa dua biner terbesar (`rclone`, `restic`), terkecil, tetap bisa backup lokal, SSH/SFTP dan `rsync` tanpa unduhan, dan pertama kali kamu memakai tujuan cloud (`rclone`) atau mode snapshot (`restic`) ia menawarkan untuk mengunduh addon kecil per-arsitektur itu sekali (diverifikasi dengan SHA-256) lalu menyimpannya di cache, sehingga fitur-fitur itu pun berfungsi. `<abi>-full` (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), satu arsitektur dengan setiap biner tertanam, lebih kecil dari `universal-full`. Tahu arsitekturmu -> pilih `<abi>-full`, mau yang terkecil dan tidak keberatan dengan satu kali unduhan untuk cloud atau snapshot -> `universal-lite`, mau semuanya tertanam tanpa unduhan apa pun (offline / pemulihan) -> edisi full. Lihat [Rilis](https://github.com/Satyam8873/MAGNUS-BACKUP/releases).
 
 Baru di sini? [Panduan pengguna](docs/USER-GUIDE.md) memandu Anda dari pemasangan hingga pemulihan.
 
 ## Keamanan
 
-VDBackup berjalan sebagai root dan menangani data aplikasi Anda dan, secara opsional, kredensial serta frasa sandi enkripsi Anda, sebuah cadangan dapat memuat data sensitif, jadi lindungi dengan frasa sandi dan simpan di tempat yang Anda percayai. Kredensial disimpan terenkripsi saat tidak digunakan, tidak pernah dalam teks biasa, dan enkripsi tidak pernah terikat pada perangkat keras perangkat, sehingga frasa sandilah yang melindungi cadangan terenkripsi. Laporkan kerentanan sesuai [SECURITY.md](SECURITY.md).
+Magnus Backup berjalan sebagai root dan menangani data aplikasi Anda dan, secara opsional, kredensial serta frasa sandi enkripsi Anda, sebuah cadangan dapat memuat data sensitif, jadi lindungi dengan frasa sandi dan simpan di tempat yang Anda percayai. Kredensial disimpan terenkripsi saat tidak digunakan, tidak pernah dalam teks biasa, dan enkripsi tidak pernah terikat pada perangkat keras perangkat, sehingga frasa sandilah yang melindungi cadangan terenkripsi. Laporkan kerentanan sesuai [SECURITY.md](SECURITY.md).
 
 ## Pembangunan
 
@@ -148,7 +148,7 @@ perintah persis untuk mendekripsi dan mengekstrak di PC.
 
 ## Pembaruan inkremental (VDLU)
 
-VD Backup menyertakan mesin **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (tertanam di `vdlu/`): modul memperbarui dirinya sendiri dengan hanya
+Magnus Backup menyertakan mesin **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (tertanam di `vdlu/`): modul memperbarui dirinya sendiri dengan hanya
 mengambil berkas yang berubah (blob yang dialamatkan berdasarkan konten + sebuah `manifest.json` bertanda
 tangan), alih-alih mengunduh ulang seluruh `.zip`. Profil **diperkuat**: tanda tangan ed25519 wajib dan
 penurunan versi diblokir, `.zip` lengkap tetap valid sebagai cadangan.
@@ -159,14 +159,14 @@ penurunan versi diblokir, `.zip` lengkap tetap valid sebagai cadangan.
 
 ## Dokumentasi
 
-- **[Wiki](https://github.com/VD171/VD-Backup/wiki/id-Home)**: dokumentasi, dapat dijelajahi daring.
-- **[Panduan pengguna](https://github.com/VD171/VD-Backup/wiki/id-USER-GUIDE)**: menyeluruh, dari pemasangan hingga pemulihan.
-- **[Agen AI](https://github.com/VD171/VD-Backup/wiki/id-AI-AGENTS)**: kendalikan setiap tindakan tanpa antarmuka melalui JSON API.
-- **[Arsitektur](https://github.com/VD171/VD-Backup/wiki/id-ARCHITECTURE)** dan **[Struktur berkas](https://github.com/VD171/VD-Backup/wiki/id-FILE-STRUCTURE)**: cara kerjanya.
-- **[Biner bawaan](https://github.com/VD171/VD-Backup/wiki/id-BINARIES)**: asal-usul dan SHA-256 setiap biner prakompilasi, untuk audit penuh.
-- **[Pemulihan](https://github.com/VD171/VD-Backup/wiki/id-RECOVERY)**: buka dan dekripsi cadangan di PC, tanpa modul.
-- **[Berkontribusi](https://github.com/VD171/VD-Backup/wiki/id-CONTRIBUTING)** dan **[Keamanan](https://github.com/VD171/VD-Backup/wiki/id-SECURITY)**.
-- **[Changelog](https://github.com/VD171/VD-Backup/wiki/id-CHANGELOG)** dan **[Pedoman Perilaku](https://github.com/VD171/VD-Backup/wiki/id-CODE_OF_CONDUCT)**.
+- **[Wiki](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-Home)**: dokumentasi, dapat dijelajahi daring.
+- **[Panduan pengguna](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-USER-GUIDE)**: menyeluruh, dari pemasangan hingga pemulihan.
+- **[Agen AI](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-AI-AGENTS)**: kendalikan setiap tindakan tanpa antarmuka melalui JSON API.
+- **[Arsitektur](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-ARCHITECTURE)** dan **[Struktur berkas](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-FILE-STRUCTURE)**: cara kerjanya.
+- **[Biner bawaan](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-BINARIES)**: asal-usul dan SHA-256 setiap biner prakompilasi, untuk audit penuh.
+- **[Pemulihan](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-RECOVERY)**: buka dan dekripsi cadangan di PC, tanpa modul.
+- **[Berkontribusi](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-CONTRIBUTING)** dan **[Keamanan](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-SECURITY)**.
+- **[Changelog](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-CHANGELOG)** dan **[Pedoman Perilaku](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/id-CODE_OF_CONDUCT)**.
 
 <!-- /vd-docs -->
 
@@ -202,7 +202,7 @@ bahkan sebagai layanan, Anda harus menyediakan sumbernya.
 
 ## Merek Dagang
 
-VD Backup adalah proyek independen dan tidak resmi. Proyek ini tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Google LLC maupun vendor lainnya. "Google Drive", "Android", serta nama dan logo terkait adalah merek dagang dari pemiliknya masing-masing. VD Backup berjalan di perangkat Anda dan hanya mengunggah ke tujuan yang Anda konfigurasikan.
+Magnus Backup adalah proyek independen dan tidak resmi. Proyek ini tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Google LLC maupun vendor lainnya. "Google Drive", "Android", serta nama dan logo terkait adalah merek dagang dari pemiliknya masing-masing. Magnus Backup berjalan di perangkat Anda dan hanya mengunggah ke tujuan yang Anda konfigurasikan.
 
 ## Tags
 

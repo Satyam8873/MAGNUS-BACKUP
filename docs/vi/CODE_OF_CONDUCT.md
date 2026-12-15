@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,7 +29,7 @@
 
 # Quy tắc ứng xử
 
-Chúng tôi muốn VDBackup là một dự án thân thiện. Hãy tôn trọng, giả định thiện chí, và
+Chúng tôi muốn Magnus Backup là một dự án thân thiện. Hãy tôn trọng, giả định thiện chí, và
 giữ cho các cuộc thảo luận mang tính kỹ thuật và xây dựng.
 
 - Hãy tử tế. Không quấy rối, công kích cá nhân, hay phân biệt đối xử.

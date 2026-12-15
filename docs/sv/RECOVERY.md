@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# VDBackup, återskapa en säkerhetskopia på en PC (Windows / macOS / Linux)
+# Magnus Backup, återskapa en säkerhetskopia på en PC (Windows / macOS / Linux)
 
-Dina VDBackup-säkerhetskopior använder **standardformat**, så du kan öppna dem var som helst,
+Dina Magnus Backup-säkerhetskopior använder **standardformat**, så du kan öppna dem var som helst,
 utan den här modulen. En säkerhetskopiemapp innehåller en `manifest.json`, APK:erna
 (`*.apk.zst`) och data-arkiven (`<item>.tar.zst`, `.tar.gz` eller `.tar.lz4`),
 valfritt krypterade med ett avslutande `.age`.

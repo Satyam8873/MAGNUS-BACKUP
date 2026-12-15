@@ -1,8 +1,8 @@
 {
   "version": "v1.26.1",
   "versionCode": 102601,
-  "zipUrl": "https://github.com/VD171/VD-Backup/releases/download/v1.26.1/VD-Backup-v1.26.1-universal-lite.zip",
-  "changelog": "https://raw.githubusercontent.com/VD171/VD-Backup/main/CHANGELOG.md",
+  "zipUrl": "https://github.com/Satyam8873/MAGNUS-BACKUP/releases/download/v1.26.1/MAGNUS-BACKUP-v1.26.1-universal-lite.zip",
+  "changelog": "https://raw.githubusercontent.com/Satyam8873/MAGNUS-BACKUP/main/CHANGELOG.md",
   "notes": "Binary refresh: the bundled, pre-compiled upstream tools (rclone, restic, tar, ...) were updated to their latest versions. No app or feature changes from the previous release; per-binary source and SHA-256 are in bin/<abi>/PROVENANCE.json (see docs/BINARIES.md).",
   "size": 66742925,
   "sha256": "92a71b76db966e465eacd2554ce4964fc7c05474562147f0a76d87bf5002df3e"

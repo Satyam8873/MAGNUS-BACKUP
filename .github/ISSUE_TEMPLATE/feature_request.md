@@ -1,11 +1,11 @@
 ---
 name: Feature request
-about: Suggest an idea for VDBackup
+about: Suggest an idea for Magnus Backup
 labels: enhancement
 ---
 
 **The problem**
-What are you trying to do that VDBackup does not do yet?
+What are you trying to do that Magnus Backup does not do yet?
 
 **Proposed solution**
 What would you like to happen?

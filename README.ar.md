@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -23,17 +23,17 @@
   ======================================================================
 -->
 
-# VD Backup
+# Magnus Backup
 
 <p align="center">
-  <img src="module/webroot/assets/logo-wordmark.png" alt="VD Backup" width="320">
+  <img src="module/webroot/assets/logo-wordmark.png" alt="Magnus Backup" width="320">
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases/latest"><img src="https://img.shields.io/github/v/release/VD171/VD-Backup?label=release&color=0969da" alt="Release"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases/latest"><img src="https://img.shields.io/github/v/release/Satyam8873/MAGNUS-BACKUP?label=release&color=0969da" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-1a7f37" alt="License"></a>
-  <a href="https://github.com/VD171/VD-Backup/releases"><img src="https://img.shields.io/github/downloads/VD171/VD-Backup/total?label=downloads&color=8250df" alt="Downloads"></a>
-  <a href="https://github.com/VD171/VD-Backup/stargazers"><img src="https://img.shields.io/github/stars/VD171/VD-Backup?color=d29922" alt="Stars"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases"><img src="https://img.shields.io/github/downloads/Satyam8873/MAGNUS-BACKUP/total?label=downloads&color=8250df" alt="Downloads"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/stargazers"><img src="https://img.shields.io/github/stars/Satyam8873/MAGNUS-BACKUP?color=d29922" alt="Stars"></a>
 </p>
 
 <p align="center">
@@ -42,13 +42,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases">Releases</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/ar-Home">Wiki</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/ar-USER-GUIDE">دليل المستخدم</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/ar-AI-AGENTS">وكلاء الذكاء الاصطناعي</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/ar-ARCHITECTURE">البنية</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/ar-BINARIES">الملفات الثنائية المُضمَّنة</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/ar-CHANGELOG">سجل التغييرات</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases">Releases</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-Home">Wiki</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-USER-GUIDE">دليل المستخدم</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-AI-AGENTS">وكلاء الذكاء الاصطناعي</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-ARCHITECTURE">البنية</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-BINARIES">الملفات الثنائية المُضمَّنة</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-CHANGELOG">سجل التغييرات</a> ·
   <a href="https://xdaforums.com/t/VD-Backup.4807267/">XDA thread</a>
 </p>
 
@@ -64,7 +64,7 @@
 
 ## لماذا
 
-VDBackup هي **وحدة WebUI** بصلاحيات الجذر تنسخ تطبيقاتك وبياناتها احتياطيًا وتستعيدها
+Magnus Backup هي **وحدة WebUI** بصلاحيات الجذر تنسخ تطبيقاتك وبياناتها احتياطيًا وتستعيدها
 **دون تطبيق مرافق للميزات الأساسية**: لأن الوحدة تعمل بصلاحيات الجذر أصلًا، فلا شيء "يُسمح به".
 هدفها تغطية كل ما تفعله تطبيقات النسخ الاحتياطي الشائعة، في مكان واحد، عبر واجهة WebUI أنيقة.
 
@@ -113,7 +113,7 @@ Neo-Backup وAndroid-DataBackup الموجودة كي تنتقل إليها.
 
 ## وكلاء الذكاء الاصطناعي
 
-صُممت VDBackup لتكون مرحِّبة بمساعدي ووكلاء الذكاء الاصطناعي، لا بالأشخاص فحسب.
+صُممت Magnus Backup لتكون مرحِّبة بمساعدي ووكلاء الذكاء الاصطناعي، لا بالأشخاص فحسب.
 يتحدث المحرك JSON (كل فعل في `helper.sh` يُعيد كائن JSON واحدًا)، والشيفرة والتوثيق وهيكل
 الملفات مرتبة لقراءة الآلة، والمساهمات المدعومة بالذكاء الاصطناعي تُراجع وتُقبل كأي مساهمة أخرى.
 يستطيع الوكيل إدارة **كل** إجراء في الوحدة بلا واجهة عبر نفس واجهة البرمجة التي تستخدمها الـ WebUI -
@@ -122,17 +122,17 @@ Neo-Backup وAndroid-DataBackup الموجودة كي تنتقل إليها.
 
 ## التثبيت
 
-1. نزّل أحدث `VD-Backup-vX.Y.zip` من [الإصدارات](https://github.com/VD171/VD-Backup/releases).
+1. نزّل أحدث `MAGNUS-BACKUP-vX.Y.zip` من [الإصدارات](https://github.com/Satyam8873/MAGNUS-BACKUP/releases).
 2. فلاشها في مدير KernelSU / APatch / Magisk, قابلة للاستخدام فورًا، دون حاجة لإعادة التشغيل.
 3. افتح **واجهة WebUI** للوحدة لإعداد النسخ الاحتياطي وتشغيله. هذا كل شيء.
 
-**الإصدارات.** ستة ملفات zip لكل إصدار. `universal-full`, كل المعماريات وكل الثنائيات مُضمَّنة (بما فيها `rclone` لمزودي السحابة و`restic` للقطات)، يعمل دون اتصال تماماً ولا يُنزَّل أي شيء أبداً، يعمل على أي جهاز، الأكبر. `universal-lite`, كل المعماريات دون أكبر ثنائيين (`rclone`، `restic`)، الأصغر؛ ولا يزال يدعم النسخ المحلي و SSH/SFTP و `rsync` دون أي تنزيل، وأول مرة تستخدم فيها وجهة سحابية (`rclone`) أو وضع اللقطات (`restic`) يعرض تنزيل تلك الإضافة الصغيرة الخاصة بالمعمارية مرة واحدة (مُتحقَّق منها عبر SHA-256) ويخزّنها مؤقتاً، فتعمل تلك الميزات أيضاً. `<abi>-full` (`arm64-v8a`، `armeabi-v7a`، `x86`، `x86_64`), معمارية واحدة مع كل الثنائيات مُضمَّنة، أصغر من `universal-full`. تعرف معماريتك؟ اختر `<abi>-full`؛ تريد الأصغر ولا تمانع تنزيلاً لمرة واحدة للسحابة أو اللقطات؟ `universal-lite`؛ تريد كل شيء مُضمَّناً بلا أي تنزيل (دون اتصال / للاستعادة)؟ إصدار full. انظر [الإصدارات](https://github.com/VD171/VD-Backup/releases).
+**الإصدارات.** ستة ملفات zip لكل إصدار. `universal-full`, كل المعماريات وكل الثنائيات مُضمَّنة (بما فيها `rclone` لمزودي السحابة و`restic` للقطات)، يعمل دون اتصال تماماً ولا يُنزَّل أي شيء أبداً، يعمل على أي جهاز، الأكبر. `universal-lite`, كل المعماريات دون أكبر ثنائيين (`rclone`، `restic`)، الأصغر؛ ولا يزال يدعم النسخ المحلي و SSH/SFTP و `rsync` دون أي تنزيل، وأول مرة تستخدم فيها وجهة سحابية (`rclone`) أو وضع اللقطات (`restic`) يعرض تنزيل تلك الإضافة الصغيرة الخاصة بالمعمارية مرة واحدة (مُتحقَّق منها عبر SHA-256) ويخزّنها مؤقتاً، فتعمل تلك الميزات أيضاً. `<abi>-full` (`arm64-v8a`، `armeabi-v7a`، `x86`، `x86_64`), معمارية واحدة مع كل الثنائيات مُضمَّنة، أصغر من `universal-full`. تعرف معماريتك؟ اختر `<abi>-full`؛ تريد الأصغر ولا تمانع تنزيلاً لمرة واحدة للسحابة أو اللقطات؟ `universal-lite`؛ تريد كل شيء مُضمَّناً بلا أي تنزيل (دون اتصال / للاستعادة)؟ إصدار full. انظر [الإصدارات](https://github.com/Satyam8873/MAGNUS-BACKUP/releases).
 
 جديد هنا؟ يرافقك [دليل المستخدم](docs/USER-GUIDE.md) من التثبيت حتى الاستعادة.
 
 ## الأمان
 
-يعمل VDBackup بصلاحيات الجذر ويتعامل مع بيانات تطبيقاتك، واختياريًا مع بيانات اعتمادك وعبارات مرور التشفير؛ قد تحتوي النسخة الاحتياطية على بيانات حساسة، لذا احمِها بعبارة مرور واحفظها في مكان تثق به. تُخزَّن بيانات الاعتماد مشفّرة أثناء السكون، ولا تُكتب أبدًا كنص صريح، والتشفير غير مرتبط أبدًا بعتاد الجهاز، لذا فإن عبارة المرور هي ما يحمي النسخة الاحتياطية المشفّرة. أبلغ عن أي ثغرة وفقًا لـ [SECURITY.md](SECURITY.md).
+يعمل Magnus Backup بصلاحيات الجذر ويتعامل مع بيانات تطبيقاتك، واختياريًا مع بيانات اعتمادك وعبارات مرور التشفير؛ قد تحتوي النسخة الاحتياطية على بيانات حساسة، لذا احمِها بعبارة مرور واحفظها في مكان تثق به. تُخزَّن بيانات الاعتماد مشفّرة أثناء السكون، ولا تُكتب أبدًا كنص صريح، والتشفير غير مرتبط أبدًا بعتاد الجهاز، لذا فإن عبارة المرور هي ما يحمي النسخة الاحتياطية المشفّرة. أبلغ عن أي ثغرة وفقًا لـ [SECURITY.md](SECURITY.md).
 
 ## البناء
 
@@ -149,7 +149,7 @@ Neo-Backup وAndroid-DataBackup الموجودة كي تنتقل إليها.
 
 ## التحديثات التزايدية (VDLU)
 
-يأتي VD Backup مزوّدًا بالمحرك **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (مُضمَّن في `vdlu/`): تُحدِّث الوحدة نفسها بجلب الملفات التي تغيّرت فقط (كتل معنونة بالمحتوى + ملف `manifest.json` موقَّع)، بدلًا من إعادة تنزيل ملف `.zip` بالكامل. ملف التعريف **المُقوَّى**: توقيع ed25519 إلزامي والرجوع إلى إصدار أقدم محظور؛ ويبقى ملف `.zip` الكامل صالحًا كبديل احتياطي.
+يأتي Magnus Backup مزوّدًا بالمحرك **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (مُضمَّن في `vdlu/`): تُحدِّث الوحدة نفسها بجلب الملفات التي تغيّرت فقط (كتل معنونة بالمحتوى + ملف `manifest.json` موقَّع)، بدلًا من إعادة تنزيل ملف `.zip` بالكامل. ملف التعريف **المُقوَّى**: توقيع ed25519 إلزامي والرجوع إلى إصدار أقدم محظور؛ ويبقى ملف `.zip` الكامل صالحًا كبديل احتياطي.
 
 - **LIVE فقط** (دون إعادة تشغيل): تُطبَّق التحديثات عند الإقلاع التالي عبر `service.sh`، في الخلفية، ولا تفعل شيئًا عندما لا يكون هناك feed يمكن الوصول إليه.
 - **الحالة** في `/data/adb/vdbackup/vdlu/`، خارج الوحدة، لذا تبقى بعد إعادة الفلاش.
@@ -157,14 +157,14 @@ Neo-Backup وAndroid-DataBackup الموجودة كي تنتقل إليها.
 
 ## التوثيق
 
-- **[الويكي](https://github.com/VD171/VD-Backup/wiki/ar-Home)**: التوثيق، قابل للتصفح على الإنترنت.
-- **[دليل المستخدم](https://github.com/VD171/VD-Backup/wiki/ar-USER-GUIDE)**: من البداية إلى النهاية، من التثبيت حتى الاستعادة.
-- **[وكلاء الذكاء الاصطناعي](https://github.com/VD171/VD-Backup/wiki/ar-AI-AGENTS)**: قُد كل إجراء بلا واجهة عبر واجهة JSON البرمجية.
-- **[البنية](https://github.com/VD171/VD-Backup/wiki/ar-ARCHITECTURE)** و**[هيكل الملفات](https://github.com/VD171/VD-Backup/wiki/ar-FILE-STRUCTURE)**: كيف تعمل.
-- **[الملفات الثنائية المُضمَّنة](https://github.com/VD171/VD-Backup/wiki/ar-BINARIES)**: المصدر وبصمة SHA-256 لكل ملف ثنائي مُترجَم مسبقًا، للتدقيق الكامل.
-- **[الاستعادة](https://github.com/VD171/VD-Backup/wiki/ar-RECOVERY)**: افتح وفك تشفير نسخة احتياطية على حاسوب دون الوحدة.
-- **[المساهمة](https://github.com/VD171/VD-Backup/wiki/ar-CONTRIBUTING)** و**[الأمان](https://github.com/VD171/VD-Backup/wiki/ar-SECURITY)**.
-- **[سجل التغييرات](https://github.com/VD171/VD-Backup/wiki/ar-CHANGELOG)** و**[مدونة السلوك](https://github.com/VD171/VD-Backup/wiki/ar-CODE_OF_CONDUCT)**.
+- **[الويكي](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-Home)**: التوثيق، قابل للتصفح على الإنترنت.
+- **[دليل المستخدم](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-USER-GUIDE)**: من البداية إلى النهاية، من التثبيت حتى الاستعادة.
+- **[وكلاء الذكاء الاصطناعي](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-AI-AGENTS)**: قُد كل إجراء بلا واجهة عبر واجهة JSON البرمجية.
+- **[البنية](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-ARCHITECTURE)** و**[هيكل الملفات](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-FILE-STRUCTURE)**: كيف تعمل.
+- **[الملفات الثنائية المُضمَّنة](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-BINARIES)**: المصدر وبصمة SHA-256 لكل ملف ثنائي مُترجَم مسبقًا، للتدقيق الكامل.
+- **[الاستعادة](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-RECOVERY)**: افتح وفك تشفير نسخة احتياطية على حاسوب دون الوحدة.
+- **[المساهمة](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-CONTRIBUTING)** و**[الأمان](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-SECURITY)**.
+- **[سجل التغييرات](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-CHANGELOG)** و**[مدونة السلوك](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/ar-CODE_OF_CONDUCT)**.
 
 <!-- /vd-docs -->
 
@@ -200,7 +200,7 @@ Neo-Backup وAndroid-DataBackup الموجودة كي تنتقل إليها.
 
 ## العلامات التجارية
 
-VD Backup مشروع مستقل وغير رسمي. وهو غير مرتبط بشركة Google LLC أو أي مورّد آخر، ولا معتمَد منها ولا برعايتها. "Google Drive" و"Android" والأسماء والشعارات ذات الصلة علامات تجارية لأصحابها. يعمل VD Backup على جهازك ويرفع فقط إلى الوجهات التي تُعِدّها.
+Magnus Backup مشروع مستقل وغير رسمي. وهو غير مرتبط بشركة Google LLC أو أي مورّد آخر، ولا معتمَد منها ولا برعايتها. "Google Drive" و"Android" والأسماء والشعارات ذات الصلة علامات تجارية لأصحابها. يعمل Magnus Backup على جهازك ويرفع فقط إلى الوجهات التي تُعِدّها.
 
 ## الوسوم
 

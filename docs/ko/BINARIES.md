@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,7 +29,7 @@
 
 # 번들 바이너리: 출처와 감사
 
-VDBackup에서 프라이버시와 보안은 선택 사항이 아닙니다. 백업 도구는 가장 개인적인 데이터에
+Magnus Backup에서 프라이버시와 보안은 선택 사항이 아닙니다. 백업 도구는 가장 개인적인 데이터에
 대해 root로 실행되므로, 그 안에 정확히 무엇이 포함되어 있는지 확인할 수 있어야 합니다. 이
 페이지는 모듈이 담고 있는 모든 사전 빌드된 바이너리와 라이브러리, 각각의 출처, 그리고 불투명한
 무언가가 몰래 들어가지 않았음을 검증하는 방법을 문서화합니다.

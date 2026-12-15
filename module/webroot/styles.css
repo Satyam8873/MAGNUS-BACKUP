@@ -1,6 +1,6 @@
 /*
  * ======================================================================
- *  VD BACKUP  ::  root backup & restore, no grant prompt
+ *  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
  *  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
  *
  *  Copyright (C) 2026  VD171
@@ -76,6 +76,11 @@ main { padding: var(--pad-main); max-width: 760px; margin: 0 auto; }
 .panel { display: none; animation: fade .18s ease both; }
 .panel.active { display: block; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
+.panel-loading { display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 68px; margin: 4px 0 12px; border: 1px solid var(--line);
+  border-radius: var(--r); background: var(--surface); color: var(--muted); }
+.panel-loading[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
 .panel > h2 { font-size: 15px; font-weight: 700; color: var(--accent); margin: 18px 2px 10px; }
 .panel > h2:first-child { margin-top: 2px; }
 

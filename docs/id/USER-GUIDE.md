@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# Panduan pengguna VDBackup
+# Panduan pengguna Magnus Backup
 
-Panduan lengkap dan ramah tentang VDBackup, dari memasang modul hingga membuat
+Panduan lengkap dan ramah tentang Magnus Backup, dari memasang modul hingga membuat
 backup pertama Anda, merestorenya, mengirimnya ke cloud, menjadwalkannya, dan membukanya
 di PC bertahun-tahun kemudian. Jika Anda pernah memakai Swift Backup, Neo-Backup atau
 Android-DataBackup sebelumnya, ini akan terasa familier, hanya saja semuanya terjadi di satu
@@ -37,7 +37,7 @@ tempat, tanpa ada yang perlu "diizinkan".
 
 ## Daftar isi
 
-- [1. Apa itu VDBackup](#1-apa-itu-vdbackup)
+- [1. Apa itu Magnus Backup](#1-apa-itu-vdbackup)
 - [2. Persyaratan](#2-persyaratan)
 - [3. Pasang dan jalankan pertama kali](#3-pasang-dan-jalankan-pertama-kali)
 - [4. Tur WebUI](#4-tur-webui)
@@ -57,26 +57,26 @@ tempat, tanpa ada yang perlu "diizinkan".
 - [9. Migrasi masuk: mengimpor Neo-Backup dan Android-DataBackup](#9-migrasi-masuk-mengimpor-neo-backup-dan-android-databackup)
 - [10. SSAID (ANDROID_ID perangkat)](#10-ssaid-android_id-perangkat)
 - [11. Portabilitas: membuka backup di PC](#11-portabilitas-membuka-backup-di-pc)
-- [12. Mengendalikan VDBackup dari asisten AI](#12-mengendalikan-vdbackup-dari-asisten-ai)
+- [12. Mengendalikan Magnus Backup dari asisten AI](#12-mengendalikan-vdbackup-dari-asisten-ai)
 - [13. Pemecahan masalah dan FAQ](#13-pemecahan-masalah-dan-faq)
 - [14. Menghapus instalasi](#14-menghapus-instalasi)
 
 ---
 
-## 1. Apa itu VDBackup
+## 1. Apa itu Magnus Backup
 
-VDBackup adalah modul root dengan WebUI bawaan yang membackup dan merestore aplikasi
+Magnus Backup adalah modul root dengan WebUI bawaan yang membackup dan merestore aplikasi
 dan datanya. Ia dirancang sebagai penerus terbuka dan root-native dari Swift Backup,
 Neo-Backup dan Android-DataBackup: ia bertujuan melakukan gabungan dari apa yang alat-alat itu lakukan, dalam
 satu tempat, dan ia bahkan bisa mengimpor backup Neo-Backup dan
 Android-DataBackup yang sudah ada sehingga Anda bisa pindah tanpa kehilangan apa pun.
 
-Perbedaan utama dari aplikasi backup biasa: VDBackup berjalan **sepenuhnya dari WebUI
+Perbedaan utama dari aplikasi backup biasa: Magnus Backup berjalan **sepenuhnya dari WebUI
 manajer root Anda**, dan modulnya sudah root. Tidak ada aplikasi pendamping untuk
 dipasang bagi fitur inti, tidak ada prompt "grant su" untuk disetujui, dan tidak ada yang perlu dialihkan
 ke aktif. Anda membuka WebUI, memilih apa yang dibackup, dan menjalankannya.
 
-Semua yang dihasilkan VDBackup memakai **format standar** (tar, gzip, zstd, age, zip,
+Semua yang dihasilkan Magnus Backup memakai **format standar** (tar, gzip, zstd, age, zip,
 restic), jadi backup Anda tidak pernah terkunci pada modul dan tidak pernah terikat pada
 perangkat spesifik Anda. Lihat [bagian 11](#11-portabilitas-membuka-backup-di-pc).
 
@@ -91,7 +91,7 @@ perangkat spesifik Anda. Lihat [bagian 11](#11-portabilitas-membuka-backup-di-pc
 ## 2. Persyaratan
 
 - **Perangkat Android yang di-root** yang dikelola oleh **KernelSU**, **APatch** atau **Magisk**.
-  VDBackup dipasang sebagai modul dari manajer tersebut.
+  Magnus Backup dipasang sebagai modul dari manajer tersebut.
 - Penyimpanan kosong yang cukup untuk backup Anda (backup lokal berada di bawah direktori
   state modul, lihat [bagian 3](#3-pasang-dan-jalankan-pertama-kali)).
 - Tidak ada yang lain. Modul membundel semua biner yang dibutuhkannya (tar, zstd, lz4, rclone,
@@ -104,7 +104,7 @@ dan mereka merosot dengan mulus saat tidak tersedia di perangkat Anda.
 
 ## 3. Pasang dan jalankan pertama kali
 
-1. Unduh rilis `VD-Backup-vX.Y.zip` terbaru.
+1. Unduh rilis `MAGNUS-BACKUP-vX.Y.zip` terbaru.
 2. Di manajer KernelSU / APatch / Magisk Anda, flash zip modul seperti modul
    lainnya.
 3. Ia langsung bisa dipakai, **tidak perlu reboot**. (Reboot hanya pernah relevan
@@ -113,16 +113,16 @@ dan mereka merosot dengan mulus saat tidak tersedia di perangkat Anda.
 
 **Edisi mana yang diunduh.** Setiap rilis hadir sebagai beberapa edisi zip yang bisa di-flash, jadi Anda hanya mengunduh yang Anda butuhkan. Pilih salah satu:
 
-- **`VD-Backup-<ver>-universal-full.zip`**: setiap arsitektur CPU dan setiap biner tertanam, termasuk `rclone` (penyedia cloud: Google Drive, S3 dan 70+ backend rclone lainnya) dan `restic` (snapshot terdeduplikasi). Sepenuhnya offline, tidak pernah ada yang diunduh. Berfungsi di perangkat mana pun. Unduhan terbesar.
-- **`VD-Backup-<ver>-universal-lite.zip`**: setiap arsitektur, tetapi **tanpa** dua biner terbesar (`rclone` dan `restic`). Unduhan terkecil, tetap bisa backup lokal, SSH/SFTP, dan rsync tanpa unduhan, dengan enkripsi portabel `age`. Pertama kali Anda memakai tujuan cloud (`rclone`) atau mode snapshot (`restic`), WebUI menawarkan untuk mengunduh addon kecil per-arsitektur itu sekali (diverifikasi dengan SHA-256) lalu menyimpannya di cache, setelah itu fitur-fitur tersebut pun berfungsi.
-- **`VD-Backup-<ver>-<abi>-full.zip`** (salah satu dari `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), satu arsitektur dengan setiap biner tertanam (fitur yang sama dengan `universal-full` tetapi hanya untuk arsitektur perangkat Anda, jadi lebih kecil dari `universal-full`).
+- **`MAGNUS-BACKUP-<ver>-universal-full.zip`**: setiap arsitektur CPU dan setiap biner tertanam, termasuk `rclone` (penyedia cloud: Google Drive, S3 dan 70+ backend rclone lainnya) dan `restic` (snapshot terdeduplikasi). Sepenuhnya offline, tidak pernah ada yang diunduh. Berfungsi di perangkat mana pun. Unduhan terbesar.
+- **`MAGNUS-BACKUP-<ver>-universal-lite.zip`**: setiap arsitektur, tetapi **tanpa** dua biner terbesar (`rclone` dan `restic`). Unduhan terkecil, tetap bisa backup lokal, SSH/SFTP, dan rsync tanpa unduhan, dengan enkripsi portabel `age`. Pertama kali Anda memakai tujuan cloud (`rclone`) atau mode snapshot (`restic`), WebUI menawarkan untuk mengunduh addon kecil per-arsitektur itu sekali (diverifikasi dengan SHA-256) lalu menyimpannya di cache, setelah itu fitur-fitur tersebut pun berfungsi.
+- **`MAGNUS-BACKUP-<ver>-<abi>-full.zip`** (salah satu dari `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), satu arsitektur dengan setiap biner tertanam (fitur yang sama dengan `universal-full` tetapi hanya untuk arsitektur perangkat Anda, jadi lebih kecil dari `universal-full`).
 
 Jika Anda tahu arsitektur perangkat Anda dan ingin semuanya tertanam, pilih **`<abi>-full`** yang cocok (kebanyakan ponsel adalah **`arm64-v8a`**). Jika Anda ingin unduhan terkecil dan tidak keberatan dengan satu kali unduhan terverifikasi SHA-256 saat pertama kali memakai penyedia cloud (`rclone`) atau snapshot (`restic`), pilih **`universal-lite`**. Jika Anda ingin semuanya tertanam tanpa unduhan apa pun (offline / pemulihan) dan tidak yakin dengan arsitekturnya, pilih edisi **full**. Saat dipasang, modul hanya menyimpan arsitektur perangkat Anda terlepas dari edisi yang Anda flash.
 
 Pada jalankan pertama modul menanamkan konfigurasi default (hanya jika belum ada), jadi
 pengaturan Anda terjaga melintasi pembaruan modul.
 
-**Di mana state berada.** Data kerja VDBackup, konfigurasi Anda, pekerjaan terjadwal,
+**Di mana state berada.** Data kerja Magnus Backup, konfigurasi Anda, pekerjaan terjadwal,
 tujuan tersimpan, kredensial terenkripsi, log dan jejak audit, serta area staging -
 berada di bawah:
 
@@ -190,11 +190,11 @@ Alur dasar: buka **Aplikasi**, pilih sebuah aplikasi, pilih apa yang disertakan,
 setel kompresi dan (opsional) enkripsi, lalu jalankan. Kemajuan muncul live dan sebuah
 notifikasi memberi tahu Anda saat selesai.
 
-Saat pencadangan atau pemulihan sedang berjalan, kartu kemajuannya punya tombol **Batal**. Membatalkan pencadangan akan menghentikannya dan menghapus salinan sebagian apa pun yang sudah dimulainya, jadi tidak ada yang tertulis separuh yang tertinggal. Membatalkan pemulihan juga menghentikannya, tetapi aplikasi mungkin tertinggal dalam keadaan dipulihkan sebagian, jadi VDBackup memperingatkan Anda terlebih dahulu, jalankan pemulihan lagi untuk menyelesaikannya.
+Saat pencadangan atau pemulihan sedang berjalan, kartu kemajuannya punya tombol **Batal**. Membatalkan pencadangan akan menghentikannya dan menghapus salinan sebagian apa pun yang sudah dimulainya, jadi tidak ada yang tertulis separuh yang tertinggal. Membatalkan pemulihan juga menghentikannya, tetapi aplikasi mungkin tertinggal dalam keadaan dipulihkan sebagian, jadi Magnus Backup memperingatkan Anda terlebih dahulu, jalankan pemulihan lagi untuk menyelesaikannya.
 
 Pada dialog pencadangan kamu juga bisa memilih **tujuan** cadangan ini, penyimpanan lokal atau tujuan cloud/jarak jauh mana pun yang kamu tambahkan, tanpa mengubah tujuan default di Pengaturan terlebih dahulu.
 
-VDBackup menjalankan dua pengaman otomatis selama pencadangan, keduanya aktif secara default di Pengaturan. **"Jeda untuk mendingin saat perangkat panas"** memberi napas pada tugas yang panjang, dan menunggu perangkat mendingin jika benar-benar panas, jadi pencadangan besar tidak pernah membuat ponsel kepanasan, hanya temponya yang berubah, bukan fidelitasnya. **"Periksa ruang kosong sebelum pencadangan batch"** memperkirakan kebutuhan pencadangan banyak aplikasi dan berhenti di awal, bukan di tengah jalan, jika penyimpanan tidak akan muat.
+Magnus Backup menjalankan dua pengaman otomatis selama pencadangan, keduanya aktif secara default di Pengaturan. **"Jeda untuk mendingin saat perangkat panas"** memberi napas pada tugas yang panjang, dan menunggu perangkat mendingin jika benar-benar panas, jadi pencadangan besar tidak pernah membuat ponsel kepanasan, hanya temponya yang berubah, bukan fidelitasnya. **"Periksa ruang kosong sebelum pencadangan batch"** memperkirakan kebutuhan pencadangan banyak aplikasi dan berhenti di awal, bukan di tengah jalan, jika penyimpanan tidak akan muat.
 
 ### 5.1 Memilih apa yang dibackup
 
@@ -213,12 +213,12 @@ Default yang baik untuk "backup aplikasi ini sepenuhnya" adalah menyertakan semu
 hanya ingin datanya (misalnya untuk memindahkan save gim), Anda bisa membatalkan pilihan APK dan
 item OBB/media yang besar.
 
-VDBackup juga melestarikan hal-hal yang membuat restore menjadi setia: konteks SELinux,
+Magnus Backup juga melestarikan hal-hal yang membuat restore menjadi setia: konteks SELinux,
 kepemilikan uid/gid, mode file, atribut diperluas (xattr) dan kapabilitas.
 
 ### 5.2 Mode backup: Full, Snapshot, Mirror
 
-VDBackup menawarkan tiga mode. WebUI memilih **Penuh** terlebih dahulu, yang merupakan pilihan tepat
+Magnus Backup menawarkan tiga mode. WebUI memilih **Penuh** terlebih dahulu, yang merupakan pilihan tepat
 untuk kebanyakan orang.
 
 - **Penuh**: backup yang lengkap, mandiri, dan portabel yang ditulis sebagai `tar.zst` (atau
@@ -247,11 +247,11 @@ Anda bisa memilih kompresi untuk backup Full:
   praktis komputer mana pun dan di sebagian besar pengelola file, tanpa tambahan untuk dipasang.
   Pilih ini saat Anda paling peduli tentang kemampuan membuka arsip di mana saja.
 
-Jika Anda tidak memilih, VDBackup memakai default yang dikonfigurasi (zstd pada level yang wajar).
+Jika Anda tidak memilih, Magnus Backup memakai default yang dikonfigurasi (zstd pada level yang wajar).
 
 ### 5.4 Enkripsi
 
-Enkripsi bersifat **opsional** dan portabel. VDBackup mengenkripsi dengan **age** memakai
+Enkripsi bersifat **opsional** dan portabel. Magnus Backup mengenkripsi dengan **age** memakai
 passphrase (scrypt), yang dipilih khusus demi portabilitas: alat
 `age` standar mana pun di sistem operasi mana pun bisa mendekripsi backup Anda cukup dengan passphrase.
 Enkripsi **tidak pernah** terikat pada kunci perangkat keras perangkat Anda, jadi backup terenkripsi
@@ -282,7 +282,7 @@ backup, jadi pilih yang kuat, tidak ada kunci perangkat keras dan tidak ada back
 
 Dua opsi keamanan membantu Anda memercayai sebuah backup sebelum mengandalkannya:
 
-- **Verify**: setelah menulis, VDBackup me-rehash setiap arsip dan memeriksanya terhadap
+- **Verify**: setelah menulis, Magnus Backup me-rehash setiap arsip dan memeriksanya terhadap
   manifest. Ini **aktif secara default untuk backup Full**. Jika sebuah file tidak cocok,
   pekerjaan gagal dengan error yang jelas alih-alih meninggalkan Anda dengan backup yang
   rusak secara diam-diam.
@@ -290,7 +290,7 @@ Dua opsi keamanan membantu Anda memercayai sebuah backup sebelum mengandalkannya
   apa pun**. Gunakan untuk memperkirakan ruang atau memeriksa pilihan item Anda sebelum menjalankan
   yang sebenarnya.
 
-Ketika sebuah backup menuju tujuan **cloud**, VDBackup menambahkan dua pengaman lagi. Ia menjalankan
+Ketika sebuah backup menuju tujuan **cloud**, Magnus Backup menambahkan dua pengaman lagi. Ia menjalankan
 langkah **terverifikasi-checksum** terakhir yang memeriksa ulang salinan yang diunggah terhadap aslinya
 di remote, dan menggagalkan pekerjaan (alih-alih meninggalkan salinan rusak di cloud) jika keduanya tidak
 cocok. Dan sebelum unggahan Full, ia memeriksa **ruang bebas** remote dan berhenti lebih awal dengan error
@@ -333,7 +333,7 @@ pengaturan sistem cukup diterapkan ulang.
 ### 5.7 Backup folder dan file mandiri
 
 Kadang Anda ingin membackup folder atau file biasa yang bukan aplikasi, sebuah folder kamera,
-sebuah direktori dokumen, satu basis data. VDBackup dapat membackup **sembarang path absolut** di
+sebuah direktori dokumen, satu basis data. Magnus Backup dapat membackup **sembarang path absolut** di
 penyimpanan bersama atau di bawah `/data`, dengan format portabel yang sama seperti backup aplikasi:
 sebuah arsip `tar.zst` plus sebuah `manifest.json`, disegel SHA-256, dengan catatan RECOVERY saat Anda
 mengenkripsinya. Backup path ini disimpan terpisah, di bawah folder `.paths` di direktori backups Anda.
@@ -349,14 +349,14 @@ mengenkripsinya. Backup path ini disimpan terpisah, di bawah folder `.paths` di 
 ### 5.8 File sistem (`/data/adb`)
 
 `/data/adb` adalah tempat manajer root Anda menyimpan modul yang terpasang, data dan
-konfigurasinya, lingkungan root itu sendiri. VDBackup dapat membackupnya, seluruhnya atau
+konfigurasinya, lingkungan root itu sendiri. Magnus Backup dapat membackupnya, seluruhnya atau
 sebagian, sehingga Anda dapat membawa setup root Anda melintasi wipe atau penggantian ROM.
 
 - **Total atau selektif.** Backup seluruh `/data/adb`, atau buka pohon file dan pilih persis
   folder dan file yang Anda inginkan, folder yang tercentang separuh hanya menyertakan anak yang
   Anda centang.
 - **Semuanya tetap di tangan Anda.** Pohon ini netral, tidak ada yang dipilih sebelumnya atau
-  disembunyikan, kecuali file kerja milik VDBackup sendiri, yang jika tidak hanya akan membackup
+  disembunyikan, kecuali file kerja milik Magnus Backup sendiri, yang jika tidak hanya akan membackup
   dirinya sendiri. Kompresi dan enkripsi adalah opsi portabel yang sama seperti backup lainnya.
 - **Restore menjaga root tetap bekerja.** Setiap file ditulis kembali dengan pemilik, grup, mode,
   dan konteks SELinux aslinya, satu file pada satu waktu, di atas pohon yang hidup (tidak pernah
@@ -364,20 +364,20 @@ sebagian, sehingga Anda dapat membawa setup root Anda melintasi wipe atau pengga
   manajer root Anda tetap boot.
 - **Lanjutan.** Ini menyentuh lingkungan root secara langsung. Merestore bersifat merusak dan
   meminta Anda mengonfirmasi, restore selektif hanya menulis kembali path yang Anda pilih. Sebelum
-  menimpa apa pun, VDBackup mengambil snapshot rollback persis dari path yang akan disentuhnya,
+  menimpa apa pun, Magnus Backup mengambil snapshot rollback persis dari path yang akan disentuhnya,
   disimpan di luar `/data/adb`, sehingga restore dapat dibatalkan, dan jika snapshot itu tidak dapat
   diambil restore berhenti alih-alih menimpa secara tak terpulihkan.
 
 ## 6. Merestore backup
 
 Buka tab **Cadangan**, pilih backup yang Anda inginkan, dan mulai restore. Karena
-restore adalah tindakan merusak, VDBackup meminta Anda **mengonfirmasi** terlebih dahulu, dan ia
+restore adalah tindakan merusak, Magnus Backup meminta Anda **mengonfirmasi** terlebih dahulu, dan ia
 mencatat tindakan tersebut dalam log audit lokal.
 
-Sebuah restore bersifat **setia**: VDBackup menghapus keadaan aplikasi saat ini dan mengekstrak
+Sebuah restore bersifat **setia**: Magnus Backup menghapus keadaan aplikasi saat ini dan mengekstrak
 backup, sehingga aplikasi dikembalikan ke **keadaan persis** yang ditangkap dalam backup itu
 (termasuk kepemilikan, mode, konteks SELinux dan xattr). Ia bukan merge, ia adalah
-restore sejati ke titik waktu backup. Karena restore berjalan sebagai root, VDBackup juga memeriksa
+restore sejati ke titik waktu backup. Karena restore berjalan sebagai root, Magnus Backup juga memeriksa
 setiap arsip sebelum mengekstrak apa pun dan menolak arsip yang dirusak yang mencoba menulis di luar
 targetnya, sehingga backup yang dimodifikasi tidak akan pernah bisa menimpa sisa sistem Anda.
 
@@ -400,7 +400,7 @@ Opsi restore yang berguna:
   tampak terpasang-dari-Play, ia mengedit basis data paket sistem (dibackup terlebih dahulu) dan berlaku
   setelah reboot.
 - **Pulihkan sebagai aplikasi sistem**: untuk aplikasi yang dulunya aplikasi sistem, centang **Pulihkan
-  sebagai aplikasi sistem** di layar restore. Alih-alih menginstalnya ke `/data`, VDBackup memasang APK yang
+  sebagai aplikasi sistem** di layar restore. Alih-alih menginstalnya ke `/data`, Magnus Backup memasang APK yang
   dicadangkan (dan split-nya) di bawah `/system`, sehingga sistem mengenalinya sebagai aplikasi sistem asli
   pada **reboot berikutnya**, dan datanya diterapkan saat itu. Satu reboot diperlukan, dan data backup yang
   terenkripsi dipulihkan secara manual setelah reboot itu. Seperti aplikasi apa pun yang dipasang sebagai
@@ -416,12 +416,12 @@ Anda diminta mengonfirmasi, dan penghapusan dicatat ke log aktivitas. Anda juga 
 berapa banyak backup yang disimpan per aplikasi (retensi) sehingga yang lama dipangkas secara otomatis.
 
 **Memasang aplikasi terpasang sebagai aplikasi sistem.** Dari riwayat backup sebuah aplikasi, **Mount as
-system** menempatkan APK aplikasi ke dalam sub-modul overlay VDBackup sehingga manajer root
+system** menempatkan APK aplikasi ke dalam sub-modul overlay Magnus Backup sehingga manajer root
 menyajikannya dari `/system/app` (atau `/system/priv-app`), partisi `/system` yang asli tidak pernah
 disentuh. Aplikasi berhak istimewa juga mendapatkan daftar izin privapp-permissions-nya ditulis secara otomatis, sehingga izin istimewanya diberikan pada ROM yang menegakkannya. Dengan **NoMount** pada KernelSU ia berlaku live, jika tidak, ia berlaku setelah reboot.
 Ini tidak pernah bergantung pada NoMount terpasang. Daftar **Mounted system apps** pada tab **Cadangan**
 menampilkan setiap aplikasi yang dipasang dengan cara ini, memungkinkan Anda **Unmount** salah satunya, dan
-memeriksa apakah masing-masing benar-benar disembunyikan di HMA-OSS. Setelah pemasangan, VDBackup menyarankan
+memeriksa apakah masing-masing benar-benar disembunyikan di HMA-OSS. Setelah pemasangan, Magnus Backup menyarankan
 menyembunyikan aplikasi dengan **HMA-OSS** dan jalur pemasangannya dengan **SUSFS**, sehingga aplikasi sistem
 yang Anda tambahkan tidak mengungkap root.
 
@@ -480,7 +480,7 @@ cloud, manual atau terjadwal, unggah atau restore, memeriksa koneksi aktif terle
 dan menolak berjalan di koneksi yang salah, jadi kebijakan hanya-Wi-Fi tidak pernah menghabiskan data seluler.
 Backup lokal tidak pernah terpengaruh.
 
-**Simpan satu salinan lokal, atau sepenuhnya jarak jauh.** Ketika sebuah cadangan menuju remote yang bisa didaftar dan ditarik kembali sendiri oleh VDBackup (Telegram atau remote rclone), secara default cadangan itu **hanya jarak jauh**: cadangan diunggah dan tidak ada yang disimpan di perangkat ini, yang menghemat ruang dan tidak meninggalkan jejak lokal. Aktifkan **"Simpan salinan lokal saat cadangan menuju suatu tujuan"** di Settings untuk juga menyimpan salinannya di perangkat demi restore lokal seketika. Bagaimanapun, Anda bisa mengambil kembali cadangan jarak jauh dengan **Pulihkan dari remote cloud** di tab Backups, yang mendaftar cadangan jarak jauh Anda dan menarik yang Anda pilih.
+**Simpan satu salinan lokal, atau sepenuhnya jarak jauh.** Ketika sebuah cadangan menuju remote yang bisa didaftar dan ditarik kembali sendiri oleh Magnus Backup (Telegram atau remote rclone), secara default cadangan itu **hanya jarak jauh**: cadangan diunggah dan tidak ada yang disimpan di perangkat ini, yang menghemat ruang dan tidak meninggalkan jejak lokal. Aktifkan **"Simpan salinan lokal saat cadangan menuju suatu tujuan"** di Settings untuk juga menyimpan salinannya di perangkat demi restore lokal seketika. Bagaimanapun, Anda bisa mengambil kembali cadangan jarak jauh dengan **Pulihkan dari remote cloud** di tab Backups, yang mendaftar cadangan jarak jauh Anda dan menarik yang Anda pilih.
 
 **Google Drive.** Anda punya dua cara untuk menjangkau Google Drive:
 
@@ -492,13 +492,13 @@ Backup lokal tidak pernah terpengaruh.
    sign-in Google dan unggah Drive. Ia dipasang **hanya saat Anda secara eksplisit memilih
    tujuan pendamping Google Drive**, tidak pernah secara default, dan ia dihapus saat
    Anda menonaktifkannya. Layar persetujuan Google satu kali adalah satu-satunya langkah yang terjadi
-   di luar WebUI. Saat pendamping terpasang, VDBackup mengingatkan Anda untuk
+   di luar WebUI. Saat pendamping terpasang, Magnus Backup mengingatkan Anda untuk
    **selalu menyembunyikannya dengan [HMA-OSS](https://github.com/frknkrc44/HMA-OSS)** agar keberadaannya tidak mengungkap root atau
-   bootloader yang tidak terkunci, dan ia menawarkan untuk menambahkannya ke daftar [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) untuk Anda. VDBackup juga mengingatkan Anda, saat punya cadangan lokal, untuk menyembunyikan folder cadangan (/sdcard/VDBackup) dengan SUSFS karena alasan yang sama.
+   bootloader yang tidak terkunci, dan ia menawarkan untuk menambahkannya ke daftar [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) untuk Anda. Magnus Backup juga mengingatkan Anda, saat punya cadangan lokal, untuk menyembunyikan folder cadangan (/sdcard/VDBackup) dengan SUSFS karena alasan yang sama.
 
 ### 7.1 Mencadangkan pengaturan Anda
 
-Penyiapan VDBackup itu sendiri, yaitu tujuan, jadwal, prasetel, dan kredensial tersimpan, dapat ditulis ke satu berkas dan dibawa ke perangkat lain atau dipulihkan setelah pemasangan bersih. Di **Pengaturan**, pada **Cadangan pengaturan**:
+Penyiapan Magnus Backup itu sendiri, yaitu tujuan, jadwal, prasetel, dan kredensial tersimpan, dapat ditulis ke satu berkas dan dibawa ke perangkat lain atau dipulihkan setelah pemasangan bersih. Di **Pengaturan**, pada **Cadangan pengaturan**:
 
 - **Ekspor pengaturan** menulis berkas terenkripsi ke `VDBackup/.export`. Ia selalu meminta frasa sandi, karena berkas berisi kata sandi jarak jauh Anda.
 - **Impor pengaturan** membaca kembali berkas semacam itu dan menggabungkannya ke perangkat ini, tanpa menghapus apa pun yang sudah ada.
@@ -506,7 +506,7 @@ Penyiapan VDBackup itu sendiri, yaitu tujuan, jadwal, prasetel, dan kredensial t
 
 ## 8. Penjadwalan dan retensi
 
-VDBackup bisa menjalankan backup, dan restore, secara otomatis sesuai jadwal. Di penjadwal Anda menetapkan
+Magnus Backup bisa menjalankan backup, dan restore, secara otomatis sesuai jadwal. Di penjadwal Anda menetapkan
 sebuah pekerjaan dengan:
 
 - sebuah **target**: satu aplikasi, sekumpulan aplikasi, atau **semua aplikasi** (dikurangi daftar
@@ -562,7 +562,7 @@ backup, restore, penghapusan, jalankan terjadwal dan otomatis, serta pemangkasan
 Jika Anda datang dari Neo-Backup atau Android-DataBackup, Anda tidak harus memulai
 dari awal. Dari tab **Cadangan** Anda bisa **mengimpor** backup yang sudah ada:
 
-1. Arahkan VDBackup ke lokasi backup Neo-Backup atau Android-DataBackup Anda yang sudah ada
+1. Arahkan Magnus Backup ke lokasi backup Neo-Backup atau Android-DataBackup Anda yang sudah ada
    (import-scan mendaftar apa yang ia temukan di sana).
 2. Pilih backup mana yang akan diimpor.
 3. Mulai impor. Seperti operasi panjang lainnya ia berjalan terlepas dengan kemajuan live.
@@ -574,17 +574,17 @@ dibutuhkan, dan kata sandi dipakai hanya untuk mendekripsi, tidak pernah disimpa
 ## 10. SSAID (ANDROID_ID perangkat)
 
 SSAID adalah `ANDROID_ID` per-aplikasi, sebuah pengenal tingkat-perangkat yang dibaca beberapa aplikasi.
-VDBackup bisa membackup dan merestorenya, tetapi ini adalah hal paling sensitif yang
+Magnus Backup bisa membackup dan merestorenya, tetapi ini adalah hal paling sensitif yang
 disentuhnya, jadi ia ditangani dengan kehati-hatian ekstra:
 
-- **Ia OPSIONAL dan MATI secara default.** VDBackup **tidak pernah** akan menangkap atau merestore
+- **Ia OPSIONAL dan MATI secara default.** Magnus Backup **tidak pernah** akan menangkap atau merestore
   SSAID kecuali Anda mengaktifkannya secara eksplisit untuk pekerjaan itu. WebUI menampilkan pemberitahuan
   "Optional" yang ditandai jelas dan disorot di mana pun SSAID muncul (backup, restore dan
   impor), dan ia tetap mati hingga Anda ikut serta.
 - **Ia berlaku hanya setelah reboot saat restore.** Penyedia pengaturan Android men-cache
   nilai-nilai ini, jadi SSAID yang direstore berlaku hanya setelah Anda reboot perangkat.
 - **Nilai sebelumnya selalu dibackup terlebih dahulu.** Sebelum menimpa SSAID mana pun,
-  VDBackup menyalin `settings_ssaid.xml` yang live byte-demi-byte ke backup bertanda-waktu
+  Magnus Backup menyalin `settings_ssaid.xml` yang live byte-demi-byte ke backup bertanda-waktu
   (yang tidak pernah dihapus-otomatis). Jika salinan pengaman itu tidak bisa dibuat, penimpaan
   tidak terjadi. Untuk rollback, restore file tersimpan itu dan reboot.
 
@@ -596,7 +596,7 @@ secara sengaja). Untuk backup aplikasi dan data biasa Anda tidak membutuhkannya.
 
 Backup Anda **tidak terkunci pada modul ini** dan **tidak pernah terikat-perangkat-keras**.
 Semuanya memakai format standar, jadi Anda bisa membuka backup di Windows, macOS atau Linux
-tanpa VDBackup terpasang.
+tanpa Magnus Backup terpasang.
 
 Folder backup Full berisi `manifest.json` (sumber kebenaran yang menjelaskan setiap
 file, versi aplikasi dan pemilik/konteks asli), APK sebagai `*.apk.zst`, dan
@@ -619,9 +619,9 @@ Perhatikan bahwa konteks SELinux, uid/gid dan mode disimpan di dalam tar dan han
 diterapkan ulang dengan benar saat Anda merestore di Android, di PC Anda tetap mendapat semua file Anda,
 hanya tanpa kepemilikan spesifik-Android ditegakkan.
 
-## 12. Mengendalikan VDBackup dari asisten AI
+## 12. Mengendalikan Magnus Backup dari asisten AI
 
-VDBackup dibangun agar ramah terhadap asisten dan agen AI, bukan hanya orang. WebUI
+Magnus Backup dibangun agar ramah terhadap asisten dan agen AI, bukan hanya orang. WebUI
 hanyalah salah satu klien dari sebuah JSON API kecil, sebuah agen bisa mengelola **setiap** tindakan
 modul secara headless melalui API yang sama itu (setiap perintah mengembalikan satu objek JSON
 tunggal, operasi panjang berjalan terlepas dan Anda poll kemajuannya, dan pengaman yang sama
@@ -671,7 +671,7 @@ pemulihan berdasarkan desain, passphrase itulah yang melindungi backup. Jaga aga
 
 ## 14. Menghapus instalasi
 
-Copot VDBackup seperti modul lain dari pengelola KernelSU / APatch / Magisk Anda. Pencopotan **mempertahankan penyiapan Anda** dan hanya menghapus status sementara, jadi memasang ulang nanti mengambil kembali konfigurasi, tujuan, dan jadwal Anda. Ia menyimpan cadangan Anda di `/sdcard/VDBackup` (format standar, dapat dibuka di PC tanpa modul), konfigurasi Anda di `/data/adb/vdbackup`, dan kredensial tersimpan Anda, rclone.conf, serta kunci age di `/data/misc_ce/0/vdbackup` yang terenkripsi-kredensial (terkunci hingga pembukaan kunci pertama). Untuk menghapus salah satunya juga, hapus direktori itu secara manual setelah mencopot.
+Copot Magnus Backup seperti modul lain dari pengelola KernelSU / APatch / Magisk Anda. Pencopotan **mempertahankan penyiapan Anda** dan hanya menghapus status sementara, jadi memasang ulang nanti mengambil kembali konfigurasi, tujuan, dan jadwal Anda. Ia menyimpan cadangan Anda di `/sdcard/VDBackup` (format standar, dapat dibuka di PC tanpa modul), konfigurasi Anda di `/data/adb/vdbackup`, dan kredensial tersimpan Anda, rclone.conf, serta kunci age di `/data/misc_ce/0/vdbackup` yang terenkripsi-kredensial (terkunci hingga pembukaan kunci pertama). Untuk menghapus salah satunya juga, hapus direktori itu secara manual setelah mencopot.
 
 <!-- doc-footer -->
 

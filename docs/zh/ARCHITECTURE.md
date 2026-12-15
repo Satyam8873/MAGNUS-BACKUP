@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,7 +29,7 @@
 
 # 架构
 
-VDBackup 是一个 root WebUI 模块。它分为三层：**WebUI**(你所看到的部分)、
+Magnus Backup 是一个 root WebUI 模块。它分为三层：**WebUI**(你所看到的部分)、
 **shell 后端**(以 root 身份完成实际工作的部分),以及**捆绑的二进制文件**
 (归档工具和传输工具)。一切都已经以 root 身份运行,因此核心功能既没有
 权限请求提示,也没有配套应用。
@@ -100,11 +100,11 @@ VDBackup 是一个 root WebUI 模块。它分为三层：**WebUI**(你所看到�
   仍是一个小的非敏感标记,使每条"这里存着一个备份"的路径仍然有效。一个微小的列表存根被保存两份 -
   用设备密钥加密(WebUI 无需口令即可快速列出),以及用口令加密(移动到另一台设备的备份在那里仍可被
   列出)。目录保留其 `<package>/<timestamp>` 名称,因此包名是路径仍会暴露的唯一东西,其余一切都被封存。
-- **向前兼容的恢复。** 恢复绝不会因为备份陈旧而拒绝它,较旧的 VDBackup 会悄悄
-  跳过它不认识的条目类型,而不是失败。因此,较新的 VDBackup 能够恢复任何较旧的
+- **向前兼容的恢复。** 恢复绝不会因为备份陈旧而拒绝它,较旧的 Magnus Backup 会悄悄
+  跳过它不认识的条目类型,而不是失败。因此,较新的 Magnus Backup 能够恢复任何较旧的
   备份,而标准格式的归档无论如何都能手动恢复。
 
-简而言之:VDBackup 曾经写入的任何内容,未来的每一个 VDBackup(以及一台普通
+简而言之:Magnus Backup 曾经写入的任何内容,未来的每一个 Magnus Backup(以及一台普通
 PC)都仍然能够恢复。以破坏先前备份的方式更改格式是不被允许的;新功能都添加在
 `format_version` 和新的、追加式的字段之后。
 

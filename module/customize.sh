@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # ======================================================================
-#  VD BACKUP  ::  root backup & restore, no grant prompt
+#  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
 #  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 #
 #  Copyright (C) 2026  VD171
@@ -26,8 +26,8 @@ SKIPUNZIP=0
 STATE_DIR=/data/adb/vdbackup
 
 ui_print ""
-ui_print "  VD BACKUP: root backup & restore"
-ui_print "  https://github.com/VD171/VD-Backup"
+ui_print "  MAGNUS BACKUP: root backup & restore"
+ui_print "  https://github.com/Satyam8873/MAGNUS-BACKUP"
 ui_print ""
 
 # --- environment guards -------------------------------------------------
@@ -178,7 +178,7 @@ set_perm "$MODPATH/service.sh" 0 0 0755
 [ -d "$MODPATH/vdlu/verify" ] && set_perm_recursive "$MODPATH/vdlu/verify" 0 0 0755 0755
 
 # --- ready without a reboot --------------------------------------------
-# VDBackup is self-contained (WebUI + helper + bundled binaries live under the
+# Magnus Backup is self-contained (WebUI + helper + bundled binaries live under the
 # module dir); it needs no magic mount, Zygisk or sepolicy. Managers stage modules
 # under modules_update/ and only activate them on reboot, but since we have nothing
 # to mount, copy ourselves into the active modules/ dir so the WebUI works NOW.
@@ -200,5 +200,5 @@ fi
 
 ui_print ""
 ui_print "- Ready to use NOW, no reboot needed."
-ui_print "  Open the VDBackup WebUI from your root manager to run backups."
+ui_print "  Open the Magnus Backup WebUI from your root manager to run backups."
 ui_print ""

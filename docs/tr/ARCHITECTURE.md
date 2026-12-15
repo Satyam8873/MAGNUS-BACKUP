@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,7 +29,7 @@
 
 # Mimari
 
-VDBackup bir root WebUI modülüdür. Üç katmanı vardır: **WebUI** (gördüğünüz şey),
+Magnus Backup bir root WebUI modülüdür. Üç katmanı vardır: **WebUI** (gördüğünüz şey),
 **shell arka ucu** (işi yapan şey, root olarak) ve **paketlenmiş ikili dosyalar**
 (arşivleyiciler ve taşıyıcılar). Her şey zaten root olarak çalışır, bu yüzden hiçbir
 izin istemi yoktur ve çekirdek özellikler için bir yardımcı uygulama yoktur.
@@ -107,11 +107,11 @@ derlemeleri kapsanmaz. İlk genel sürümden itibaren, aşağıdaki söz mutlakt
   yedek orada listelenebilir kalır). Dizin, `<package>/<timestamp>` adını korur, dolayısıyla
   paket, yolun hâlâ açığa çıkardığı tek şeydir ve geri kalan her şey mühürlüdür.
 - **İleriye dönük uyumlu geri yükleme.** Geri yükleme bir yedeği eski olduğu için asla reddetmez ve
-  daha eski bir VDBackup, bilmediği öğe türlerini başarısız olmak yerine sessizce atlar. Bu nedenle daha yeni bir
-  VDBackup, herhangi bir daha eski yedeği geri yükler ve standart biçimli arşivler her durumda elle
+  daha eski bir Magnus Backup, bilmediği öğe türlerini başarısız olmak yerine sessizce atlar. Bu nedenle daha yeni bir
+  Magnus Backup, herhangi bir daha eski yedeği geri yükler ve standart biçimli arşivler her durumda elle
   geri yüklenebilir kalır.
 
-Kısacası: VDBackup'ın şimdiye dek yazdığı her şey, gelecekteki her VDBackup (ve sade bir PC)
+Kısacası: Magnus Backup'ın şimdiye dek yazdığı her şey, gelecekteki her Magnus Backup (ve sade bir PC)
 hâlâ geri yükleyebilir. Biçimi, önceki bir yedeği bozacak şekilde değiştirmek
 yasaktır, yeni yetenekler `format_version` ve yeni, eklenen alanların arkasına eklenir.
 

@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# VDBackup, PC에서 백업 복구하기 (Windows / macOS / Linux)
+# Magnus Backup, PC에서 백업 복구하기 (Windows / macOS / Linux)
 
-VDBackup 백업은 **표준 형식**을 사용하므로, 이 모듈 없이 어디서나 열 수 있습니다.
+Magnus Backup 백업은 **표준 형식**을 사용하므로, 이 모듈 없이 어디서나 열 수 있습니다.
 백업 폴더에는 `manifest.json`, APK (`*.apk.zst`), 데이터 아카이브
 (`<item>.tar.zst`, `.tar.gz` 또는 `.tar.lz4`)가 들어 있으며, 선택적으로 끝에 `.age`가
 붙어 암호화됩니다.

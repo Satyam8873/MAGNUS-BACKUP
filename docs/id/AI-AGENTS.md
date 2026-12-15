@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# Mengendalikan VDBackup dari agen AI
+# Mengendalikan Magnus Backup dari agen AI
 
-VDBackup dibangun agar asisten atau agen AI dapat mengelola **setiap** konten dan
+Magnus Backup dibangun agar asisten atau agen AI dapat mengelola **setiap** konten dan
 tindakan modul secara headless, dengan cara yang sama seperti orang melakukannya melalui WebUI.
 WebUI hanyalah salah satu klien dari sebuah JSON API kecil, agen Anda adalah klien lainnya. Gunakan API,
 jangan scrape WebUI.
@@ -367,7 +367,7 @@ permintaan pengguna yang langsung dan disengaja.
 
 `path-backup` / `path-restore` membackup dan merestore **sembarang path absolut**: sebuah folder
 atau satu file, di penyimpanan bersama atau di bawah `/data`, di luar model per-app. Arsip ditulis
-sebagai `tar.zst` plus sebuah `manifest.json` dalam format milik VDBackup sendiri (disegel SHA-256,
+sebagai `tar.zst` plus sebuah `manifest.json` dalam format milik Magnus Backup sendiri (disegel SHA-256,
 dengan kit RECOVERY saat terenkripsi) di bawah `.paths/` di direktori backups.
 
 ```json

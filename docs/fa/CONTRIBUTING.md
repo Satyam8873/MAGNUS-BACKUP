@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,14 +27,14 @@
 
 ---
 
-# مشارکت در VDBackup
+# مشارکت در Magnus Backup
 
-ممنون که کمک می‌کنید! VDBackup طوری طراحی شده که مشارکت در آن آسان باشد. این راهنما به شما می‌گوید
+ممنون که کمک می‌کنید! Magnus Backup طوری طراحی شده که مشارکت در آن آسان باشد. این راهنما به شما می‌گوید
 چیزها کجا قرار دارند و معدود قراردادهایی که رعایت می‌کنیم.
 
 ## نگاهی کلی به پروژه
 
-VDBackup یک **ماژول WebUI برای KernelSU/APatch/Magisk** است: اسکریپت‌های شل + یک WebUI با
+Magnus Backup یک **ماژول WebUI برای KernelSU/APatch/Magisk** است: اسکریپت‌های شل + یک WebUI با
 vanilla-JS + باینری‌های استاتیک به ازای هر ABI. برای قابلیت‌های اصلی هیچ اپی لازم نیست. ببینید
 [ARCHITECTURE.md](ARCHITECTURE.md) و [docs/FILE-STRUCTURE.md](FILE-STRUCTURE.md).
 
@@ -54,7 +54,7 @@ Android-DataBackup** است, اجتماع قابلیت‌های آن‌ها زی
   [docs/AI-AGENTS.md](AI-AGENTS.md) هستند.
 - وصله‌های کمک‌گرفته از هوش مصنوعی با همان شرایطی که هر وصله دیگری بررسی و پذیرفته می‌شود, بر اساس
   درستی، شفافیت و قراردادهای زیر، نه بر اساس اینکه چه کسی (یا چه چیزی) آن را نوشته است.
-- اگر VDBackup را از یک عامل اجرا می‌کنید، خروجی JSON `helper.sh` را به عنوان
+- اگر Magnus Backup را از یک عامل اجرا می‌کنید، خروجی JSON `helper.sh` را به عنوان
   قرارداد به کار ببرید؛ WebUI را اسکرپ نکنید.
 - یک معیار برای همه: قابلیت‌های واقعی هرگز تضعیف نمی‌شوند، اسرار و داده دستگاه
   هرگز وارد مخزن نمی‌شوند (ببینید [.gitignore](../../.gitignore) سخت‌گیرانه)، و کنش‌های
@@ -63,7 +63,7 @@ Android-DataBackup** است, اجتماع قابلیت‌های آن‌ها زی
 ## راه‌اندازی توسعه
 
 - برای تست به یک دستگاه/شبیه‌ساز روت‌شده (KernelSU، APatch یا Magisk) نیاز دارید.
-- زیپ قابل‌فلش را بسازید: `cd module && zip -r9 ../VD-Backup-dev.zip .` سپس آن را فلش کنید.
+- زیپ قابل‌فلش را بسازید: `cd module && zip -r9 ../MAGNUS-BACKUP-dev.zip .` سپس آن را فلش کنید.
 - WebUI در `module/webroot/` است (آن را از مدیر روت باز کنید). بک‌اند
   `module/helper.sh` (دیسپچر) و `module/worker.sh` (موتور جداشده) است.
 - باینری‌های بومی در `module/bin/<abi>/` قرار دارند و توسط CI

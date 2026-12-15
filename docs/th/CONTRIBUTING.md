@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,14 +27,14 @@
 
 ---
 
-# การร่วมพัฒนา VDBackup
+# การร่วมพัฒนา Magnus Backup
 
-ขอบคุณที่ช่วยกัน! VDBackup ถูกออกแบบมาให้ร่วมพัฒนาได้ง่าย คู่มือนี้จะบอกคุณ
+ขอบคุณที่ช่วยกัน! Magnus Backup ถูกออกแบบมาให้ร่วมพัฒนาได้ง่าย คู่มือนี้จะบอกคุณ
 ว่าสิ่งต่าง ๆ อยู่ที่ไหนและมีข้อตกลงไม่กี่ข้อที่เรายึดถือ
 
 ## ภาพรวมโครงการ
 
-VDBackup เป็น **โมดูล WebUI ของ KernelSU/APatch/Magisk**: shell script + WebUI แบบ vanilla-JS
+Magnus Backup เป็น **โมดูล WebUI ของ KernelSU/APatch/Magisk**: shell script + WebUI แบบ vanilla-JS
 + binary แบบ static ต่อ ABI ไม่ต้องใช้แอปสำหรับฟีเจอร์หลัก ดู
 [ARCHITECTURE.md](ARCHITECTURE.md) และ [docs/FILE-STRUCTURE.md](FILE-STRUCTURE.md)
 
@@ -54,7 +54,7 @@ backup เดิมของ Neo-Backup และ Android-DataBackup เพื�
   [docs/AI-AGENTS.md](AI-AGENTS.md)
 - แพตช์ที่ช่วยเขียนโดย AI จะได้รับการตรวจและยอมรับด้วยเกณฑ์เดียวกับอื่น ๆ, โดยดูที่
   ความถูกต้อง ความชัดเจน และข้อตกลงด้านล่าง ไม่ใช่ว่าใคร (หรืออะไร) เป็นคนเขียน
-- หากคุณขับเคลื่อน VDBackup จาก agent ให้ใช้ output แบบ JSON ของ `helper.sh` เป็น
+- หากคุณขับเคลื่อน Magnus Backup จาก agent ให้ใช้ output แบบ JSON ของ `helper.sh` เป็น
   สัญญา (contract) อย่าขูด (scrape) WebUI
 - มาตรฐานเดียวกันสำหรับทุกคน: ฟีเจอร์จริงจะไม่ถูกทำให้อ่อนลง ความลับและข้อมูลอุปกรณ์
   จะไม่เข้าไปอยู่ใน repo (ดู [.gitignore](../../.gitignore) ที่เข้มงวด) และการกระทำที่
@@ -63,7 +63,7 @@ backup เดิมของ Neo-Backup และ Android-DataBackup เพื�
 ## การตั้งค่าสำหรับนักพัฒนา
 
 - คุณต้องมีอุปกรณ์/อีมูเลเตอร์ที่ root แล้ว (KernelSU, APatch หรือ Magisk) เพื่อทดสอบ
-- สร้าง zip ที่แฟลชได้: `cd module && zip -r9 ../VD-Backup-dev.zip .` แล้วแฟลชมัน
+- สร้าง zip ที่แฟลชได้: `cd module && zip -r9 ../MAGNUS-BACKUP-dev.zip .` แล้วแฟลชมัน
 - WebUI คือ `module/webroot/` (เปิดจากตัวจัดการ root) แบ็กเอนด์คือ
   `module/helper.sh` (dispatcher) และ `module/worker.sh` (เอนจินแบบ detached)
 - binary เนทีฟอยู่ใน `module/bin/<abi>/` และสร้างโดย CI

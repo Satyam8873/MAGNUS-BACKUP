@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -23,7 +23,7 @@
    E-mail         : vd.priv8@pm.me
   ======================================================================
 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" role="img" aria-label="VDBackup">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" role="img" aria-label="Magnus Backup">
   <defs>
     <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
@@ -42,19 +42,19 @@
     </linearGradient>
   </defs>
 
-  <!-- green arrow, pointing LEFT (tucks behind the V) -->
+  <!-- green and red arrows frame the Magnus monogram -->
   <path d="M58 150 L150 92 L150 123 L300 123 L300 177 L150 177 L150 208 Z" fill="url(#green)"/>
-  <!-- red arrow, pointing RIGHT (tucks behind the D) -->
+  <!-- red arrow, pointing RIGHT -->
   <path d="M602 150 L510 92 L510 123 L360 123 L360 177 L510 177 L510 208 Z" fill="url(#red)"/>
 
-  <!-- VD monogram: bold italic, metallic silver, dark bevel + drop -->
+  <!-- M monogram: bold italic, metallic silver, dark bevel + drop -->
   <g transform="translate(330 150) skewX(-10)">
     <text x="3" y="6" text-anchor="middle" dominant-baseline="central"
           font-family="'Arial Black','Arial',sans-serif" font-weight="900" font-style="italic"
-          font-size="214" letter-spacing="-10" fill="#0c0e11">VD</text>
+          font-size="170" letter-spacing="-10" fill="#0c0e11">M</text>
     <text x="0" y="0" text-anchor="middle" dominant-baseline="central"
           font-family="'Arial Black','Arial',sans-serif" font-weight="900" font-style="italic"
-          font-size="214" letter-spacing="-10"
-          fill="url(#silver)" stroke="#16191f" stroke-width="5" paint-order="stroke">VD</text>
+          font-size="170" letter-spacing="-10"
+          fill="url(#silver)" stroke="#16191f" stroke-width="5" paint-order="stroke">M</text>
   </g>
 </svg>

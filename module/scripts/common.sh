@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # ======================================================================
-#  VD BACKUP  ::  shared backend library (VD-Kit COMMON SSOT)
+#  MAGNUS BACKUP  ::  shared backend library (VD-Kit COMMON SSOT)
 #  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 #
 #  Copyright (C) 2026  VD171
@@ -97,7 +97,7 @@ _sysmount_collision() {   # <pkg>
   done
   return 1
 }
-# Cross-tool mutex for the shared vdsysmount module (VDInstaller and VDBackup both mutate it). The lock dir
+# Cross-tool mutex for the shared vdsysmount module (VDInstaller and Magnus Backup both mutate it). The lock dir
 # lives OUTSIDE the mounted module so it never leaks into /system. A SIGKILLed holder cannot release it, so a
 # lock older than 30s is stolen (a reboot can power the device off, so waiting for the boot-sweep is not acceptable).
 SMLOCK=/data/adb/.vdsysmount.lock

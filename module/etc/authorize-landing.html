@@ -1,6 +1,6 @@
 <!--
  ======================================================================
-  VD BACKUP  ::  root backup & restore, no grant prompt
+  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
   Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
   Copyright (C) 2026  VD171
@@ -23,7 +23,7 @@
  ======================================================================
 
   rclone authorize --template: the OAuth landing page the device browser shows
-  after sign-in. Styled like the VDBackup WebUI so the sign-in feels in-app.
+  after sign-in. Styled like the Magnus Backup WebUI so the sign-in feels in-app.
   Go template: .OK is rclone's success flag (bool). Do NOT branch on .Error:
   rclone's AuthResult implements the error interface, so printing .Error calls a
   method that always returns a non-empty string (even on success). Branching
@@ -35,7 +35,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VDBackup</title>
+<title>Magnus Backup</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -72,8 +72,8 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </div>
     <h1>Sign-in failed</h1>
-    <p>The authorization did not complete. You can close this tab, return to VDBackup and try again.</p>
-    <div class="brand">VDBackup</div>
+    <p>The authorization did not complete. You can close this tab, return to Magnus Backup and try again.</p>
+    <div class="brand">Magnus Backup</div>
   </div>
   {{ else }}
   <div class="card">
@@ -81,9 +81,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
     </div>
     <h1>Authorized</h1>
-    <p>You are signed in. Close this tab and return to VDBackup.</p>
+    <p>You are signed in. Close this tab and return to Magnus Backup.</p>
     <p class="hint">The cloud remote is saved automatically when you go back to the app.</p>
-    <div class="brand">VDBackup</div>
+    <div class="brand">Magnus Backup</div>
   </div>
   {{ end }}
 </body>

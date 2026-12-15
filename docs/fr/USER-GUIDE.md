@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# Guide utilisateur de VDBackup
+# Guide utilisateur de Magnus Backup
 
-Une présentation complète et accessible de VDBackup, de l'installation du module à la création de
+Une présentation complète et accessible de Magnus Backup, de l'installation du module à la création de
 votre première sauvegarde, sa restauration, son envoi vers le cloud, sa planification, et son ouverture
 sur un PC des années plus tard. Si vous avez déjà utilisé Swift Backup, Neo-Backup ou
 Android-DataBackup, cela vous semblera familier, sauf que tout se passe au même
@@ -37,7 +37,7 @@ endroit, sans rien à "autoriser".
 
 ## Table des matières
 
-- [1. Ce qu'est VDBackup](#1-ce-quest-vdbackup)
+- [1. Ce qu'est Magnus Backup](#1-ce-quest-vdbackup)
 - [2. Prérequis](#2-prérequis)
 - [3. Installation et premier lancement](#3-installation-et-premier-lancement)
 - [4. Visite de la WebUI](#4-visite-de-la-webui)
@@ -57,26 +57,26 @@ endroit, sans rien à "autoriser".
 - [9. Migrer : importer Neo-Backup et Android-DataBackup](#9-migrer--importer-neo-backup-et-android-databackup)
 - [10. SSAID (ANDROID_ID de l'appareil)](#10-ssaid-android_id-de-lappareil)
 - [11. Portabilité : ouvrir les sauvegardes sur un PC](#11-portabilité--ouvrir-les-sauvegardes-sur-un-pc)
-- [12. Piloter VDBackup depuis un assistant IA](#12-piloter-vdbackup-depuis-un-assistant-ia)
+- [12. Piloter Magnus Backup depuis un assistant IA](#12-piloter-vdbackup-depuis-un-assistant-ia)
 - [13. Dépannage et FAQ](#13-dépannage-et-faq)
 - [14. Désinstallation](#14-désinstallation)
 
 ---
 
-## 1. Ce qu'est VDBackup
+## 1. Ce qu'est Magnus Backup
 
-VDBackup est un module root avec une WebUI intégrée qui sauvegarde et restaure vos applications
+Magnus Backup est un module root avec une WebUI intégrée qui sauvegarde et restaure vos applications
 et leurs données. Il est conçu comme le successeur ouvert et root-natif de Swift Backup,
 Neo-Backup et Android-DataBackup : il vise à faire l'union de ce que font ces outils, en
 un seul endroit, et il peut même importer vos sauvegardes Neo-Backup et
 Android-DataBackup existantes afin que vous puissiez migrer sans rien perdre.
 
-La différence clé par rapport à une application de sauvegarde ordinaire : VDBackup fonctionne **entièrement
+La différence clé par rapport à une application de sauvegarde ordinaire : Magnus Backup fonctionne **entièrement
 depuis la WebUI de votre gestionnaire root**, et le module est déjà root. Il n'y a pas d'application compagne
 à installer pour les fonctions de base, pas d'invite "accorder su" à approuver, et rien à activer.
 Vous ouvrez la WebUI, choisissez ce qu'il faut sauvegarder, et vous lancez.
 
-Tout ce que VDBackup produit utilise des **formats standard** (tar, gzip, zstd, age, zip,
+Tout ce que Magnus Backup produit utilise des **formats standard** (tar, gzip, zstd, age, zip,
 restic), vos sauvegardes ne sont donc jamais enfermées dans le module et jamais liées à votre
 appareil précis. Voir la [section 11](#11-portabilité--ouvrir-les-sauvegardes-sur-un-pc).
 
@@ -91,7 +91,7 @@ appareil précis. Voir la [section 11](#11-portabilité--ouvrir-les-sauvegardes-
 ## 2. Prérequis
 
 - **Un appareil Android rooté** géré par **KernelSU**, **APatch** ou **Magisk**.
-  VDBackup s'installe comme un module depuis ce gestionnaire.
+  Magnus Backup s'installe comme un module depuis ce gestionnaire.
 - Assez d'espace de stockage libre pour vos sauvegardes (les sauvegardes locales résident sous le répertoire
   d'état du module, voir la [section 3](#3-installation-et-premier-lancement)).
 - Rien d'autre. Le module embarque tous les binaires dont il a besoin (tar, zstd, lz4, rclone,
@@ -104,7 +104,7 @@ et ils se dégradent proprement quand ils ne sont pas disponibles sur votre appa
 
 ## 3. Installation et premier lancement
 
-1. Téléchargez la dernière release `VD-Backup-vX.Y.zip`.
+1. Téléchargez la dernière release `MAGNUS-BACKUP-vX.Y.zip`.
 2. Dans votre gestionnaire KernelSU / APatch / Magisk, flashez le zip du module comme n'importe quel autre
    module.
 3. Il est utilisable immédiatement, **aucun redémarrage nécessaire**. (Un redémarrage n'est jamais pertinent
@@ -113,16 +113,16 @@ et ils se dégradent proprement quand ils ne sont pas disponibles sur votre appa
 
 **Quelle édition télécharger.** Chaque release est livrée en plusieurs éditions zip flashables, pour que vous ne téléchargiez que ce dont vous avez besoin. Choisissez-en une :
 
-- **`VD-Backup-<ver>-universal-full.zip`**: toutes les architectures CPU et tous les binaires intégrés, dont `rclone` (fournisseurs cloud : Google Drive, S3 et plus de 70 autres backends rclone) et `restic` (snapshots dédupliqués). Entièrement hors ligne, rien n'est jamais téléchargé. Fonctionne sur n'importe quel appareil. Le plus gros téléchargement.
-- **`VD-Backup-<ver>-universal-lite.zip`**: toutes les architectures, mais **sans** les deux plus gros binaires (`rclone` et `restic`). Le plus petit téléchargement, fait toujours les sauvegardes locales, SSH/SFTP et rsync sans aucun téléchargement, avec le chiffrement portable `age`. La première fois que vous utilisez une destination cloud (`rclone`) ou le mode instantané (`restic`), la WebUI propose de télécharger une seule fois ce petit module complémentaire propre à l'architecture (vérifié par SHA-256) et le met en cache, ensuite ces fonctions marchent aussi.
-- **`VD-Backup-<ver>-<abi>-full.zip`** (l'une parmi `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), une seule architecture avec tous les binaires intégrés (les mêmes fonctions que `universal-full` mais uniquement pour l'architecture de votre appareil, donc plus petit que `universal-full`).
+- **`MAGNUS-BACKUP-<ver>-universal-full.zip`**: toutes les architectures CPU et tous les binaires intégrés, dont `rclone` (fournisseurs cloud : Google Drive, S3 et plus de 70 autres backends rclone) et `restic` (snapshots dédupliqués). Entièrement hors ligne, rien n'est jamais téléchargé. Fonctionne sur n'importe quel appareil. Le plus gros téléchargement.
+- **`MAGNUS-BACKUP-<ver>-universal-lite.zip`**: toutes les architectures, mais **sans** les deux plus gros binaires (`rclone` et `restic`). Le plus petit téléchargement, fait toujours les sauvegardes locales, SSH/SFTP et rsync sans aucun téléchargement, avec le chiffrement portable `age`. La première fois que vous utilisez une destination cloud (`rclone`) ou le mode instantané (`restic`), la WebUI propose de télécharger une seule fois ce petit module complémentaire propre à l'architecture (vérifié par SHA-256) et le met en cache, ensuite ces fonctions marchent aussi.
+- **`MAGNUS-BACKUP-<ver>-<abi>-full.zip`** (l'une parmi `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), une seule architecture avec tous les binaires intégrés (les mêmes fonctions que `universal-full` mais uniquement pour l'architecture de votre appareil, donc plus petit que `universal-full`).
 
 Si vous connaissez l'architecture de votre appareil et voulez tout intégré, choisissez la **`<abi>-full`** correspondante (la plupart des téléphones sont en **`arm64-v8a`**). Si vous voulez le plus petit téléchargement et qu'un téléchargement unique vérifié par SHA-256, la première fois que vous utilisez les fournisseurs cloud (`rclone`) ou les snapshots (`restic`), ne vous dérange pas, choisissez **`universal-lite`**. Si vous voulez tout intégré sans aucun téléchargement (hors ligne / récupération) et n'êtes pas sûr de l'architecture, choisissez une édition **full**. À l'installation, le module ne conserve que l'architecture de votre appareil, quelle que soit l'édition que vous flashez.
 
 Au premier lancement, le module amorce une configuration par défaut (seulement si aucune n'existe encore), afin que
 vos réglages soient préservés d'une mise à jour du module à l'autre.
 
-**Où vivent les données d'état.** Les données de travail de VDBackup, votre configuration, les tâches planifiées,
+**Où vivent les données d'état.** Les données de travail de Magnus Backup, votre configuration, les tâches planifiées,
 les destinations enregistrées, les identifiants chiffrés, les journaux et la piste d'audit, et la zone de préparation -
 vivent sous :
 
@@ -192,11 +192,11 @@ Le flux de base : ouvrez **Applis**, choisissez une app, sélectionnez ce qu'il 
 réglez la compression et (optionnellement) le chiffrement, puis lancez. La progression apparaît en direct et une
 notification vous indique quand c'est terminé.
 
-Pendant qu'une sauvegarde ou une restauration est en cours, sa carte de progression comporte un bouton **Annuler**. Annuler une sauvegarde l'arrête et supprime toute copie partielle qu'elle avait commencée, de sorte que rien d'écrit à moitié ne subsiste. Annuler une restauration l'arrête aussi, mais l'app peut rester partiellement restaurée, donc VDBackup vous prévient d'abord, relancez la restauration pour la terminer.
+Pendant qu'une sauvegarde ou une restauration est en cours, sa carte de progression comporte un bouton **Annuler**. Annuler une sauvegarde l'arrête et supprime toute copie partielle qu'elle avait commencée, de sorte que rien d'écrit à moitié ne subsiste. Annuler une restauration l'arrête aussi, mais l'app peut rester partiellement restaurée, donc Magnus Backup vous prévient d'abord, relancez la restauration pour la terminer.
 
 Dans la boîte de dialogue de sauvegarde, tu peux aussi choisir la **destination** de cette sauvegarde, stockage local ou toute destination cloud/distante ajoutée, sans d'abord changer la destination par défaut dans les Paramètres.
 
-VDBackup exécute deux protections automatiques pendant une sauvegarde, toutes deux activées par défaut dans Settings. **"Faire une pause pour refroidir quand l'appareil chauffe"** laisse respirer une longue tâche et attend que l'appareil refroidisse s'il est vraiment chaud, de sorte qu'une grosse sauvegarde ne surchauffe jamais le téléphone, seul le rythme change, jamais la fidélité. **"Vérifier l'espace libre avant une sauvegarde par lots"** estime ce dont une sauvegarde de plusieurs apps aura besoin et s'arrête au début, plutôt qu'à mi-chemin, si le stockage ne pouvait pas la contenir.
+Magnus Backup exécute deux protections automatiques pendant une sauvegarde, toutes deux activées par défaut dans Settings. **"Faire une pause pour refroidir quand l'appareil chauffe"** laisse respirer une longue tâche et attend que l'appareil refroidisse s'il est vraiment chaud, de sorte qu'une grosse sauvegarde ne surchauffe jamais le téléphone, seul le rythme change, jamais la fidélité. **"Vérifier l'espace libre avant une sauvegarde par lots"** estime ce dont une sauvegarde de plusieurs apps aura besoin et s'arrête au début, plutôt qu'à mi-chemin, si le stockage ne pouvait pas la contenir.
 
 ### 5.1 Choisir ce qu'il faut sauvegarder
 
@@ -215,12 +215,12 @@ Un bon réglage par défaut pour "sauvegarder cette app complètement" est de to
 ne voulez que les données (par exemple pour déplacer une sauvegarde de jeu), vous pouvez désélectionner l'APK et les
 gros items OBB/media.
 
-VDBackup préserve aussi ce qui rend une restauration fidèle : contextes SELinux,
+Magnus Backup préserve aussi ce qui rend une restauration fidèle : contextes SELinux,
 propriété uid/gid, modes de fichier, attributs étendus (xattr) et capacités.
 
 ### 5.2 Modes de sauvegarde : Full, Snapshot, Mirror
 
-VDBackup propose trois modes. La WebUI présélectionne **Complète**, qui est le bon choix
+Magnus Backup propose trois modes. La WebUI présélectionne **Complète**, qui est le bon choix
 pour la plupart des gens.
 
 - **Complète**: une sauvegarde complète, autonome et portable, écrite en `tar.zst` (ou
@@ -249,11 +249,11 @@ Vous pouvez choisir la compression pour une sauvegarde Full :
   pratiquement n'importe quel ordinateur et dans la plupart des gestionnaires de fichiers, sans rien à installer en plus.
   Choisissez-le quand votre priorité est de pouvoir ouvrir l'archive n'importe où.
 
-Si vous ne choisissez pas, VDBackup utilise sa valeur par défaut configurée (zstd à un niveau raisonnable).
+Si vous ne choisissez pas, Magnus Backup utilise sa valeur par défaut configurée (zstd à un niveau raisonnable).
 
 ### 5.4 Chiffrement
 
-Le chiffrement est **optionnel** et portable. VDBackup chiffre avec **age** en utilisant une
+Le chiffrement est **optionnel** et portable. Magnus Backup chiffre avec **age** en utilisant une
 phrase secrète (scrypt), qui a été choisie spécifiquement pour la portabilité : n'importe quel outil `age`
 standard sur n'importe quel système d'exploitation peut déchiffrer votre sauvegarde avec seulement la phrase secrète.
 Le chiffrement n'est **jamais** lié aux clés matérielles de votre appareil, donc une sauvegarde chiffrée
@@ -284,14 +284,14 @@ sauvegarde, choisissez-en donc une forte, il n'y a pas de clé matérielle et pa
 
 Deux options de sûreté vous aident à faire confiance à une sauvegarde avant d'en dépendre :
 
-- **Verify**: après l'écriture, VDBackup re-hache chaque archive et la vérifie par rapport
+- **Verify**: après l'écriture, Magnus Backup re-hache chaque archive et la vérifie par rapport
   au manifeste. C'est **activé par défaut pour les sauvegardes Full**. Si un fichier ne correspond pas,
   la tâche échoue avec une erreur claire plutôt que de vous laisser avec une sauvegarde silencieusement corrompue.
 - **Dry-run**: planifie la tâche et rapporte les tailles qu'elle produirait **sans rien
   écrire**. Utilisez-le pour estimer l'espace ou pour vérifier votre sélection d'items avant de lancer
   la vraie opération.
 
-Quand une sauvegarde part vers une destination **cloud**, VDBackup ajoute deux garde-fous
+Quand une sauvegarde part vers une destination **cloud**, Magnus Backup ajoute deux garde-fous
 supplémentaires. Il effectue une étape finale **vérifiée par somme de contrôle** qui revérifie la
 copie téléversée face à l'original sur le remote, et fait échouer la tâche (plutôt que de laisser
 une copie corrompue dans le cloud) s'ils ne correspondent pas. Et avant un téléversement Full, il
@@ -338,7 +338,7 @@ système sont simplement réappliqués.
 ### 5.7 Sauvegardes autonomes de dossiers et de fichiers
 
 Parfois vous voulez sauvegarder un simple dossier ou fichier qui n'est pas une app, un dossier
-d'appareil photo, un répertoire de documents, une seule base de données. VDBackup peut sauvegarder
+d'appareil photo, un répertoire de documents, une seule base de données. Magnus Backup peut sauvegarder
 **n'importe quel chemin absolu** sur le stockage partagé ou sous `/data`, avec le même format portable
 qu'une sauvegarde d'app : une archive `tar.zst` plus un `manifest.json`, scellé en SHA-256, avec une
 note RECOVERY quand vous la chiffrez. Ces sauvegardes de chemin sont conservées séparément, sous un
@@ -356,14 +356,14 @@ dossier `.paths` dans votre répertoire de sauvegardes.
 ### 5.8 Fichiers système (`/data/adb`)
 
 `/data/adb` est l'endroit où votre gestionnaire root conserve les modules installés, leurs données et
-leur configuration, l'environnement root lui-même. VDBackup peut le sauvegarder, en entier ou en partie,
+leur configuration, l'environnement root lui-même. Magnus Backup peut le sauvegarder, en entier ou en partie,
 afin que vous emportiez votre configuration root à travers un effacement ou un changement de ROM.
 
 - **Total ou sélectif.** Sauvegardez tout `/data/adb`, ou ouvrez l'arborescence de fichiers et choisissez
   exactement les dossiers et fichiers que vous voulez, un dossier à moitié coché n'inclut que les enfants
   que vous avez cochés.
 - **Tout reste entre vos mains.** L'arbre est neutre, rien n'est présélectionné ni masqué, hormis les
-  fichiers de travail propres à VDBackup, qui sinon ne sauvegarderaient que lui-même. La compression et le
+  fichiers de travail propres à Magnus Backup, qui sinon ne sauvegarderaient que lui-même. La compression et le
   chiffrement sont les mêmes options portables que pour toute autre sauvegarde.
 - **La restauration garde root fonctionnel.** Chaque fichier est réécrit avec son propriétaire, son groupe,
   son mode et son contexte SELinux d'origine, un fichier à la fois, sur l'arbre vivant (jamais un effacement
@@ -371,21 +371,21 @@ afin que vous emportiez votre configuration root à travers un effacement ou un 
   root démarre toujours.
 - **Avancé.** Ceci touche directement l'environnement root. La restauration est destructrice et vous demande
   de confirmer, une restauration sélective ne réécrit que les chemins que vous avez choisis. Avant
-  d'écraser quoi que ce soit, VDBackup prend un snapshot de retour en arrière exactement des chemins
+  d'écraser quoi que ce soit, Magnus Backup prend un snapshot de retour en arrière exactement des chemins
   qu'il va toucher, conservé hors de `/data/adb`, de sorte que la restauration peut être annulée, et si
   ce snapshot ne peut pas être pris, la restauration s'arrête plutôt que d'écraser de façon irrécupérable.
 
 ## 6. Restaurer une sauvegarde
 
 Ouvrez l'onglet **Sauvegardes**, choisissez la sauvegarde que vous voulez, et démarrez la restauration. Parce que
-la restauration est une action destructrice, VDBackup vous demande de **confirmer** d'abord, et il
+la restauration est une action destructrice, Magnus Backup vous demande de **confirmer** d'abord, et il
 enregistre l'action dans un journal d'audit local.
 
-Une restauration est **fidèle** : VDBackup efface l'état actuel de l'app et extrait la
+Une restauration est **fidèle** : Magnus Backup efface l'état actuel de l'app et extrait la
 sauvegarde, de sorte que l'app est ramenée à l'**état exact** capturé dans cette sauvegarde
 (y compris propriété, modes, contextes SELinux et xattr). Ce n'est pas une fusion, c'est une
 vraie restauration au point temporel de la sauvegarde. Parce qu'une restauration s'exécute en
-root, VDBackup vérifie aussi chaque archive avant d'extraire quoi que ce soit et refuse une archive
+root, Magnus Backup vérifie aussi chaque archive avant d'extraire quoi que ce soit et refuse une archive
 altérée qui tente d'écrire hors de sa cible, de sorte qu'une sauvegarde modifiée ne peut jamais
 écraser le reste de votre système.
 
@@ -409,7 +409,7 @@ Options de restauration utiles :
   données système des paquets (sauvegardée d'abord) et prend effet après un redémarrage.
 - **Restaurer en tant qu'appli système**: pour une appli qui était une appli système, cochez
   **Restaurer en tant qu'appli système** sur l'écran de restauration. Au lieu de l'installer dans
-  `/data`, VDBackup monte l'APK sauvegardé (et ses splits) sous `/system`, de sorte que le système la
+  `/data`, Magnus Backup monte l'APK sauvegardé (et ses splits) sous `/system`, de sorte que le système la
   reconnaisse comme une vraie appli système au **prochain redémarrage**, et ses données sont alors
   appliquées. Un redémarrage est nécessaire, et les données d'une sauvegarde chiffrée se restaurent à la
   main après ce redémarrage. Comme pour toute appli montée en système, pensez à la masquer avec
@@ -427,12 +427,12 @@ pouvez aussi plafonner le nombre de sauvegardes à conserver par app (rétention
 élaguées automatiquement.
 
 **Monter une app installée en tant qu'app système.** Depuis l'historique de sauvegardes d'une app, **Mount as
-system** prépare l'APK de l'app dans un sous-module d'overlay VDBackup afin que le gestionnaire root la serve
+system** prépare l'APK de l'app dans un sous-module d'overlay Magnus Backup afin que le gestionnaire root la serve
 depuis `/system/app` (ou `/system/priv-app`), la vraie partition `/system` n'est jamais touchée. Une app privilégiée obtient aussi sa liste d'autorisation privapp-permissions écrite automatiquement, de sorte que ses permissions privilégiées sont accordées sur les ROMs qui les imposent. Avec
 **NoMount** sur KernelSU, cela s'applique en direct, sinon cela s'applique après un redémarrage. Cela ne
 dépend jamais de l'installation de NoMount. La liste **Applis système montées** dans l'onglet
 Sauvegardes affiche chaque appli montée de cette façon, vous laisse en **démonter** une et vérifie si
-chacune est réellement masquée dans HMA-OSS. Après un montage, VDBackup suggère de masquer l'appli
+chacune est réellement masquée dans HMA-OSS. Après un montage, Magnus Backup suggère de masquer l'appli
 avec **HMA-OSS** et son chemin de montage avec **SUSFS**, afin qu'une appli système que vous avez
 ajoutée ne révèle pas le root.
 
@@ -485,7 +485,7 @@ cloud, manuel ou planifié, téléversement ou restauration, vérifie d'abord la
 et refuse de s'exécuter sur la mauvaise, de sorte qu'une politique Wi-Fi uniquement ne dépense jamais de données mobiles.
 Les sauvegardes locales ne sont jamais affectées.
 
-**Gardez une copie locale, ou passez en distant-seul.** Quand une sauvegarde va vers un distant que VDBackup peut lister et récupérer lui-même (Telegram ou un distant rclone), elle est **distant-seul par défaut** : la sauvegarde est téléversée et rien n'est conservé sur cet appareil, ce qui économise de l'espace et ne laisse aucune trace locale. Activez dans Settings **"Conserver une copie locale quand une sauvegarde part vers une destination"** pour garder aussi la copie sur l'appareil, pour une restauration locale instantanée. Dans les deux cas, vous pouvez récupérer une sauvegarde distante avec **Restaurer depuis un distant cloud** dans l'onglet Backups, qui liste vos sauvegardes distantes et récupère celle que vous choisissez.
+**Gardez une copie locale, ou passez en distant-seul.** Quand une sauvegarde va vers un distant que Magnus Backup peut lister et récupérer lui-même (Telegram ou un distant rclone), elle est **distant-seul par défaut** : la sauvegarde est téléversée et rien n'est conservé sur cet appareil, ce qui économise de l'espace et ne laisse aucune trace locale. Activez dans Settings **"Conserver une copie locale quand une sauvegarde part vers une destination"** pour garder aussi la copie sur l'appareil, pour une restauration locale instantanée. Dans les deux cas, vous pouvez récupérer une sauvegarde distante avec **Restaurer depuis un distant cloud** dans l'onglet Backups, qui liste vos sauvegardes distantes et récupère celle que vous choisissez.
 
 **Google Drive.** Vous avez deux façons d'atteindre Google Drive :
 
@@ -497,13 +497,13 @@ Les sauvegardes locales ne sont jamais affectées.
    connexion Google et le téléversement vers Drive. Elle est installée **uniquement quand vous choisissez explicitement
    la destination compagnon Google Drive**, jamais par défaut, et elle est retirée quand
    vous la désactivez. L'écran de consentement Google unique est la seule étape qui se passe
-   hors de la WebUI. Quand le compagnon est installé, VDBackup vous rappelle de
+   hors de la WebUI. Quand le compagnon est installé, Magnus Backup vous rappelle de
    **toujours le masquer avec [HMA-OSS](https://github.com/frknkrc44/HMA-OSS)** afin que sa présence ne révèle ni root ni
-   un bootloader déverrouillé, et il propose de l'ajouter à la liste [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) pour vous. VDBackup vous rappelle aussi, lorsque vous avez des sauvegardes locales, de masquer le dossier de sauvegarde (/sdcard/VDBackup) avec SUSFS pour la même raison.
+   un bootloader déverrouillé, et il propose de l'ajouter à la liste [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) pour vous. Magnus Backup vous rappelle aussi, lorsque vous avez des sauvegardes locales, de masquer le dossier de sauvegarde (/sdcard/VDBackup) avec SUSFS pour la même raison.
 
 ### 7.1 Sauvegarder vos réglages
 
-Votre propre configuration de VDBackup, les destinations, planifications, préréglages et identifiants enregistrés, peut être écrite dans un seul fichier et emportée sur un autre appareil ou restaurée après une réinstallation. Dans **Réglages**, sous **Sauvegarde des réglages** :
+Votre propre configuration de Magnus Backup, les destinations, planifications, préréglages et identifiants enregistrés, peut être écrite dans un seul fichier et emportée sur un autre appareil ou restaurée après une réinstallation. Dans **Réglages**, sous **Sauvegarde des réglages** :
 
 - **Exporter les réglages** écrit un fichier chiffré dans `VDBackup/.export`. Il demande toujours une phrase secrète, car le fichier contient vos mots de passe distants.
 - **Importer les réglages** relit un tel fichier et le fusionne dans cet appareil, sans supprimer ce qui s'y trouve déjà.
@@ -511,7 +511,7 @@ Votre propre configuration de VDBackup, les destinations, planifications, prér�
 
 ## 8. Planification et rétention
 
-VDBackup peut exécuter des sauvegardes, et des restaurations, automatiquement selon une planification. Dans le
+Magnus Backup peut exécuter des sauvegardes, et des restaurations, automatiquement selon une planification. Dans le
 planificateur, vous définissez une tâche avec :
 
 - une **cible**: une seule app, un ensemble d'apps, ou **toutes les apps** (moins la liste des apps exclues), et
@@ -569,7 +569,7 @@ les plus récentes d'abord. Une action **Exporter les journaux** enregistre un f
 Si vous venez de Neo-Backup ou Android-DataBackup, vous n'avez pas à repartir
 de zéro. Depuis l'onglet **Sauvegardes**, vous pouvez **importer** vos sauvegardes existantes :
 
-1. Pointez VDBackup vers l'emplacement de vos sauvegardes Neo-Backup ou Android-DataBackup
+1. Pointez Magnus Backup vers l'emplacement de vos sauvegardes Neo-Backup ou Android-DataBackup
    existantes (import-scan liste ce qu'il y trouve).
 2. Choisissez quelles sauvegardes importer.
 3. Démarrez l'import. Comme les autres opérations longues, il s'exécute détaché avec une progression en direct.
@@ -581,17 +581,17 @@ nécessaire, et le mot de passe n'est utilisé que pour déchiffrer, jamais stoc
 ## 10. SSAID (ANDROID_ID de l'appareil)
 
 Le SSAID est l'`ANDROID_ID` par app, un identifiant au niveau de l'appareil que certaines apps lisent.
-VDBackup peut le sauvegarder et le restaurer, mais c'est la chose la plus sensible qu'il
+Magnus Backup peut le sauvegarder et le restaurer, mais c'est la chose la plus sensible qu'il
 touche, elle est donc gérée avec un soin particulier :
 
-- **Il est OPTIONNEL et DÉSACTIVÉ par défaut.** VDBackup ne capturera ni ne restaurera **jamais** le
+- **Il est OPTIONNEL et DÉSACTIVÉ par défaut.** Magnus Backup ne capturera ni ne restaurera **jamais** le
   SSAID sauf si vous l'activez explicitement pour cette tâche. La WebUI affiche un avis "Optional"
   clairement marqué et mis en évidence partout où le SSAID apparaît (sauvegarde, restauration et
   import), et il reste désactivé jusqu'à ce que vous l'activiez.
 - **Il ne s'applique qu'après un redémarrage à la restauration.** Le fournisseur de réglages Android met en cache
   ces valeurs, donc un SSAID restauré ne prend effet qu'après le redémarrage de l'appareil.
 - **La valeur précédente est toujours sauvegardée d'abord.** Avant d'écraser tout SSAID,
-  VDBackup copie le `settings_ssaid.xml` en service octet pour octet vers une sauvegarde horodatée
+  Magnus Backup copie le `settings_ssaid.xml` en service octet pour octet vers une sauvegarde horodatée
   (qui n'est jamais auto-supprimée). Si cette copie de sûreté ne peut pas être faite, l'écrasement
   n'a pas lieu. Pour revenir en arrière, restaurez ce fichier enregistré et redémarrez.
 
@@ -603,7 +603,7 @@ délibérément). Pour les sauvegardes d'apps et de données ordinaires, vous n'
 
 Vos sauvegardes **ne sont pas enfermées dans ce module** et ne sont **jamais liées au matériel**.
 Tout utilise des formats standard, vous pouvez donc ouvrir une sauvegarde sous Windows, macOS ou Linux
-sans VDBackup installé.
+sans Magnus Backup installé.
 
 Un dossier de sauvegarde Full contient un `manifest.json` (la source de vérité décrivant chaque
 fichier, la version de l'app et le propriétaire/contexte d'origine), les APK en `*.apk.zst`, et
@@ -626,9 +626,9 @@ Notez que les contextes SELinux, uid/gid et modes sont stockés à l'intérieur 
 réappliqués correctement que lorsque vous restaurez sur Android, sur un PC vous obtenez tout de même tous vos fichiers,
 juste sans que la propriété spécifique à Android soit appliquée.
 
-## 12. Piloter VDBackup depuis un assistant IA
+## 12. Piloter Magnus Backup depuis un assistant IA
 
-VDBackup est construit pour être accueillant envers les assistants et agents IA, pas seulement les personnes. La
+Magnus Backup est construit pour être accueillant envers les assistants et agents IA, pas seulement les personnes. La
 WebUI n'est qu'un client d'une petite API JSON, un agent peut administrer **chaque** action
 du module sans interface via cette même API (chaque commande renvoie un seul objet JSON,
 les opérations longues s'exécutent détachées et vous interrogez leur progression, et les mêmes garde-fous
@@ -679,7 +679,7 @@ par conception, la phrase secrète est ce qui protège la sauvegarde. Gardez-la 
 
 ## 14. Désinstallation
 
-Désinstallez VDBackup comme tout autre module depuis votre gestionnaire KernelSU / APatch / Magisk. La désinstallation **préserve votre configuration** et ne supprime que l'état transitoire, donc une réinstallation ultérieure reprend votre configuration, vos destinations et vos planifications. Elle conserve vos sauvegardes sous `/sdcard/VDBackup` (formats standard, ouvrables sur un PC sans le module), votre configuration sous `/data/adb/vdbackup`, et vos identifiants enregistrés, le rclone.conf et la clé age sous `/data/misc_ce/0/vdbackup` chiffré par identifiant (verrouillé jusqu'au premier déverrouillage). Pour supprimer l'un d'eux aussi, effacez ce répertoire manuellement après la désinstallation.
+Désinstallez Magnus Backup comme tout autre module depuis votre gestionnaire KernelSU / APatch / Magisk. La désinstallation **préserve votre configuration** et ne supprime que l'état transitoire, donc une réinstallation ultérieure reprend votre configuration, vos destinations et vos planifications. Elle conserve vos sauvegardes sous `/sdcard/VDBackup` (formats standard, ouvrables sur un PC sans le module), votre configuration sous `/data/adb/vdbackup`, et vos identifiants enregistrés, le rclone.conf et la clé age sous `/data/misc_ce/0/vdbackup` chiffré par identifiant (verrouillé jusqu'au premier déverrouillage). Pour supprimer l'un d'eux aussi, effacez ce répertoire manuellement après la désinstallation.
 
 <!-- doc-footer -->
 

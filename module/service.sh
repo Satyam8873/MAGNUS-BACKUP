@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # ======================================================================
-#  VD BACKUP  ::  root backup & restore, no grant prompt
+#  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
 #  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 #
 #  Copyright (C) 2026  VD171
@@ -76,7 +76,7 @@ setsid nohup sh -c '
 ' sh "$LOOPPID" "$MODDIR/scripts/helper.sh" "$INTERVAL" >/dev/null 2>&1 &
 
 # VDLU flashless update on boot (opt-in, detached, no-op without a reachable feed).
-# VDBackup is self-contained (no Zygisk .so, no system overlay, no real sepolicy rule), so
+# Magnus Backup is self-contained (no Zygisk .so, no system overlay, no real sepolicy rule), so
 # the update applies live with nothing to swap and needs no pre-zygote window; late_start is
 # fine. Fail-safe: seed the config if missing, bail unless auto_on_reboot=1, run detached so a
 # slow or unreachable source never blocks boot. The engine reaches its bundled curl/zstd via

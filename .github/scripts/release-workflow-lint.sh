@@ -1,6 +1,6 @@
 #!/bin/sh
 # ======================================================================
-#  VD BACKUP  ::  root backup & restore, no grant prompt
+#  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
 #  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 #
 #  Copyright (C) 2026  VD171
@@ -47,7 +47,7 @@
 #              on-device VDLU auto-update is INCREMENTAL instead of a full from:0 re-download.
 #              There are TWO valid seeding paths, and EITHER one satisfies the check:
 #                (a) CI keyless seed -- a seed_baseline() step runs vdlu-pack (keyless) to write
-#                    vdlu/baseline.json into the staged zip (VD-Installer / VD-Backup / dropbear).
+#                    vdlu/baseline.json into the staged zip (VD-Installer / MAGNUS-BACKUP / dropbear).
 #                    Detected: the publish workflow OR a shell script it calls references
 #                    baseline.json / seed_baseline (the DRY shared-packager keeps it in a script).
 #                (b) committed SIGNED baseline -- the module COMMITS module/vdlu/baseline.json
@@ -274,7 +274,7 @@ done
 seeded_committed=0
 [ -f "$root/module/vdlu/baseline.json" ] && seeded_committed=1
 if [ -d "$root/module/vdlu" ] && [ "$seen_publish" = 1 ] && [ "$seen_baseline" = 0 ] && [ "$seeded_committed" = 0 ]; then
-  echo "::error::VDLU module ($root/module/vdlu present) publishes a release but seeds no baseline -- neither a CI seed step (grep baseline.json / seed_baseline) NOR a committed module/vdlu/baseline.json; the first on-device VDLU auto-update will do a full from:0 re-download instead of an incremental diff. Seed it one of two ways: a seed_baseline() step in the publish workflow (keyless, see VD-Backup.yml) OR commit a signed module/vdlu/baseline.json per release (see COPG-VD's runbook)"
+  echo "::error::VDLU module ($root/module/vdlu present) publishes a release but seeds no baseline -- neither a CI seed step (grep baseline.json / seed_baseline) NOR a committed module/vdlu/baseline.json; the first on-device VDLU auto-update will do a full from:0 re-download instead of an incremental diff. Seed it one of two ways: a seed_baseline() step in the publish workflow (keyless, see MAGNUS-BACKUP.yml) OR commit a signed module/vdlu/baseline.json per release (see COPG-VD's runbook)"
   rc=1
 fi
 

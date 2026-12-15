@@ -1,6 +1,6 @@
 /*
  * ======================================================================
- *  VD BACKUP  ::  root backup & restore, no grant prompt
+ *  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
  *  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
  *
  *  Copyright (C) 2026  VD171
@@ -175,7 +175,7 @@ function initVdlu() {
   if (_vdluReady || !window.VDLU) return;
   _vdluReady = true;
   loadVdluI18n(currentUiLang()).then(function (dict) {
-    var opts = { exec: vdluExec, moduleDir: MOD, vdluDir: VDLU_STATE_DIR, modid: "vdbackup", module: "VDBackup" };
+    var opts = { exec: vdluExec, moduleDir: MOD, vdluDir: VDLU_STATE_DIR, modid: "vdbackup", module: "Magnus Backup" };
     if (dict) opts.i18n = dict;
     VDLU.init(opts);
     VDLU.onWebUIOpen().catch(function () {});
@@ -191,13 +191,41 @@ function switchTab(name) {
   if (name !== "dests") resetAuthorizeUI();   // leaving Destinations ends any pending authorize poll
   document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("active", t.dataset.tab === name); });
   document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("active", p.id === name); });
-  if (name === "apps") { loadOverview(); loadBackupIndex(); }
-  if (name === "backups") ensureBackups();
-  if (name === "dests") loadDests();
+  var work = [];
+  if (name === "apps") { work = [loadOverview(), loadBackupIndex()]; }
+  if (name === "backups") work = [ensureBackups()];
+  if (name === "dests") work = [loadDests()];
   if (name === "settings") loadSettings();
-  if (name === "schedule") loadSchedule();
+  if (name === "schedule") work = [loadSchedule()];
   if (name === "updates") openUpdatesPanel();
   if (name === "log") openLog();
+  if (work.length) showPanelLoading(name, work);
+}
+
+// Show a quiet, accessible in-panel loader only when a section really needs time
+// to fetch data. A short delay avoids flashing it for local/cached responses.
+var _panelLoadSeq = {};
+function showPanelLoading(name, work) {
+  var panel = document.getElementById(name); if (!panel) return;
+  var seq = _panelLoadSeq[name] = (_panelLoadSeq[name] || 0) + 1;
+  var box = panel.querySelector(".panel-loading");
+  if (!box) {
+    box = el("div", "panel-loading");
+    box.setAttribute("role", "status");
+    box.setAttribute("aria-live", "polite");
+    box.appendChild(el("span", "spinner"));
+    box.appendChild(el("span", null, I18N.t("ui_loading")));
+    panel.insertBefore(box, panel.firstChild);
+  }
+  box.hidden = true;
+  panel.setAttribute("aria-busy", "true");
+  var delay = setTimeout(function () { if (_panelLoadSeq[name] === seq && panel.classList.contains("active")) box.hidden = false; }, 120);
+  Promise.all(work.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(function () {
+    clearTimeout(delay);
+    if (_panelLoadSeq[name] !== seq) return;
+    box.hidden = true;
+    panel.removeAttribute("aria-busy");
+  });
 }
 
 // Back-button navigation: a back press closes an open dialog, else returns to the
@@ -437,7 +465,11 @@ function loadBackupIndex() {
 }
 // Load the backups list once (shared by the Backups tab and the Apps backup-state filter/badge),
 // so the Apps view can show backup status without a second query.
-function ensureBackups() { if (!backupsLoaded) { backupsLoaded = true; loadBackups(); loadSpecial(); loadSysmounts(); } }
+function ensureBackups() {
+  if (backupsLoaded) return Promise.resolve();
+  backupsLoaded = true;
+  return Promise.all([loadBackups(), loadSpecial(), loadSysmounts()]);
+}
 var SUSFS_DISMISSED = false;
 var bkSelectMode = false, bkSelected = {};   // ref -> {ref,package,items} while selecting
 var bkQuery = "";
@@ -753,7 +785,7 @@ function fmtSize(n) {
   return (i === 0 ? n : n.toFixed(1)) + " " + u[i];
 }
 function loadBackups() {
-  helper("list-backups").then(function (r) { renderBackups(r && r.backups ? r.backups : []); });
+  return helper("list-backups").then(function (r) { renderBackups(r && r.backups ? r.backups : []); });
 }
 
 // --- home overview (bento stats + storage bar) --------------------------
@@ -761,8 +793,8 @@ function loadBackups() {
 // storage bar at the top of the home view. On any failure the whole bento is
 // hidden, so a broken or empty state never shows.
 function loadOverview() {
-  var box = $("#overview"); if (!box) return;
-  helper("overview", { user: activeUser }).then(function (r) {
+  var box = $("#overview"); if (!box) return Promise.resolve();
+  return helper("overview", { user: activeUser }).then(function (r) {
     if (!r || r.ok === false) { box.hidden = true; return; }
     $("#ov-apps").textContent = r.apps | 0;
     $("#ov-backups").textContent = r.instances | 0;
@@ -1055,12 +1087,12 @@ function renderDests(list) {
   fillDestSelect();
 }
 function loadDests() {
-  helper("dests-list").then(function (r) { DESTS = (r && r.dests) ? r.dests : []; renderDests(DESTS); });
-  loadRemotes();
+  var pending = helper("dests-list").then(function (r) { DESTS = (r && r.dests) ? r.dests : []; renderDests(DESTS); });
   syncDestFields();
+  return Promise.all([pending, loadRemotes()]);
 }
 function loadRemotes() {
-  helper("remote-list").then(function (r) {
+  return helper("remote-list").then(function (r) {
     REMOTES = (r && r.remotes) ? r.remotes : [];
     renderRemotes();
     fillRemoteSelect();
@@ -2024,7 +2056,7 @@ function filterJobPicker(q) {
 // (loadSchedule) after a save would reset the destination dropdown to its first option,
 // so the Destination the user just picked appeared to revert to "local".
 function refreshJobs() {
-  helper("schedule-list").then(function (r) { renderJobs(r && r.jobs ? r.jobs : []); });
+  return helper("schedule-list").then(function (r) { renderJobs(r && r.jobs ? r.jobs : []); });
 }
 function loadSchedule() {
   jobSel = {};
@@ -2038,7 +2070,7 @@ function loadSchedule() {
   }
   buildDayToggles();
   buildJobUsers();
-  refreshJobs();
+  return refreshJobs();
 }
 // weekday gate: 7 toggle buttons, 0=Sunday..6=Saturday (matches the engine). Built once;
 // the data-i18n label keeps them localized across a language change.
@@ -2196,7 +2228,7 @@ function mountSysapp(pkg, label, priv, force) {
   return helper("sysmount-add", { package: pkg, priv: priv, force: force }).then(function (r) {
     if (r && r.ok) { showMountHide(label || pkg, r.location, r.live); return; }
     if (r && r.code === "ERR_ALREADY_MOUNTED") {
-      var tool = { vdbackup: "VDBackup", vdinstaller: "VDInstaller" }[r.by] || r.by || "?";
+      var tool = { vdbackup: "Magnus Backup", vdinstaller: "VDInstaller" }[r.by] || r.by || "?";
       modalConfirmAction(I18N.t("ui_sm_collision").replace("{tool}", tool), "", function () {
         return mountSysapp(pkg, label, priv, true);
       });
@@ -2219,12 +2251,12 @@ function showMountHide(label, loc, live) {
 // list and manage the apps mounted as system apps, with a health check per mount
 function loadSysmounts() {
   var ul = $("#sysmount-ul"); if (!ul) return;
-  helper("sysmount-status").then(function (s) {
+  var a = helper("sysmount-status").then(function (s) {
     var cap = $("#sysmount-cap"); if (!cap) return;
     cap.textContent = (s && s.live_capable) ? I18N.t("ui_sysmount_live")
       : (s && s.metamodule) ? I18N.t("ui_sysmount_reboot") : I18N.t("ui_sysmount_nonomount");
   });
-  helper("sysmount-verify", {}).then(function (r) {
+  var b = helper("sysmount-verify", {}).then(function (r) {
     ul.innerHTML = "";
     var arr = (r && r.verifies) || [];
     var empty = $("#sysmount-empty"); if (empty) empty.hidden = !!arr.length;
@@ -2254,6 +2286,7 @@ function loadSysmounts() {
       });
     });
   });
+  return Promise.all([a, b]);
 }
 function unmountSysapp(pkg) {
   modalConfirmAction(I18N.t("ui_sm_unmount_confirm", { pkg: pkg }), I18N.t("ui_sm_unmount"), function () {
@@ -2866,7 +2899,7 @@ function fillPresetSelect() {
 // --- special (system-wide) backups --------------------------------------
 var SPECIAL_CATS = [];
 function loadSpecial() {
-  helper("special-categories", { user: activeUser }).then(function (r) {
+  var a = helper("special-categories", { user: activeUser }).then(function (r) {
     SPECIAL_CATS = (r && r.categories) ? r.categories : [];
     var box = $("#special-cats"); box.innerHTML = "";
     var ssNotice = $("#special-syssettings"), ssCb = $("#special-syssettings-cb");
@@ -2885,9 +2918,8 @@ function loadSpecial() {
       lab.appendChild(cb); lab.appendChild(sp); box.appendChild(lab);
     });
   });
-  helper("special-list", { user: activeUser }).then(function (r) { renderSpecialList(r && r.backups ? r.backups : []); });
-  loadPathBackups();
-  loadAdbBackups();
+  var b = helper("special-list", { user: activeUser }).then(function (r) { renderSpecialList(r && r.backups ? r.backups : []); });
+  return Promise.all([a, b, loadPathBackups(), loadAdbBackups()]);
 }
 function renderSpecialList(list) {
   var ul = $("#special-list"); ul.innerHTML = "";
@@ -2975,7 +3007,7 @@ function openSpecialRestore(bk) {
 // they have their own engine verb (path-list), same contract as list-backups.
 var PATH_BACKUPS = [];
 function loadPathBackups() {
-  helper("path-list", { user: activeUser | 0 }).then(function (out) {
+  return helper("path-list", { user: activeUser | 0 }).then(function (out) {
     renderPathBackups(out && out.backups ? out.backups : []);
   }).catch(function () { renderPathBackups([]); });
 }
@@ -3288,7 +3320,7 @@ function adbSubmit() {
   }
 }
 function loadAdbBackups() {
-  helper("adb-backups", {}).then(function (out) {
+  return helper("adb-backups", {}).then(function (out) {
     renderAdbBackups(out && out.backups ? out.backups : []);
   }).catch(function () { renderAdbBackups([]); });
 }

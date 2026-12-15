@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,7 +29,7 @@
 
 # Architektura
 
-VDBackup je rootovací modul WebUI. Má tři vrstvy: **WebUI** (to, co vidíte),
+Magnus Backup je rootovací modul WebUI. Má tři vrstvy: **WebUI** (to, co vidíte),
 **shellový backend** (to, co odvádí práci, jako root) a **přibalené binárky**
 (archivátory a přenosové nástroje). Vše běží už jako root, takže neexistuje žádná
 výzva k udělení oprávnění ani žádná doprovodná aplikace pro hlavní funkce.
@@ -108,11 +108,11 @@ veřejného vydání dále je příslib níže absolutní:
   `<package>/<timestamp>`, takže balíček je to jediné, co cesta stále prozrazuje a vše
   ostatní je zapečetěno.
 - **Dopředně kompatibilní obnova.** Obnova nikdy neodmítne zálohu kvůli jejímu stáří a
-  starší VDBackup tiše přeskočí typy položek, které nezná, místo aby selhal. Novější
-  VDBackup proto obnoví jakoukoli starší zálohu a archivy ve standardním formátu zůstávají
+  starší Magnus Backup tiše přeskočí typy položek, které nezná, místo aby selhal. Novější
+  Magnus Backup proto obnoví jakoukoli starší zálohu a archivy ve standardním formátu zůstávají
   obnovitelné ručně tak jako tak.
 
-Stručně řečeno: cokoli, co VDBackup kdy zapsal, dokáže každý budoucí VDBackup (a prostý PC)
+Stručně řečeno: cokoli, co Magnus Backup kdy zapsal, dokáže každý budoucí Magnus Backup (a prostý PC)
 stále obnovit. Změna formátu způsobem, který poškodí předchozí zálohu, není
 povolena, nové schopnosti se přidávají za `format_version` a nová, přidávaná pole.
 

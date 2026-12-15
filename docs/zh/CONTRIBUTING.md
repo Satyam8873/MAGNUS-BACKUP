@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,14 +27,14 @@
 
 ---
 
-# 为 VDBackup 做贡献
+# 为 Magnus Backup 做贡献
 
-感谢你的参与！VDBackup 的目标是让人容易参与贡献。本指南会告诉
+感谢你的参与！Magnus Backup 的目标是让人容易参与贡献。本指南会告诉
 你各部分的位置，以及我们遵循的少数几条约定。
 
 ## 项目一览
 
-VDBackup 是一个 **KernelSU/APatch/Magisk WebUI 模块**：shell 脚本 + 纯 JS
+Magnus Backup 是一个 **KernelSU/APatch/Magisk WebUI 模块**：shell 脚本 + 纯 JS
 WebUI + 按 ABI 分的静态二进制文件。核心功能不需要任何应用。参见
 [ARCHITECTURE.md](ARCHITECTURE.md) 和 [docs/FILE-STRUCTURE.md](FILE-STRUCTURE.md)。
 
@@ -54,7 +54,7 @@ AI 助手和智能体在这里是一等的贡献者，而非事后补充。
   [docs/AI-AGENTS.md](AI-AGENTS.md) 中。
 - AI 辅助的补丁与其他补丁按同样的标准审查和接受, 依据
   正确性、清晰度和下面的约定，而不是由谁（或什么）编写。
-- 如果你从智能体驱动 VDBackup，请使用 `helper.sh` 的 JSON 输出作为
+- 如果你从智能体驱动 Magnus Backup，请使用 `helper.sh` 的 JSON 输出作为
   契约；不要抓取 WebUI。
 - 对所有人一视同仁：真正的功能绝不被削弱，密钥和设备数据
   绝不进入仓库（见严格的 [.gitignore](../../.gitignore)），并且变更性
@@ -63,7 +63,7 @@ AI 助手和智能体在这里是一等的贡献者，而非事后补充。
 ## 开发环境
 
 - 你需要一台已 root 的设备/模拟器（KernelSU、APatch 或 Magisk）来测试。
-- 构建可刷入的 zip：`cd module && zip -r9 ../VD-Backup-dev.zip .` 然后刷入它。
+- 构建可刷入的 zip：`cd module && zip -r9 ../MAGNUS-BACKUP-dev.zip .` 然后刷入它。
 - WebUI 是 `module/webroot/`（从 root 管理器中打开）。后端是
   `module/helper.sh`（分发器）和 `module/worker.sh`（分离引擎）。
 - 原生二进制文件位于 `module/bin/<abi>/`，由 CI 生成

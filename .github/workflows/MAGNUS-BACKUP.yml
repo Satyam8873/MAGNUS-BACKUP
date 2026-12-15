@@ -1,5 +1,5 @@
 # ======================================================================
-#  VD BACKUP  ::  root backup & restore, no grant prompt
+#  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
 #  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 #
 #  Copyright (C) 2026  VD171
@@ -167,14 +167,14 @@ jobs:
           # Idempotent: drop any existing release/tag for this version first.
           gh release delete "$VER" -y --cleanup-tag || true
           gh release create "$VER" \
-            "VD-Backup-${VER}-universal-full.zip" \
-            "VD-Backup-${VER}-universal-lite.zip" \
-            "VD-Backup-${VER}-arm64-v8a-full.zip" \
-            "VD-Backup-${VER}-armeabi-v7a-full.zip" \
-            "VD-Backup-${VER}-x86-full.zip" \
-            "VD-Backup-${VER}-x86_64-full.zip" \
+            "MAGNUS-BACKUP-${VER}-universal-full.zip" \
+            "MAGNUS-BACKUP-${VER}-universal-lite.zip" \
+            "MAGNUS-BACKUP-${VER}-arm64-v8a-full.zip" \
+            "MAGNUS-BACKUP-${VER}-armeabi-v7a-full.zip" \
+            "MAGNUS-BACKUP-${VER}-x86-full.zip" \
+            "MAGNUS-BACKUP-${VER}-x86_64-full.zip" \
             assets-${VER}-*.tar.zst \
-            --title "VDBackup ${VER}" \
+            --title "Magnus Backup ${VER}" \
             --notes-file release-notes.md
 
       # Auditability guard (owner HARD rule): every release MUST be

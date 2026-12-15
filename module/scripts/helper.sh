@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # ======================================================================
-#  VD BACKUP  ::  root backup & restore, no grant prompt
+#  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
 #  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 #
 #  Copyright (C) 2026  VD171
@@ -502,7 +502,7 @@ case "$verb" in
     # which no in-process EXIT trap can clean. BOOT-ONLY (called from service.sh), so it never
     # races a detached backup in progress, unlike sanitize, which also runs on WebUI load. Drops
     # the remote-only build staging wholesale, then reaps partial op dirs: a completed backup
-    # always has manifest.json, and the op-dir name is VDBackup's own <TS>_<VC> (never a user dir).
+    # always has manifest.json, and the op-dir name is Magnus Backup's own <TS>_<VC> (never a user dir).
     JQ="$(command -v "$BIN/jq" 2>/dev/null || echo jq)"
     _sd="$("$JQ" -r '.staging_dir // empty' "$STATE/config.json" 2>/dev/null)"; case "$_sd" in /*) : ;; *) _sd=/data/local/tmp ;; esac; case "$_sd" in *..*) _sd=/data/local/tmp ;; esac
     for _m in "$STAGEREG"/*; do [ -e "$_m" ] || continue; rm -rf "/data/local/tmp/.${_m##*/}" "$_sd/.${_m##*/}" "$_m" 2>/dev/null; done
@@ -863,7 +863,7 @@ case "$verb" in
     _did=""
     if [ "$_rb" = true ]; then
       # collect every backup root FIRST (local_dest_roots reads $STATE/dests, which a config reset
-      # below would remove), then delete each, guarded so only a VDBackup/vdbackup dir is ever hit.
+      # below would remove), then delete each, guarded so only a Magnus Backup/vdbackup dir is ever hit.
       { for _u in $(ls -d /data/media/[0-9]* 2>/dev/null | sed 's|.*/||'); do bdir "$_u"; done; local_dest_roots; } \
         | while IFS= read -r _r; do
             [ -n "$_r" ] || continue
@@ -1148,7 +1148,7 @@ EOF
 
   note-set)
     # set or clear a backup's user name + tags (sidecar note.json in the backup dir, so it
-    # travels with the backup on export/import). ref must be inside a VDBackup store; no traversal.
+    # travels with the backup on export/import). ref must be inside a Magnus Backup store; no traversal.
     JQ="$(command -v "$BIN/jq" 2>/dev/null || echo jq)"
     _a="$(printf '%s' "$ARGS_B64" | base64 -d 2>/dev/null)"
     ref="$(printf '%s' "$_a" | "$JQ" -r '.ref // empty' 2>/dev/null)"
@@ -1167,7 +1167,7 @@ EOF
   pin-set)
     # pin/unpin a backup so retention (prune_pkg) never deletes it. A `.pinned` marker file in the
     # backup dir: its presence = pinned. It lives in the backup dir, so it travels on export/import.
-    # Same ref guards as note-set (must be under a VDBackup store, no traversal).
+    # Same ref guards as note-set (must be under a Magnus Backup store, no traversal).
     JQ="$(command -v "$BIN/jq" 2>/dev/null || echo jq)"
     _a="$(printf '%s' "$ARGS_B64" | base64 -d 2>/dev/null)"
     ref="$(printf '%s' "$_a" | "$JQ" -r '.ref // empty' 2>/dev/null)"
@@ -1834,7 +1834,7 @@ EOF
 
   sysmount-add)
     _sysmount_lock || { err ERR_SYSMOUNT_BUSY "a system-app change is already in progress"; exit 0; }; trap '_sysmount_unlock' EXIT
-    # mount an installed app's APK(s) as a system app via a VDBackup-owned overlay
+    # mount an installed app's APK(s) as a system app via a Magnus Backup-owned overlay
     # sub-module (never touches the real /system partition). Copies from the live
     # install path (pm path), so no re-extraction. Live via nm rule when possible,
     # else applied at next reboot by the active mounter.
@@ -2145,7 +2145,7 @@ EOF
     _bk="$(bdir "$u")"; mkdir -p "$_bk" 2>/dev/null
     out="$_bk/vdbackup-log-$(date -u +%Y%m%dT%H%M%SZ).txt"
     {
-      echo "VDBackup activity log export"
+      echo "Magnus Backup activity log export"
       echo "version:     $(sed -n 's/^version=//p' "$MODDIR/module.prop")"
       echo "device:      $(getprop ro.product.device) / Android $(getprop ro.build.version.release) (sdk $(getprop ro.build.version.sdk)) / $(getprop ro.product.cpu.abi)"
       echo "fingerprint: $(getprop ro.build.fingerprint)"

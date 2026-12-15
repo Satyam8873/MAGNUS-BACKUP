@@ -1,5 +1,5 @@
 # ======================================================================
-#  VD BACKUP  ::  root backup & restore, no grant prompt
+#  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
 #  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 #
 #  Copyright (C) 2026  VD171
@@ -83,9 +83,9 @@ jobs:
 
       - name: Assemble module zip (sanity)
         run: |
-          cd module && zip -r9 ../VD-Backup-ci.zip . -x 'bin/*/.gitkeep'
+          cd module && zip -r9 ../MAGNUS-BACKUP-ci.zip . -x 'bin/*/.gitkeep'
 
       - uses: actions/upload-artifact@v7
         with:
-          name: VD-Backup-ci
-          path: VD-Backup-ci.zip
+          name: MAGNUS-BACKUP-ci
+          path: MAGNUS-BACKUP-ci.zip

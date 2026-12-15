@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -23,7 +23,7 @@
    E-mail         : vd.priv8@pm.me
   ======================================================================
 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="VDBackup">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Magnus Backup">
   <defs>
     <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
@@ -44,18 +44,18 @@
 
   <rect x="2" y="2" width="252" height="252" rx="56" fill="#0d0f12" stroke="#23262d" stroke-width="2"/>
 
-  <!-- green arrow left, red arrow right (short shafts tuck behind VD) -->
+  <!-- green and red arrows frame the Magnus monogram -->
   <path d="M24 128 L74 96 L74 116 L150 116 L150 140 L74 140 L74 160 Z" fill="url(#green)"/>
   <path d="M232 128 L182 96 L182 116 L106 116 L106 140 L182 140 L182 160 Z" fill="url(#red)"/>
 
-  <!-- VD monogram -->
+  <!-- M monogram -->
   <g transform="translate(128 132) skewX(-10)">
     <text x="2" y="4" text-anchor="middle" dominant-baseline="central"
           font-family="'Arial Black','Arial',sans-serif" font-weight="900" font-style="italic"
-          font-size="128" letter-spacing="-6" fill="#0c0e11">VD</text>
+          font-size="128" letter-spacing="-6" fill="#0c0e11">M</text>
     <text x="0" y="0" text-anchor="middle" dominant-baseline="central"
           font-family="'Arial Black','Arial',sans-serif" font-weight="900" font-style="italic"
           font-size="128" letter-spacing="-6"
-          fill="url(#silver)" stroke="#16191f" stroke-width="3.5" paint-order="stroke">VD</text>
+          fill="url(#silver)" stroke="#16191f" stroke-width="3.5" paint-order="stroke">M</text>
   </g>
 </svg>

@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,14 +27,14 @@
 
 ---
 
-# VDBackup'a katkıda bulunma
+# Magnus Backup'a katkıda bulunma
 
-Yardımınız için teşekkürler! VDBackup'ın katkıda bulunması kolay olacak şekilde
+Yardımınız için teşekkürler! Magnus Backup'ın katkıda bulunması kolay olacak şekilde
 tasarlanmıştır. Bu kılavuz, işlerin nerede durduğunu ve izlediğimiz birkaç kuralı anlatır.
 
 ## Projeye bir bakış
 
-VDBackup bir **KernelSU/APatch/Magisk WebUI modülüdür**: shell betikleri + vanilla-JS
+Magnus Backup bir **KernelSU/APatch/Magisk WebUI modülüdür**: shell betikleri + vanilla-JS
 WebUI + ABI başına statik ikili dosyalar. Çekirdek özellikler için bir uygulama gerekmez. Bakınız
 [ARCHITECTURE.md](ARCHITECTURE.md) ve [docs/FILE-STRUCTURE.md](FILE-STRUCTURE.md).
 
@@ -54,7 +54,7 @@ Yapay zeka asistanları ve ajanları burada sonradan akla gelen değil, birinci 
   [docs/AI-AGENTS.md](AI-AGENTS.md) içindedir.
 - Yapay zeka destekli yamalar, diğerleriyle aynı koşullarda, kim (ya da ne) yazdığına
   göre değil, doğruluk, netlik ve aşağıdaki kurallara göre incelenip kabul edilir.
-- VDBackup'ı bir ajandan sürüyorsanız sözleşme olarak `helper.sh`'nin JSON çıktısını
+- Magnus Backup'ı bir ajandan sürüyorsanız sözleşme olarak `helper.sh`'nin JSON çıktısını
   kullanın, WebUI'yi kazımayın.
 - Herkes için aynı çıta: gerçek özellikler asla zayıflatılmaz, sırlar ve cihaz verileri
   asla depoya girmez (katı [.gitignore](../../.gitignore) dosyasına bakın) ve değiştiren
@@ -63,7 +63,7 @@ Yapay zeka asistanları ve ajanları burada sonradan akla gelen değil, birinci 
 ## Geliştirme kurulumu
 
 - Test için köklenmiş bir cihaz/emülatör (KernelSU, APatch veya Magisk) gerekir.
-- Flashlanabilir zip'i oluşturun: `cd module && zip -r9 ../VD-Backup-dev.zip .` ardından flashlayın.
+- Flashlanabilir zip'i oluşturun: `cd module && zip -r9 ../MAGNUS-BACKUP-dev.zip .` ardından flashlayın.
 - WebUI `module/webroot/` içindedir (root yöneticisinden açın). Arka uç
   `module/helper.sh` (dağıtıcı) ve `module/worker.sh` (ayrık motor) dosyalarıdır.
 - Yerel ikili dosyalar `module/bin/<abi>/` içindedir ve CI tarafından üretilir

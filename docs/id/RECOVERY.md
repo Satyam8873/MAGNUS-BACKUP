@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# VDBackup, memulihkan backup di PC (Windows / macOS / Linux)
+# Magnus Backup, memulihkan backup di PC (Windows / macOS / Linux)
 
-Backup VDBackup Anda menggunakan **format standar**, jadi Anda dapat membukanya di mana saja,
+Backup Magnus Backup Anda menggunakan **format standar**, jadi Anda dapat membukanya di mana saja,
 tanpa modul ini. Folder backup berisi `manifest.json`, APK
 (`*.apk.zst`) dan arsip data (`<item>.tar.zst`, `.tar.gz` atau `.tar.lz4`),
 secara opsional terenkripsi dengan `.age` di akhir.

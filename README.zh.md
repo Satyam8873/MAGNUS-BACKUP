@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -23,17 +23,17 @@
   ======================================================================
 -->
 
-# VD Backup
+# Magnus Backup
 
 <p align="center">
-  <img src="module/webroot/assets/logo-wordmark.png" alt="VD Backup" width="320">
+  <img src="module/webroot/assets/logo-wordmark.png" alt="Magnus Backup" width="320">
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases/latest"><img src="https://img.shields.io/github/v/release/VD171/VD-Backup?label=release&color=0969da" alt="Release"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases/latest"><img src="https://img.shields.io/github/v/release/Satyam8873/MAGNUS-BACKUP?label=release&color=0969da" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-1a7f37" alt="License"></a>
-  <a href="https://github.com/VD171/VD-Backup/releases"><img src="https://img.shields.io/github/downloads/VD171/VD-Backup/total?label=downloads&color=8250df" alt="Downloads"></a>
-  <a href="https://github.com/VD171/VD-Backup/stargazers"><img src="https://img.shields.io/github/stars/VD171/VD-Backup?color=d29922" alt="Stars"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases"><img src="https://img.shields.io/github/downloads/Satyam8873/MAGNUS-BACKUP/total?label=downloads&color=8250df" alt="Downloads"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/stargazers"><img src="https://img.shields.io/github/stars/Satyam8873/MAGNUS-BACKUP?color=d29922" alt="Stars"></a>
 </p>
 
 <p align="center">
@@ -42,13 +42,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases">Releases</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/zh-Home">Wiki</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/zh-USER-GUIDE">用户指南</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/zh-AI-AGENTS">AI 代理</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/zh-ARCHITECTURE">架构</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/zh-BINARIES">随附的二进制文件</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/zh-CHANGELOG">更新日志</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases">Releases</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-Home">Wiki</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-USER-GUIDE">用户指南</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-AI-AGENTS">AI 代理</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-ARCHITECTURE">架构</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-BINARIES">随附的二进制文件</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-CHANGELOG">更新日志</a> ·
   <a href="https://xdaforums.com/t/VD-Backup.4807267/">XDA thread</a>
 </p>
 
@@ -64,7 +64,7 @@
 
 ## 为什么
 
-VDBackup 是一个 root **WebUI 模块**，用于备份和还原你的应用及其数据，**核心功能无需配套应用** -
+Magnus Backup 是一个 root **WebUI 模块**，用于备份和还原你的应用及其数据，**核心功能无需配套应用** -
 因为模块本身已是 root，没有什么需要「允许」的。它的目标是在一个地方、用简洁的 WebUI 完成热门
 备份应用所做的一切。
 
@@ -98,7 +98,7 @@ VDBackup 是一个 root **WebUI 模块**，用于备份和还原你的应用及�
 
 ## AI 代理
 
-VDBackup 的构建目标是不仅欢迎人，也欢迎 AI 助手和代理。引擎讲 JSON (`helper.sh` 的每个 verb
+Magnus Backup 的构建目标是不仅欢迎人，也欢迎 AI 助手和代理。引擎讲 JSON (`helper.sh` 的每个 verb
 都返回单个 JSON 对象)，代码、文档和文件结构都为机器读取而布局，AI 辅助的贡献会像其他贡献一样
 被审查和接受。代理可以通过 WebUI 所用的同一 API，以无头方式管理模块的**每一个**操作, 完整的
 控制面请见 **[docs/AI-AGENTS.md](docs/AI-AGENTS.md)**，参与贡献请见
@@ -106,17 +106,17 @@ VDBackup 的构建目标是不仅欢迎人，也欢迎 AI 助手和代理。引�
 
 ## 安装
 
-1. 从 [发布](https://github.com/VD171/VD-Backup/releases) 下载最新的 `VD-Backup-vX.Y.zip`。
+1. 从 [发布](https://github.com/Satyam8873/MAGNUS-BACKUP/releases) 下载最新的 `MAGNUS-BACKUP-vX.Y.zip`。
 2. 在 KernelSU / APatch / Magisk 管理器中刷入, 立即可用，无需重启。
 3. 打开模块的 **WebUI** 进行配置并运行备份。就这么简单。
 
-**版本。** 每个发行版包含六个 zip。`universal-full`, 所有架构和全部二进制文件均已内置（含用于云服务商的 `rclone`、用于快照的 `restic`），完全离线，永不下载任何内容，任何设备可用，体积最大。`universal-lite`, 所有架构，但去掉两个最大的二进制文件（`rclone`、`restic`），体积最小；仍可进行本地、SSH/SFTP 和 `rsync` 备份而无需下载，首次使用云端目标（`rclone`）或快照模式（`restic`）时，它会提示下载对应架构的小型附加组件一次（通过 SHA-256 校验）并缓存，之后这些功能也可使用。`<abi>-full`（`arm64-v8a`、`armeabi-v7a`、`x86`、`x86_64`）, 单一架构含全部内置二进制文件，比 `universal-full` 小。知道自己的架构 -> 选 `<abi>-full`；想要最小且不介意为云端或快照进行一次性下载 -> `universal-lite`；想要全部内置且零下载（离线 / 恢复） -> full 版本。参见 [发布](https://github.com/VD171/VD-Backup/releases)。
+**版本。** 每个发行版包含六个 zip。`universal-full`, 所有架构和全部二进制文件均已内置（含用于云服务商的 `rclone`、用于快照的 `restic`），完全离线，永不下载任何内容，任何设备可用，体积最大。`universal-lite`, 所有架构，但去掉两个最大的二进制文件（`rclone`、`restic`），体积最小；仍可进行本地、SSH/SFTP 和 `rsync` 备份而无需下载，首次使用云端目标（`rclone`）或快照模式（`restic`）时，它会提示下载对应架构的小型附加组件一次（通过 SHA-256 校验）并缓存，之后这些功能也可使用。`<abi>-full`（`arm64-v8a`、`armeabi-v7a`、`x86`、`x86_64`）, 单一架构含全部内置二进制文件，比 `universal-full` 小。知道自己的架构 -> 选 `<abi>-full`；想要最小且不介意为云端或快照进行一次性下载 -> `universal-lite`；想要全部内置且零下载（离线 / 恢复） -> full 版本。参见 [发布](https://github.com/Satyam8873/MAGNUS-BACKUP/releases)。
 
 初次使用？[用户指南](docs/USER-GUIDE.md) 将带你从安装一路走到还原。
 
 ## 安全
 
-VDBackup 以 root 身份运行，处理你的应用数据，并可选地处理你的凭据和加密口令；备份可能包含敏感数据，因此请用口令保护它，并存放在你信任的地方。凭据在静态时以加密形式存储，绝不以明文保存，加密也绝不绑定到设备硬件，因此保护加密备份的正是口令。请按照 [SECURITY.md](SECURITY.md) 报告漏洞。
+Magnus Backup 以 root 身份运行，处理你的应用数据，并可选地处理你的凭据和加密口令；备份可能包含敏感数据，因此请用口令保护它，并存放在你信任的地方。凭据在静态时以加密形式存储，绝不以明文保存，加密也绝不绑定到设备硬件，因此保护加密备份的正是口令。请按照 [SECURITY.md](SECURITY.md) 报告漏洞。
 
 ## 构建
 
@@ -132,7 +132,7 @@ VDBackup 以 root 身份运行，处理你的应用数据，并可选地处理�
 
 ## 增量更新 (VDLU)
 
-VD Backup 附带 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** 引擎 (内置于 `vdlu/`)：模块只获取已更改的文件 (内容寻址的 blob + 一个带签名的 `manifest.json`) 来自我更新，而不是重新下载整个 `.zip`。**加固**配置：ed25519 签名是强制的，降级被阻止；完整的 `.zip` 仍作为回退保持有效。
+Magnus Backup 附带 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** 引擎 (内置于 `vdlu/`)：模块只获取已更改的文件 (内容寻址的 blob + 一个带签名的 `manifest.json`) 来自我更新，而不是重新下载整个 `.zip`。**加固**配置：ed25519 签名是强制的，降级被阻止；完整的 `.zip` 仍作为回退保持有效。
 
 - **仅 LIVE** (无需重启)：更新会在下次启动时通过 `service.sh` 在后台应用，当没有可达的 feed 时则为空操作。
 - **状态**位于 `/data/adb/vdbackup/vdlu/`，在模块之外，因此重新刷入后仍然保留。
@@ -140,14 +140,14 @@ VD Backup 附带 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)*
 
 ## 文档
 
-- **[Wiki](https://github.com/VD171/VD-Backup/wiki/zh-Home)**: 可在线浏览的文档。
-- **[用户指南](https://github.com/VD171/VD-Backup/wiki/zh-USER-GUIDE)**: 从安装到还原，端到端。
-- **[AI 代理](https://github.com/VD171/VD-Backup/wiki/zh-AI-AGENTS)**: 通过 JSON API 以无头方式执行每一个操作。
-- **[架构](https://github.com/VD171/VD-Backup/wiki/zh-ARCHITECTURE)** 和 **[文件结构](https://github.com/VD171/VD-Backup/wiki/zh-FILE-STRUCTURE)**: 工作原理。
-- **[随附的二进制文件](https://github.com/VD171/VD-Backup/wiki/zh-BINARIES)**: 每个预编译二进制文件的来源与 SHA-256，便于完整审计。
-- **[恢复](https://github.com/VD171/VD-Backup/wiki/zh-RECOVERY)**: 无需模块即可在 PC 上打开并解密备份。
-- **[参与贡献](https://github.com/VD171/VD-Backup/wiki/zh-CONTRIBUTING)** 和 **[安全](https://github.com/VD171/VD-Backup/wiki/zh-SECURITY)**。
-- **[更新日志](https://github.com/VD171/VD-Backup/wiki/zh-CHANGELOG)** 和 **[行为准则](https://github.com/VD171/VD-Backup/wiki/zh-CODE_OF_CONDUCT)**。
+- **[Wiki](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-Home)**: 可在线浏览的文档。
+- **[用户指南](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-USER-GUIDE)**: 从安装到还原，端到端。
+- **[AI 代理](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-AI-AGENTS)**: 通过 JSON API 以无头方式执行每一个操作。
+- **[架构](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-ARCHITECTURE)** 和 **[文件结构](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-FILE-STRUCTURE)**: 工作原理。
+- **[随附的二进制文件](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-BINARIES)**: 每个预编译二进制文件的来源与 SHA-256，便于完整审计。
+- **[恢复](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-RECOVERY)**: 无需模块即可在 PC 上打开并解密备份。
+- **[参与贡献](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-CONTRIBUTING)** 和 **[安全](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-SECURITY)**。
+- **[更新日志](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-CHANGELOG)** 和 **[行为准则](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/zh-CODE_OF_CONDUCT)**。
 
 <!-- /vd-docs -->
 
@@ -183,7 +183,7 @@ VD Backup 附带 **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)*
 
 ## 商标
 
-VD Backup 是一个独立的非官方项目。它与 Google LLC 或任何其他厂商没有关联，未获其认可或赞助。「Google Drive」、「Android」及相关名称和标志是其各自所有者的商标。VD Backup 在你的设备上运行，仅上传到你所配置的目标位置。
+Magnus Backup 是一个独立的非官方项目。它与 Google LLC 或任何其他厂商没有关联，未获其认可或赞助。「Google Drive」、「Android」及相关名称和标志是其各自所有者的商标。Magnus Backup 在你的设备上运行，仅上传到你所配置的目标位置。
 
 ## Tags
 

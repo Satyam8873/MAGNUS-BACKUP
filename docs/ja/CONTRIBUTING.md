@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,14 +27,14 @@
 
 ---
 
-# VDBackup へのコントリビュート
+# Magnus Backup へのコントリビュート
 
-ご協力ありがとうございます！ VDBackup は貢献しやすいことを目指しています。このガイドでは、
+ご協力ありがとうございます！ Magnus Backup は貢献しやすいことを目指しています。このガイドでは、
 各要素がどこにあるか、そして私たちが従っている数少ない慣習を説明します。
 
 ## プロジェクトの概要
 
-VDBackup は **KernelSU/APatch/Magisk WebUI モジュール** です。シェルスクリプト + バニラ JS の
+Magnus Backup は **KernelSU/APatch/Magisk WebUI モジュール** です。シェルスクリプト + バニラ JS の
 WebUI + ABI ごとの静的バイナリで構成されます。コア機能にアプリは不要です。
 [ARCHITECTURE.md](ARCHITECTURE.md) と [docs/FILE-STRUCTURE.md](FILE-STRUCTURE.md) を参照してください。
 
@@ -54,7 +54,7 @@ AI アシスタントやエージェントは、ここでは後付けではな�
   [docs/AI-AGENTS.md](AI-AGENTS.md) にあります。
 - AI 支援によるパッチは、他のあらゆるパッチと同じ基準でレビュー・受理されます。すなわち、
   誰が（あるいは何が）書いたかではなく、正確さ、明快さ、そして以下の慣習によって判断されます。
-- エージェントから VDBackup を操作する場合は、`helper.sh` の JSON 出力を
+- エージェントから Magnus Backup を操作する場合は、`helper.sh` の JSON 出力を
   契約として使用してください。WebUI をスクレイピングしないでください。
 - 全員に同じ基準です。実際の機能が弱められることは決してなく、シークレットやデバイスデータが
   リポジトリに入ることは決してなく（厳格な [.gitignore](../../.gitignore) を参照）、変更を伴う
@@ -63,7 +63,7 @@ AI アシスタントやエージェントは、ここでは後付けではな�
 ## 開発環境のセットアップ
 
 - テストにはルート化されたデバイス/エミュレータ（KernelSU、APatch、Magisk）が必要です。
-- フラッシュ可能な zip をビルド：`cd module && zip -r9 ../VD-Backup-dev.zip .` してからフラッシュします。
+- フラッシュ可能な zip をビルド：`cd module && zip -r9 ../MAGNUS-BACKUP-dev.zip .` してからフラッシュします。
 - WebUI は `module/webroot/`（ルートマネージャから開きます）です。バックエンドは
   `module/helper.sh`（ディスパッチャ）と `module/worker.sh`（デタッチエンジン）です。
 - ネイティブバイナリは `module/bin/<abi>/` にあり、CI

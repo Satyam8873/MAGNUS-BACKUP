@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,16 +27,16 @@
 
 ---
 
-# Hướng dẫn người dùng VDBackup
+# Hướng dẫn người dùng Magnus Backup
 
-Một hướng dẫn đầy đủ, thân thiện về VDBackup, từ cài đặt mô-đun đến tạo bản sao lưu đầu
+Một hướng dẫn đầy đủ, thân thiện về Magnus Backup, từ cài đặt mô-đun đến tạo bản sao lưu đầu
 tiên, khôi phục nó, gửi nó lên đám mây, lập lịch cho nó, và mở nó trên một PC nhiều năm
 sau. Nếu bạn đã từng dùng Swift Backup, Neo-Backup hay Android-DataBackup trước đây, điều
 này sẽ thấy quen thuộc, chỉ là mọi thứ diễn ra ở một nơi, không có gì phải "cho phép".
 
 ## Mục lục
 
-- [1. VDBackup là gì](#1-vdbackup-là-gì)
+- [1. Magnus Backup là gì](#1-vdbackup-là-gì)
 - [2. Yêu cầu](#2-yêu-cầu)
 - [3. Cài đặt và chạy lần đầu](#3-cài-đặt-và-chạy-lần-đầu)
 - [4. Tham quan WebUI](#4-tham-quan-webui)
@@ -56,26 +56,26 @@ này sẽ thấy quen thuộc, chỉ là mọi thứ diễn ra ở một nơi, k
 - [9. Di chuyển vào: nhập Neo-Backup và Android-DataBackup](#9-di-chuyển-vào-nhập-neo-backup-và-android-databackup)
 - [10. SSAID (ANDROID_ID của thiết bị)](#10-ssaid-android_id-của-thiết-bị)
 - [11. Tính di động: mở các bản sao lưu trên PC](#11-tính-di-động-mở-các-bản-sao-lưu-trên-pc)
-- [12. Điều khiển VDBackup từ một trợ lý AI](#12-điều-khiển-vdbackup-từ-một-trợ-lý-ai)
+- [12. Điều khiển Magnus Backup từ một trợ lý AI](#12-điều-khiển-vdbackup-từ-một-trợ-lý-ai)
 - [13. Khắc phục sự cố và Câu hỏi thường gặp](#13-khắc-phục-sự-cố-và-câu-hỏi-thường-gặp)
 - [14. Gỡ cài đặt](#14-gỡ-cài-đặt)
 
 ---
 
-## 1. VDBackup là gì
+## 1. Magnus Backup là gì
 
-VDBackup là một mô-đun root với WebUI tích hợp sẵn giúp sao lưu và khôi phục các ứng dụng
+Magnus Backup là một mô-đun root với WebUI tích hợp sẵn giúp sao lưu và khôi phục các ứng dụng
 của bạn cùng dữ liệu của chúng. Nó được thiết kế như kẻ kế thừa mở, root-native của Swift
 Backup, Neo-Backup và Android-DataBackup: nó nhắm tới việc làm hợp của những gì các công
 cụ đó làm, ở một nơi duy nhất, và nó thậm chí có thể nhập các bản sao lưu Neo-Backup và
 Android-DataBackup hiện có của bạn để bạn có thể chuyển sang mà không mất gì cả.
 
-Điểm khác biệt chính so với một ứng dụng sao lưu thông thường: VDBackup chạy **hoàn toàn
+Điểm khác biệt chính so với một ứng dụng sao lưu thông thường: Magnus Backup chạy **hoàn toàn
 từ WebUI của trình quản lý root của bạn**, và mô-đun đã là root. Không có ứng dụng đồng
 hành nào phải cài cho các tính năng cốt lõi, không có lời nhắc "cấp su" nào phải chấp
 thuận, và không có gì phải bật lên. Bạn mở WebUI, chọn những gì để sao lưu, và chạy nó.
 
-Mọi thứ VDBackup tạo ra đều dùng **các định dạng chuẩn** (tar, gzip, zstd, age, zip,
+Mọi thứ Magnus Backup tạo ra đều dùng **các định dạng chuẩn** (tar, gzip, zstd, age, zip,
 restic), nên các bản sao lưu của bạn không bao giờ bị khóa vào mô-đun và không bao giờ
 gắn với thiết bị cụ thể của bạn. Xem [phần 11](#11-tính-di-động-mở-các-bản-sao-lưu-trên-pc).
 
@@ -90,7 +90,7 @@ gắn với thiết bị cụ thể của bạn. Xem [phần 11](#11-tính-di-đ
 ## 2. Yêu cầu
 
 - **Một thiết bị Android đã root** được quản lý bởi **KernelSU**, **APatch** hoặc
-  **Magisk**. VDBackup được cài như một mô-đun từ trình quản lý đó.
+  **Magisk**. Magnus Backup được cài như một mô-đun từ trình quản lý đó.
 - Đủ bộ nhớ trống cho các bản sao lưu của bạn (các bản sao lưu cục bộ nằm dưới thư mục
   trạng thái của mô-đun, xem [phần 3](#3-cài-đặt-và-chạy-lần-đầu)).
 - Không gì khác. Mô-đun đóng gói tất cả các tệp nhị phân nó cần (tar, zstd, lz4, rclone,
@@ -103,7 +103,7 @@ một cách nhẹ nhàng khi chúng không khả dụng trên thiết bị của
 
 ## 3. Cài đặt và chạy lần đầu
 
-1. Tải bản phát hành `VD-Backup-vX.Y.zip` mới nhất.
+1. Tải bản phát hành `MAGNUS-BACKUP-vX.Y.zip` mới nhất.
 2. Trong trình quản lý KernelSU / APatch / Magisk của bạn, flash zip mô-đun như bất kỳ mô-đun
    nào khác.
 3. Nó dùng được ngay lập tức, **không cần khởi động lại**. (Khởi động lại chỉ liên quan khi
@@ -113,17 +113,17 @@ một cách nhẹ nhàng khi chúng không khả dụng trên thiết bị của
 **Nên tải phiên bản nào.** Mỗi bản phát hành đi kèm nhiều phiên bản zip có thể flash, nên bạn chỉ tải
 cái mình cần. Hãy chọn một:
 
-- **`VD-Backup-<ver>-universal-full.zip`**: mọi kiến trúc CPU và mọi tệp nhị phân được nhúng sẵn,
+- **`MAGNUS-BACKUP-<ver>-universal-full.zip`**: mọi kiến trúc CPU và mọi tệp nhị phân được nhúng sẵn,
   bao gồm `rclone` (nhà cung cấp đám mây: Google Drive, S3 và 70+ backend rclone khác) và `restic`
   (snapshot khử trùng lặp). Hoàn toàn ngoại tuyến, không bao giờ tải xuống gì. Hoạt động trên mọi
   thiết bị. Bản tải lớn nhất.
-- **`VD-Backup-<ver>-universal-lite.zip`**: mọi kiến trúc, nhưng **không có** hai tệp nhị phân
+- **`MAGNUS-BACKUP-<ver>-universal-lite.zip`**: mọi kiến trúc, nhưng **không có** hai tệp nhị phân
   lớn nhất (`rclone` và `restic`). Bản tải nhỏ nhất, vẫn làm được sao lưu cục bộ, SSH/SFTP và
   rsync mà không cần tải xuống, với mã hóa `age` khả chuyển. Lần đầu tiên bạn dùng đích đám mây
   (`rclone`) hoặc chế độ snapshot (`restic`), WebUI sẽ đề nghị tải phần bổ trợ nhỏ theo kiến trúc
   đó một lần (được xác minh bằng SHA-256) và lưu vào bộ nhớ đệm, sau đó các tính năng ấy cũng
   hoạt động.
-- **`VD-Backup-<ver>-<abi>-full.zip`** (một trong `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) -
+- **`MAGNUS-BACKUP-<ver>-<abi>-full.zip`** (một trong `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) -
   một kiến trúc duy nhất với mọi tệp nhị phân được nhúng sẵn (cùng tính năng như `universal-full`
   nhưng chỉ cho kiến trúc thiết bị của bạn, nên nhỏ hơn `universal-full`).
 
@@ -138,7 +138,7 @@ phiên bản nào.
 Ở lần chạy đầu, mô-đun gieo một cấu hình mặc định (chỉ khi chưa có cái nào), nên các cài
 đặt của bạn được giữ nguyên qua các lần cập nhật mô-đun.
 
-**Trạng thái nằm ở đâu.** Dữ liệu làm việc của VDBackup, cấu hình, các công việc theo
+**Trạng thái nằm ở đâu.** Dữ liệu làm việc của Magnus Backup, cấu hình, các công việc theo
 lịch, các đích đã lưu, thông tin đăng nhập đã mã hóa, nhật ký và dấu vết kiểm toán, và khu
 vực dàn dựng của bạn, nằm dưới:
 
@@ -202,11 +202,11 @@ Luồng cơ bản: mở **Ứng dụng**, chọn một ứng dụng, chọn nh�
 đặt nén và (tùy chọn) mã hóa, rồi chạy. Tiến trình xuất hiện trực tiếp và một thông báo cho
 bạn biết khi nó xong.
 
-Trong khi một lần sao lưu hoặc khôi phục đang chạy, thẻ tiến trình của nó có một nút **Hủy**. Hủy một lần sao lưu sẽ dừng nó và xóa bất kỳ bản sao một phần nào mà nó đã bắt đầu, nên không có gì viết dở còn sót lại. Hủy một lần khôi phục cũng dừng nó, nhưng ứng dụng có thể bị khôi phục một phần, nên VDBackup cảnh báo bạn trước, chạy lại lần khôi phục để hoàn tất.
+Trong khi một lần sao lưu hoặc khôi phục đang chạy, thẻ tiến trình của nó có một nút **Hủy**. Hủy một lần sao lưu sẽ dừng nó và xóa bất kỳ bản sao một phần nào mà nó đã bắt đầu, nên không có gì viết dở còn sót lại. Hủy một lần khôi phục cũng dừng nó, nhưng ứng dụng có thể bị khôi phục một phần, nên Magnus Backup cảnh báo bạn trước, chạy lại lần khôi phục để hoàn tất.
 
 Trong hộp thoại sao lưu, bạn cũng có thể chọn **đích** cho bản sao lưu này, bộ nhớ cục bộ hoặc bất kỳ đích đám mây/từ xa nào bạn đã thêm, mà không cần đổi đích mặc định trong Cài đặt trước.
 
-VDBackup chạy hai biện pháp bảo vệ tự động trong một lần sao lưu, cả hai bật theo mặc định trong Cài đặt. **"Tạm dừng để hạ nhiệt khi thiết bị nóng lên"** cho một tác vụ dài được nghỉ, và chờ thiết bị nguội nếu nó thực sự nóng, nên một bản sao lưu lớn không bao giờ làm điện thoại quá nhiệt, chỉ nhịp độ thay đổi, không bao giờ là độ trung thực. **"Kiểm tra dung lượng trống trước khi sao lưu theo lô"** ước tính một lần sao lưu nhiều ứng dụng sẽ cần bao nhiêu và dừng ngay từ đầu, thay vì giữa chừng, nếu bộ nhớ không đủ chứa.
+Magnus Backup chạy hai biện pháp bảo vệ tự động trong một lần sao lưu, cả hai bật theo mặc định trong Cài đặt. **"Tạm dừng để hạ nhiệt khi thiết bị nóng lên"** cho một tác vụ dài được nghỉ, và chờ thiết bị nguội nếu nó thực sự nóng, nên một bản sao lưu lớn không bao giờ làm điện thoại quá nhiệt, chỉ nhịp độ thay đổi, không bao giờ là độ trung thực. **"Kiểm tra dung lượng trống trước khi sao lưu theo lô"** ước tính một lần sao lưu nhiều ứng dụng sẽ cần bao nhiêu và dừng ngay từ đầu, thay vì giữa chừng, nếu bộ nhớ không đủ chứa.
 
 ### 5.1 Chọn những gì để sao lưu
 
@@ -225,12 +225,12 @@ Một mặc định tốt cho "sao lưu ứng dụng này hoàn toàn" là bao g
 muốn dữ liệu (ví dụ để di chuyển một bản lưu trò chơi), bạn có thể bỏ chọn APK và các mục
 OBB/media lớn.
 
-VDBackup cũng bảo tồn những thứ làm cho một lần khôi phục trung thực: ngữ cảnh SELinux, sở
+Magnus Backup cũng bảo tồn những thứ làm cho một lần khôi phục trung thực: ngữ cảnh SELinux, sở
 hữu uid/gid, chế độ tệp, thuộc tính mở rộng (xattr) và khả năng (capabilities).
 
 ### 5.2 Các chế độ sao lưu: Full, Snapshot, Mirror
 
-VDBackup cung cấp ba chế độ. WebUI chọn sẵn **Đầy đủ**, đó là lựa chọn đúng cho hầu hết mọi
+Magnus Backup cung cấp ba chế độ. WebUI chọn sẵn **Đầy đủ**, đó là lựa chọn đúng cho hầu hết mọi
 người.
 
 - **Đầy đủ**: một bản sao lưu hoàn chỉnh, tự chứa, di động được ghi dưới dạng `tar.zst`
@@ -260,11 +260,11 @@ Bạn có thể chọn mức nén cho một bản sao lưu Full:
   như bất kỳ máy tính nào và trong hầu hết các trình quản lý tệp, không có gì thêm phải
   cài. Chọn cái này khi bạn quan tâm nhất đến việc có thể mở kho lưu trữ ở bất cứ đâu.
 
-Nếu bạn không chọn, VDBackup dùng mặc định đã cấu hình của nó (zstd ở một mức hợp lý).
+Nếu bạn không chọn, Magnus Backup dùng mặc định đã cấu hình của nó (zstd ở một mức hợp lý).
 
 ### 5.4 Mã hóa
 
-Mã hóa là **tùy chọn** và di động. VDBackup mã hóa bằng **age** dùng một cụm mật khẩu
+Mã hóa là **tùy chọn** và di động. Magnus Backup mã hóa bằng **age** dùng một cụm mật khẩu
 (scrypt), vốn được chọn cụ thể vì tính di động: bất kỳ công cụ `age` chuẩn nào trên bất kỳ
 hệ điều hành nào đều có thể giải mã bản sao lưu của bạn chỉ với cụm mật khẩu. Mã hóa **không
 bao giờ** gắn với các khóa phần cứng của thiết bị bạn, nên một bản sao lưu đã mã hóa khôi
@@ -296,7 +296,7 @@ thư mục, nên các bản sao lưu vẫn khả chuyển và dễ quản lý.
 
 Hai tùy chọn an toàn giúp bạn tin tưởng một bản sao lưu trước khi dựa vào nó:
 
-- **Verify**: sau khi ghi, VDBackup băm lại mỗi kho lưu trữ và kiểm tra nó so với
+- **Verify**: sau khi ghi, Magnus Backup băm lại mỗi kho lưu trữ và kiểm tra nó so với
   manifest. Cái này **bật theo mặc định cho các bản sao lưu Full**. Nếu một tệp không khớp,
   công việc thất bại với một lỗi rõ ràng thay vì để bạn lại với một bản sao lưu hỏng âm
   thầm.
@@ -304,7 +304,7 @@ Hai tùy chọn an toàn giúp bạn tin tưởng một bản sao lưu trước 
   không ghi gì cả**. Dùng nó để ước tính dung lượng hoặc để kiểm tra lựa chọn mục của bạn
   trước khi chạy thứ thật.
 
-Khi một bản sao lưu đi tới một đích **đám mây**, VDBackup thêm hai lớp bảo vệ nữa. Nó chạy một
+Khi một bản sao lưu đi tới một đích **đám mây**, Magnus Backup thêm hai lớp bảo vệ nữa. Nó chạy một
 bước **checksum-verified** cuối cùng để kiểm tra lại bản sao đã tải lên so với bản gốc trên
 remote, và khiến công việc thất bại (thay vì để lại một bản sao hỏng trên đám mây) nếu chúng
 không khớp. Và trước một lần tải lên Full, nó kiểm tra **dung lượng trống** của remote và dừng
@@ -348,7 +348,7 @@ không bao giờ tạo ra các bản trùng lặp, và DNS cùng cài đặt h�
 ### 5.7 Sao lưu thư mục và tệp độc lập
 
 Đôi khi bạn muốn sao lưu một thư mục hoặc tệp thông thường không phải là một ứng dụng, một thư mục
-camera, một thư mục tài liệu, một cơ sở dữ liệu đơn. VDBackup có thể sao lưu **bất kỳ đường dẫn tuyệt
+camera, một thư mục tài liệu, một cơ sở dữ liệu đơn. Magnus Backup có thể sao lưu **bất kỳ đường dẫn tuyệt
 đối nào** trên bộ nhớ dùng chung hoặc dưới `/data`, với cùng định dạng khả chuyển như một bản sao lưu
 ứng dụng: một kho lưu trữ `tar.zst` cộng một `manifest.json`, được niêm phong bằng SHA-256, kèm một
 ghi chú RECOVERY khi bạn mã hóa nó. Các bản sao lưu đường dẫn này được giữ riêng, dưới một thư mục
@@ -365,13 +365,13 @@ ghi chú RECOVERY khi bạn mã hóa nó. Các bản sao lưu đường dẫn n�
 ### 5.8 Tệp hệ thống (`/data/adb`)
 
 `/data/adb` là nơi trình quản lý root của bạn giữ các mô-đun đã cài đặt, dữ liệu và cấu hình của
-chúng, tức là chính môi trường root. VDBackup có thể sao lưu nó, toàn bộ hoặc một phần, để bạn có
+chúng, tức là chính môi trường root. Magnus Backup có thể sao lưu nó, toàn bộ hoặc một phần, để bạn có
 thể mang theo thiết lập root của mình qua một lần xóa sạch hoặc một lần đổi ROM.
 
 - **Toàn bộ hoặc chọn lọc.** Sao lưu toàn bộ `/data/adb`, hoặc mở cây tệp và chọn chính xác các
   thư mục và tệp bạn muốn, một thư mục được tích một nửa chỉ bao gồm các mục con mà bạn đã tích.
 - **Mọi thứ nằm trong tay bạn.** Cây là trung lập, không có gì được chọn trước hoặc bị ẩn, ngoại
-  trừ các tệp làm việc của chính VDBackup, mà nếu không thì nó sẽ chỉ sao lưu chính mình. Nén và
+  trừ các tệp làm việc của chính Magnus Backup, mà nếu không thì nó sẽ chỉ sao lưu chính mình. Nén và
   mã hóa là cùng các tùy chọn khả chuyển như bất kỳ bản sao lưu nào khác.
 - **Khôi phục giữ cho root hoạt động.** Mỗi tệp được ghi lại với chủ sở hữu, nhóm, chế độ và ngữ
   cảnh SELinux ban đầu của nó, mỗi lần một tệp, lên trên cây đang hoạt động (không bao giờ là một
@@ -379,21 +379,21 @@ thể mang theo thiết lập root của mình qua một lần xóa sạch hoặ
   của bạn vẫn khởi động.
 - **Nâng cao.** Điều này chạm trực tiếp vào môi trường root. Khôi phục có tính phá hủy và yêu cầu
   bạn xác nhận, một lần khôi phục chọn lọc chỉ ghi lại các đường dẫn bạn đã chọn. Trước khi ghi đè
-  bất cứ thứ gì, VDBackup chụp một ảnh rollback của đúng các đường dẫn mà nó sẽ chạm tới, được giữ
+  bất cứ thứ gì, Magnus Backup chụp một ảnh rollback của đúng các đường dẫn mà nó sẽ chạm tới, được giữ
   bên ngoài `/data/adb`, nên việc khôi phục có thể được hoàn tác, và nếu không chụp được ảnh đó thì
   việc khôi phục dừng lại thay vì ghi đè không thể phục hồi.
 
 ## 6. Khôi phục một bản sao lưu
 
 Mở tab **Bản sao lưu**, chọn bản sao lưu bạn muốn, và bắt đầu khôi phục. Vì khôi phục là một
-hành động phá hủy, VDBackup yêu cầu bạn **xác nhận** trước, và nó ghi lại hành động trong
+hành động phá hủy, Magnus Backup yêu cầu bạn **xác nhận** trước, và nó ghi lại hành động trong
 một nhật ký kiểm toán cục bộ.
 
-Một lần khôi phục là **trung thực**: VDBackup xóa trạng thái hiện tại của ứng dụng và giải
+Một lần khôi phục là **trung thực**: Magnus Backup xóa trạng thái hiện tại của ứng dụng và giải
 nén bản sao lưu, nên ứng dụng được đưa về **đúng trạng thái** được chụp trong bản sao lưu
 đó (bao gồm sở hữu, chế độ, ngữ cảnh SELinux và xattr). Nó không phải là một lần hợp nhất -
 nó là một lần khôi phục thật về thời điểm của bản sao lưu. Vì một lần khôi phục chạy với quyền root,
-VDBackup cũng kiểm tra mọi kho lưu trữ trước khi giải nén bất cứ thứ gì và từ chối một kho bị giả mạo
+Magnus Backup cũng kiểm tra mọi kho lưu trữ trước khi giải nén bất cứ thứ gì và từ chối một kho bị giả mạo
 cố ghi ra ngoài đích của nó, nên một bản sao lưu đã bị sửa đổi không bao giờ có thể ghi đè phần còn
 lại của hệ thống bạn.
 
@@ -416,7 +416,7 @@ Các tùy chọn khôi phục hữu ích:
   nguồn gói của ứng dụng trông như được cài từ Play, nó chỉnh sửa cơ sở dữ liệu gói của hệ
   thống (được sao lưu trước tiên) và có hiệu lực sau khi khởi động lại.
 - **Khôi phục làm ứng dụng hệ thống**: đối với một ứng dụng từng là ứng dụng hệ thống, hãy đánh dấu
-  **Khôi phục làm ứng dụng hệ thống** trên màn hình khôi phục. Thay vì cài nó vào `/data`, VDBackup gắn
+  **Khôi phục làm ứng dụng hệ thống** trên màn hình khôi phục. Thay vì cài nó vào `/data`, Magnus Backup gắn
   APK đã sao lưu (và các split của nó) dưới `/system`, để hệ thống nhận ra nó là một ứng dụng hệ thống
   thật ở **lần khởi động lại tiếp theo**, và dữ liệu của nó được áp dụng khi đó. Cần một lần khởi động
   lại, và dữ liệu của một bản sao lưu được mã hóa được khôi phục thủ công sau lần khởi động lại đó. Như với
@@ -435,14 +435,14 @@ cũng có thể giới hạn số bản sao lưu giữ lại cho mỗi ứng d�
 tự động.
 
 **Gắn một ứng dụng đã cài làm ứng dụng hệ thống.** Từ lịch sử sao lưu của một ứng dụng,
-**Mount as system** dàn dựng APK của ứng dụng vào một mô-đun con overlay của VDBackup để trình
+**Mount as system** dàn dựng APK của ứng dụng vào một mô-đun con overlay của Magnus Backup để trình
 quản lý root phục vụ nó từ `/system/app` (hoặc `/system/priv-app`), phân vùng `/system` thật không bao
 giờ bị chạm tới. Một ứng dụng có đặc quyền cũng được tự động ghi danh sách cho phép privapp-permissions
 của nó, nên các quyền đặc quyền của nó được cấp trên các ROM thực thi chúng. Với **NoMount** trên KernelSU nó áp dụng trực tiếp, nếu không thì nó áp dụng
 sau khi khởi động lại. Điều này không bao giờ phụ thuộc vào việc NoMount phải được cài. Danh sách
 **Mounted system apps** trên tab Bản sao lưu hiển thị mọi ứng dụng được gắn theo cách này, cho phép bạn
 gỡ gắn một ứng dụng, và kiểm tra xem mỗi ứng dụng có thực sự được ẩn trong **HMA-OSS** hay không. Sau khi
-gắn, VDBackup gợi ý ẩn ứng dụng bằng **HMA-OSS** và đường dẫn gắn của nó bằng **SUSFS**, để một ứng dụng
+gắn, Magnus Backup gợi ý ẩn ứng dụng bằng **HMA-OSS** và đường dẫn gắn của nó bằng **SUSFS**, để một ứng dụng
 hệ thống bạn đã thêm không làm lộ root.
 
 **Đặt hoặc xóa nguồn cài đặt của một ứng dụng đã cài.** Từ lịch sử sao lưu của một ứng dụng,
@@ -493,7 +493,7 @@ mọi lần truyền đám mây, thủ công hay theo lịch, tải lên hay kh�
 đang hoạt động trước và từ chối chạy trên kết nối sai, nên một chính sách chỉ-Wi-Fi không
 bao giờ tiêu dữ liệu di động. Các bản sao lưu cục bộ không bao giờ bị ảnh hưởng.
 
-**Giữ một bản sao cục bộ, hoặc chỉ dùng từ xa.** Khi một bản sao lưu đi đến một đích từ xa mà VDBackup có thể tự liệt kê và kéo về (Telegram hoặc một đích rclone), nó **chỉ từ xa theo mặc định**: bản sao lưu được tải lên và không có gì được giữ trên thiết bị này, điều này tiết kiệm dung lượng và không để lại dấu vết cục bộ. Bật **"Giữ một bản sao cục bộ khi một bản sao lưu đi tới một đích"** trong Settings để cũng giữ bản sao trên thiết bị cho một lần khôi phục cục bộ tức thì. Dù theo cách nào, bạn cũng có thể lấy lại một bản sao lưu từ xa bằng **Khôi phục từ remote đám mây** trên thẻ Backups, nơi liệt kê các bản sao lưu từ xa của bạn và kéo về bản bạn chọn.
+**Giữ một bản sao cục bộ, hoặc chỉ dùng từ xa.** Khi một bản sao lưu đi đến một đích từ xa mà Magnus Backup có thể tự liệt kê và kéo về (Telegram hoặc một đích rclone), nó **chỉ từ xa theo mặc định**: bản sao lưu được tải lên và không có gì được giữ trên thiết bị này, điều này tiết kiệm dung lượng và không để lại dấu vết cục bộ. Bật **"Giữ một bản sao cục bộ khi một bản sao lưu đi tới một đích"** trong Settings để cũng giữ bản sao trên thiết bị cho một lần khôi phục cục bộ tức thì. Dù theo cách nào, bạn cũng có thể lấy lại một bản sao lưu từ xa bằng **Khôi phục từ remote đám mây** trên thẻ Backups, nơi liệt kê các bản sao lưu từ xa của bạn và kéo về bản bạn chọn.
 
 **Google Drive.** Bạn có hai cách để tiếp cận Google Drive:
 
@@ -505,13 +505,13 @@ bao giờ tiêu dữ liệu di động. Các bản sao lưu cục bộ không ba
    nhập Google và tải lên Drive. Nó được cài **chỉ khi bạn chọn một cách rõ ràng đích đồng
    hành Google Drive**, không bao giờ theo mặc định, và nó bị gỡ khi bạn tắt nó. Màn hình
    đồng ý Google một lần là bước duy nhất diễn ra bên ngoài WebUI. Khi ứng dụng đồng hành
-   được cài, VDBackup nhắc bạn **luôn ẩn nó với [HMA-OSS](https://github.com/frknkrc44/HMA-OSS)** để sự hiện diện của nó không làm
+   được cài, Magnus Backup nhắc bạn **luôn ẩn nó với [HMA-OSS](https://github.com/frknkrc44/HMA-OSS)** để sự hiện diện của nó không làm
    lộ root hoặc một bootloader đã mở khóa, và nó đề nghị thêm nó vào danh sách [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) giúp
-   bạn. VDBackup cũng nhắc bạn, khi có bản sao lưu cục bộ, ẩn thư mục sao lưu (/sdcard/VDBackup) bằng SUSFS vì cùng lý do.
+   bạn. Magnus Backup cũng nhắc bạn, khi có bản sao lưu cục bộ, ẩn thư mục sao lưu (/sdcard/VDBackup) bằng SUSFS vì cùng lý do.
 
 ### 7.1 Sao lưu cài đặt của bạn
 
-Bản thiết lập VDBackup của bạn, tức là các đích đến, lịch trình, cài đặt sẵn và thông tin xác thực đã lưu, có thể được ghi vào một tệp duy nhất và mang sang thiết bị khác hoặc khôi phục sau khi cài đặt lại. Trong **Cài đặt**, mục **Sao lưu cài đặt**:
+Bản thiết lập Magnus Backup của bạn, tức là các đích đến, lịch trình, cài đặt sẵn và thông tin xác thực đã lưu, có thể được ghi vào một tệp duy nhất và mang sang thiết bị khác hoặc khôi phục sau khi cài đặt lại. Trong **Cài đặt**, mục **Sao lưu cài đặt**:
 
 - **Xuất cài đặt** ghi một tệp mã hóa vào `VDBackup/.export`. Nó luôn yêu cầu một cụm mật khẩu, vì tệp chứa mật khẩu từ xa của bạn.
 - **Nhập cài đặt** đọc lại tệp đó và hợp nhất vào thiết bị này, mà không xóa bất cứ thứ gì đã có.
@@ -519,7 +519,7 @@ Bản thiết lập VDBackup của bạn, tức là các đích đến, lịch t
 
 ## 8. Lập lịch và lưu giữ
 
-VDBackup có thể chạy các bản sao lưu, và các bản khôi phục, tự động theo một lịch. Trong bộ
+Magnus Backup có thể chạy các bản sao lưu, và các bản khôi phục, tự động theo một lịch. Trong bộ
 lập lịch bạn định nghĩa một công việc với:
 
 - một **mục tiêu**: một ứng dụng duy nhất, một tập hợp ứng dụng, hoặc **tất cả ứng dụng**
@@ -578,7 +578,7 @@ mục sao lưu) mà bạn có thể đính kèm vào một báo cáo phản hồ
 Nếu bạn đến từ Neo-Backup hoặc Android-DataBackup, bạn không phải bắt đầu lại từ đầu. Từ tab
 **Bản sao lưu** bạn có thể **nhập** các bản sao lưu hiện có của mình:
 
-1. Hướng VDBackup vào vị trí sao lưu Neo-Backup hoặc Android-DataBackup hiện có của bạn
+1. Hướng Magnus Backup vào vị trí sao lưu Neo-Backup hoặc Android-DataBackup hiện có của bạn
    (import-scan liệt kê những gì nó tìm thấy ở đó).
 2. Chọn các bản sao lưu nào để nhập.
 3. Bắt đầu nhập. Giống các thao tác dài khác nó chạy tách rời với tiến trình trực tiếp.
@@ -590,10 +590,10 @@ mật khẩu chỉ được dùng để giải mã, không bao giờ lưu trong 
 ## 10. SSAID (ANDROID_ID của thiết bị)
 
 SSAID là `ANDROID_ID` theo từng ứng dụng, một định danh ở cấp thiết bị mà một số ứng dụng
-đọc. VDBackup có thể sao lưu và khôi phục nó, nhưng đây là thứ nhạy cảm nhất mà nó chạm tới,
+đọc. Magnus Backup có thể sao lưu và khôi phục nó, nhưng đây là thứ nhạy cảm nhất mà nó chạm tới,
 nên nó được xử lý với sự cẩn trọng đặc biệt:
 
-- **Nó là TÙY CHỌN và TẮT theo mặc định.** VDBackup sẽ **không bao giờ** chụp hoặc khôi
+- **Nó là TÙY CHỌN và TẮT theo mặc định.** Magnus Backup sẽ **không bao giờ** chụp hoặc khôi
   phục SSAID trừ khi bạn bật nó một cách rõ ràng cho công việc đó. WebUI hiển thị một thông
   báo "Optional" được đánh dấu rõ ràng, được tô sáng ở bất cứ đâu SSAID xuất hiện (sao lưu,
   khôi phục và nhập), và nó vẫn tắt cho đến khi bạn opt in.
@@ -601,7 +601,7 @@ nên nó được xử lý với sự cẩn trọng đặc biệt:
   đệm các giá trị này, nên một SSAID đã khôi phục chỉ có hiệu lực sau khi bạn khởi động lại
   thiết bị.
 - **Giá trị trước đó luôn được sao lưu trước tiên.** Trước khi ghi đè bất kỳ SSAID nào,
-  VDBackup sao chép `settings_ssaid.xml` đang chạy nguyên từng byte vào một bản sao lưu có
+  Magnus Backup sao chép `settings_ssaid.xml` đang chạy nguyên từng byte vào một bản sao lưu có
   dấu thời gian (bản này không bao giờ bị tự động xóa). Nếu bản sao an toàn đó không thể
   được tạo, việc ghi đè không diễn ra. Để hoàn tác, khôi phục tệp đã lưu đó và khởi động
   lại.
@@ -614,7 +614,7 @@ bản sao lưu ứng dụng và dữ liệu thông thường bạn không cần 
 
 Các bản sao lưu của bạn **không bị khóa vào mô-đun này** và **không bao giờ gắn với phần
 cứng**. Mọi thứ dùng các định dạng chuẩn, nên bạn có thể mở một bản sao lưu trên Windows,
-macOS hoặc Linux mà không cần cài VDBackup.
+macOS hoặc Linux mà không cần cài Magnus Backup.
 
 Một thư mục sao lưu Full chứa một `manifest.json` (nguồn sự thật mô tả mỗi tệp, phiên bản
 ứng dụng và chủ sở hữu/ngữ cảnh gốc), các APK dưới dạng `*.apk.zst`, và các kho dữ liệu
@@ -637,9 +637,9 @@ Lưu ý rằng các ngữ cảnh SELinux, uid/gid và chế độ được lưu 
 dụng lại đúng cách khi bạn khôi phục trên Android, trên một PC bạn vẫn nhận được tất cả các
 tệp của mình, chỉ là không có sự sở hữu đặc thù Android được thực thi.
 
-## 12. Điều khiển VDBackup từ một trợ lý AI
+## 12. Điều khiển Magnus Backup từ một trợ lý AI
 
-VDBackup được xây dựng để thân thiện với các trợ lý và tác nhân AI, không chỉ với con người.
+Magnus Backup được xây dựng để thân thiện với các trợ lý và tác nhân AI, không chỉ với con người.
 WebUI chỉ là một trong các máy khách của một API JSON nhỏ, một tác nhân có thể quản trị
 **mọi** hành động của mô-đun theo kiểu headless qua cùng API đó (mỗi lệnh trả về một đối
 tượng JSON duy nhất, các thao tác dài chạy tách rời và bạn thăm dò tiến trình của chúng, và
@@ -693,7 +693,7 @@ khôi phục theo thiết kế, cụm mật khẩu là thứ bảo vệ bản sa
 
 ## 14. Gỡ cài đặt
 
-Gỡ VDBackup như bất kỳ mô-đun nào khác từ trình quản lý KernelSU / APatch / Magisk của bạn. Việc gỡ **giữ nguyên thiết lập của bạn** và chỉ xóa trạng thái tạm thời, nên cài lại về sau sẽ tiếp nhận cấu hình, đích đến và lịch trình của bạn. Nó giữ các bản sao lưu của bạn tại `/sdcard/VDBackup` (định dạng chuẩn, mở được trên PC mà không cần mô-đun), cấu hình của bạn tại `/data/adb/vdbackup`, và thông tin xác thực đã lưu, rclone.conf cùng khóa age tại `/data/misc_ce/0/vdbackup` được mã hóa bằng thông tin xác thực (khóa cho đến lần mở khóa đầu tiên). Để xóa bất kỳ mục nào trong số này, hãy tự xóa thư mục đó sau khi gỡ.
+Gỡ Magnus Backup như bất kỳ mô-đun nào khác từ trình quản lý KernelSU / APatch / Magisk của bạn. Việc gỡ **giữ nguyên thiết lập của bạn** và chỉ xóa trạng thái tạm thời, nên cài lại về sau sẽ tiếp nhận cấu hình, đích đến và lịch trình của bạn. Nó giữ các bản sao lưu của bạn tại `/sdcard/VDBackup` (định dạng chuẩn, mở được trên PC mà không cần mô-đun), cấu hình của bạn tại `/data/adb/vdbackup`, và thông tin xác thực đã lưu, rclone.conf cùng khóa age tại `/data/misc_ce/0/vdbackup` được mã hóa bằng thông tin xác thực (khóa cho đến lần mở khóa đầu tiên). Để xóa bất kỳ mục nào trong số này, hãy tự xóa thư mục đó sau khi gỡ.
 
 <!-- doc-footer -->
 

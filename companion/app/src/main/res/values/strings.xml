@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -23,7 +23,7 @@
   ======================================================================
 -->
 <resources>
-    <string name="app_name">VDBackup Drive</string>
-    <string name="consent_title">VDBackup Google Drive</string>
-    <string name="companion_service_label">VDBackup Drive sync</string>
+    <string name="app_name">Magnus Backup Drive</string>
+    <string name="consent_title">Magnus Backup Google Drive</string>
+    <string name="companion_service_label">Magnus Backup Drive sync</string>
 </resources>

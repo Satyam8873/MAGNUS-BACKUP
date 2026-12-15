@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -23,17 +23,17 @@
   ======================================================================
 -->
 
-# VD Backup
+# Magnus Backup
 
 <p align="center">
-  <img src="module/webroot/assets/logo-wordmark.png" alt="VD Backup" width="320">
+  <img src="module/webroot/assets/logo-wordmark.png" alt="Magnus Backup" width="320">
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases/latest"><img src="https://img.shields.io/github/v/release/VD171/VD-Backup?label=release&color=0969da" alt="Release"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases/latest"><img src="https://img.shields.io/github/v/release/Satyam8873/MAGNUS-BACKUP?label=release&color=0969da" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-1a7f37" alt="License"></a>
-  <a href="https://github.com/VD171/VD-Backup/releases"><img src="https://img.shields.io/github/downloads/VD171/VD-Backup/total?label=downloads&color=8250df" alt="Downloads"></a>
-  <a href="https://github.com/VD171/VD-Backup/stargazers"><img src="https://img.shields.io/github/stars/VD171/VD-Backup?color=d29922" alt="Stars"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases"><img src="https://img.shields.io/github/downloads/Satyam8873/MAGNUS-BACKUP/total?label=downloads&color=8250df" alt="Downloads"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/stargazers"><img src="https://img.shields.io/github/stars/Satyam8873/MAGNUS-BACKUP?color=d29922" alt="Stars"></a>
 </p>
 
 <p align="center">
@@ -42,13 +42,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases">Releases</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/tr-Home">Wiki</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/tr-USER-GUIDE">Kullanıcı kılavuzu</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/tr-AI-AGENTS">Yapay zeka aracıları</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/tr-ARCHITECTURE">Mimari</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/tr-BINARIES">Paket içi ikili dosyalar</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/tr-CHANGELOG">Değişiklik günlüğü</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases">Releases</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-Home">Wiki</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-USER-GUIDE">Kullanıcı kılavuzu</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-AI-AGENTS">Yapay zeka aracıları</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-ARCHITECTURE">Mimari</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-BINARIES">Paket içi ikili dosyalar</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-CHANGELOG">Değişiklik günlüğü</a> ·
   <a href="https://xdaforums.com/t/VD-Backup.4807267/">XDA thread</a>
 </p>
 
@@ -64,7 +64,7 @@
 
 ## Neden
 
-VDBackup, uygulamalarınızı ve verilerini **temel özellikler için bir yardımcı uygulama olmadan**
+Magnus Backup, uygulamalarınızı ve verilerini **temel özellikler için bir yardımcı uygulama olmadan**
 yedekleyip geri yükleyen bir root **WebUI modülüdür**: modül zaten root olduğundan "izin verilecek"
 bir şey yoktur. Popüler yedekleme uygulamalarının yaptığı her şeyi tek bir yerde, temiz bir WebUI ile
 kapsamayı hedefler.
@@ -115,7 +115,7 @@ Neo-Backup ve Android-DataBackup yedeklerini içe aktarabilir.
 
 ## Yapay zekâ ajanları
 
-VDBackup, yalnızca insanlara değil, yapay zeka asistanlarına ve aracılarına da kucak açacak
+Magnus Backup, yalnızca insanlara değil, yapay zeka asistanlarına ve aracılarına da kucak açacak
 şekilde inşa edilmiştir. Motor JSON konuşur (her `helper.sh` fiili tek bir JSON nesnesi döndürür),
 kod, belgeler ve dosya yapısı makine okumasına göre düzenlenmiştir ve yapay zeka destekli katkılar
 diğerleri gibi incelenip kabul edilir. Bir aracı, WebUI'nin kullandığı aynı API üzerinden modülün
@@ -125,17 +125,17 @@ diğerleri gibi incelenip kabul edilir. Bir aracı, WebUI'nin kullandığı ayn�
 
 ## Kurulum
 
-1. En son `VD-Backup-vX.Y.zip` dosyasını [Sürümler](https://github.com/VD171/VD-Backup/releases) sayfasından indirin.
+1. En son `MAGNUS-BACKUP-vX.Y.zip` dosyasını [Sürümler](https://github.com/Satyam8873/MAGNUS-BACKUP/releases) sayfasından indirin.
 2. KernelSU / APatch / Magisk yöneticisinde flaşlayın, hemen kullanılabilir, yeniden başlatma gerekmez.
 3. Yedeklemeleri yapılandırmak ve çalıştırmak için modülün **WebUI**'sini açın. Hepsi bu.
 
-**Sürüm çeşitleri.** Her sürüm altı zip halinde gelir. `universal-full`, her mimari ve her ikili gömülü halde (bulut sağlayıcıları için `rclone` ve anlık görüntüler için `restic` dahil), tamamen çevrimdışı, hiçbir şey asla indirilmez, her cihaz, en büyüğü. `universal-lite`, her mimari, ancak en büyük iki ikili (`rclone`, `restic`) çıkarılmış, en küçüğü, yine de yerel, SSH/SFTP ve `rsync` yedeklemelerini indirme olmadan yapar ve bir bulut hedefini (`rclone`) ya da anlık görüntü modunu (`restic`) ilk kez kullandığında o küçük mimariye özel eklentiyi bir kez indirmeyi önerir (SHA-256 ile doğrulanır) ve önbelleğe alır, böylece o özellikler de çalışır. `<abi>-full` (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), her ikili gömülü halde tek bir mimari, `universal-full`'dan küçük. Mimarini biliyor musun -> `<abi>-full` seç, en küçüğünü istiyor ve bulut ya da anlık görüntüler için tek seferlik bir indirmeye aldırmıyorsan -> `universal-lite`, her şeyi gömülü halde ve hiçbir indirme olmadan istiyorsan (çevrimdışı / kurtarma) -> bir full sürüm. Bkz. [Sürümler](https://github.com/VD171/VD-Backup/releases).
+**Sürüm çeşitleri.** Her sürüm altı zip halinde gelir. `universal-full`, her mimari ve her ikili gömülü halde (bulut sağlayıcıları için `rclone` ve anlık görüntüler için `restic` dahil), tamamen çevrimdışı, hiçbir şey asla indirilmez, her cihaz, en büyüğü. `universal-lite`, her mimari, ancak en büyük iki ikili (`rclone`, `restic`) çıkarılmış, en küçüğü, yine de yerel, SSH/SFTP ve `rsync` yedeklemelerini indirme olmadan yapar ve bir bulut hedefini (`rclone`) ya da anlık görüntü modunu (`restic`) ilk kez kullandığında o küçük mimariye özel eklentiyi bir kez indirmeyi önerir (SHA-256 ile doğrulanır) ve önbelleğe alır, böylece o özellikler de çalışır. `<abi>-full` (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), her ikili gömülü halde tek bir mimari, `universal-full`'dan küçük. Mimarini biliyor musun -> `<abi>-full` seç, en küçüğünü istiyor ve bulut ya da anlık görüntüler için tek seferlik bir indirmeye aldırmıyorsan -> `universal-lite`, her şeyi gömülü halde ve hiçbir indirme olmadan istiyorsan (çevrimdışı / kurtarma) -> bir full sürüm. Bkz. [Sürümler](https://github.com/Satyam8873/MAGNUS-BACKUP/releases).
 
 Yeni misiniz? [Kullanıcı kılavuzu](docs/USER-GUIDE.md) sizi kurulumdan geri yüklemeye kadar adım adım götürür.
 
 ## Güvenlik
 
-VDBackup root olarak çalışır ve uygulama verilerinizi ve isteğe bağlı olarak kimlik bilgilerinizi ve şifreleme parolalarınızı işler, bir yedek hassas veriler içerebilir, bu yüzden onu bir parolayla koruyun ve güvendiğiniz bir yerde saklayın. Kimlik bilgileri beklemede şifreli olarak saklanır, asla düz metin olarak değil ve şifreleme hiçbir zaman cihaz donanımına bağlı değildir, dolayısıyla şifreli bir yedeği koruyan şey paroladır. Bir güvenlik açığını [SECURITY.md](SECURITY.md) uyarınca bildirin.
+Magnus Backup root olarak çalışır ve uygulama verilerinizi ve isteğe bağlı olarak kimlik bilgilerinizi ve şifreleme parolalarınızı işler, bir yedek hassas veriler içerebilir, bu yüzden onu bir parolayla koruyun ve güvendiğiniz bir yerde saklayın. Kimlik bilgileri beklemede şifreli olarak saklanır, asla düz metin olarak değil ve şifreleme hiçbir zaman cihaz donanımına bağlı değildir, dolayısıyla şifreli bir yedeği koruyan şey paroladır. Bir güvenlik açığını [SECURITY.md](SECURITY.md) uyarınca bildirin.
 
 ## Derleme
 
@@ -152,7 +152,7 @@ kullanır. Şifrelenmiş her yedek, bir PC'de şifre çözme ve çıkarmaya yön
 
 ## Artımlı güncellemeler (VDLU)
 
-VD Backup, **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** motorunu içerir (`vdlu/` içine gömülü): modül, tüm `.zip` dosyasını yeniden indirmek
+Magnus Backup, **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** motorunu içerir (`vdlu/` içine gömülü): modül, tüm `.zip` dosyasını yeniden indirmek
 yerine yalnızca değişen dosyaları (içerik adresli bloblar + imzalı bir `manifest.json`) alarak kendini
 günceller. **Sağlamlaştırılmış** profil: ed25519 imzası zorunludur ve sürüm düşürmeleri engellenir, tam
 `.zip` bir yedek olarak geçerli kalır.
@@ -163,14 +163,14 @@ günceller. **Sağlamlaştırılmış** profil: ed25519 imzası zorunludur ve s�
 
 ## Belgeler
 
-- **[Wiki](https://github.com/VD171/VD-Backup/wiki/tr-Home)**: belgeler, çevrimiçi göz atılabilir.
-- **[Kullanıcı kılavuzu](https://github.com/VD171/VD-Backup/wiki/tr-USER-GUIDE)**: baştan sona, kurulumdan geri yüklemeye.
-- **[Yapay zeka aracıları](https://github.com/VD171/VD-Backup/wiki/tr-AI-AGENTS)**: her eylemi JSON API üzerinden arayüzsüz yönetin.
-- **[Mimari](https://github.com/VD171/VD-Backup/wiki/tr-ARCHITECTURE)** ve **[Dosya yapısı](https://github.com/VD171/VD-Backup/wiki/tr-FILE-STRUCTURE)**: nasıl çalışır.
-- **[Paket içi ikili dosyalar](https://github.com/VD171/VD-Backup/wiki/tr-BINARIES)**: her önceden derlenmiş ikili dosyanın kaynağı ve SHA-256 değeri, tam denetim için.
-- **[Kurtarma](https://github.com/VD171/VD-Backup/wiki/tr-RECOVERY)**: bir yedeği modül olmadan bilgisayarda açın ve şifresini çözün.
-- **[Katkıda bulunma](https://github.com/VD171/VD-Backup/wiki/tr-CONTRIBUTING)** ve **[Güvenlik](https://github.com/VD171/VD-Backup/wiki/tr-SECURITY)**.
-- **[Değişiklik günlüğü](https://github.com/VD171/VD-Backup/wiki/tr-CHANGELOG)** ve **[Davranış kuralları](https://github.com/VD171/VD-Backup/wiki/tr-CODE_OF_CONDUCT)**.
+- **[Wiki](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-Home)**: belgeler, çevrimiçi göz atılabilir.
+- **[Kullanıcı kılavuzu](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-USER-GUIDE)**: baştan sona, kurulumdan geri yüklemeye.
+- **[Yapay zeka aracıları](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-AI-AGENTS)**: her eylemi JSON API üzerinden arayüzsüz yönetin.
+- **[Mimari](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-ARCHITECTURE)** ve **[Dosya yapısı](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-FILE-STRUCTURE)**: nasıl çalışır.
+- **[Paket içi ikili dosyalar](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-BINARIES)**: her önceden derlenmiş ikili dosyanın kaynağı ve SHA-256 değeri, tam denetim için.
+- **[Kurtarma](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-RECOVERY)**: bir yedeği modül olmadan bilgisayarda açın ve şifresini çözün.
+- **[Katkıda bulunma](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-CONTRIBUTING)** ve **[Güvenlik](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-SECURITY)**.
+- **[Değişiklik günlüğü](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-CHANGELOG)** ve **[Davranış kuralları](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/tr-CODE_OF_CONDUCT)**.
 
 <!-- /vd-docs -->
 
@@ -206,7 +206,7 @@ günceller. **Sağlamlaştırılmış** profil: ed25519 imzası zorunludur ve s�
 
 ## Ticari markalar
 
-VD Backup bağımsız, resmi olmayan bir projedir. Google LLC veya başka herhangi bir satıcıyla bağlantılı değildir, onlar tarafından onaylanmamış veya desteklenmemiştir. "Google Drive", "Android" ve ilgili adlar ile logolar, ilgili sahiplerinin ticari markalarıdır. VD Backup cihazınızda çalışır ve yalnızca yapılandırdığınız hedeflere yükleme yapar.
+Magnus Backup bağımsız, resmi olmayan bir projedir. Google LLC veya başka herhangi bir satıcıyla bağlantılı değildir, onlar tarafından onaylanmamış veya desteklenmemiştir. "Google Drive", "Android" ve ilgili adlar ile logolar, ilgili sahiplerinin ticari markalarıdır. Magnus Backup cihazınızda çalışır ve yalnızca yapılandırdığınız hedeflere yükleme yapar.
 
 ## Tags
 

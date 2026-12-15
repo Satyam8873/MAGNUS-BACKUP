@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -23,17 +23,17 @@
   ======================================================================
 -->
 
-# VD Backup
+# Magnus Backup
 
 <p align="center">
-  <img src="module/webroot/assets/logo-wordmark.png" alt="VD Backup" width="320">
+  <img src="module/webroot/assets/logo-wordmark.png" alt="Magnus Backup" width="320">
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases/latest"><img src="https://img.shields.io/github/v/release/VD171/VD-Backup?label=release&color=0969da" alt="Release"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases/latest"><img src="https://img.shields.io/github/v/release/Satyam8873/MAGNUS-BACKUP?label=release&color=0969da" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-1a7f37" alt="License"></a>
-  <a href="https://github.com/VD171/VD-Backup/releases"><img src="https://img.shields.io/github/downloads/VD171/VD-Backup/total?label=downloads&color=8250df" alt="Downloads"></a>
-  <a href="https://github.com/VD171/VD-Backup/stargazers"><img src="https://img.shields.io/github/stars/VD171/VD-Backup?color=d29922" alt="Stars"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases"><img src="https://img.shields.io/github/downloads/Satyam8873/MAGNUS-BACKUP/total?label=downloads&color=8250df" alt="Downloads"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/stargazers"><img src="https://img.shields.io/github/stars/Satyam8873/MAGNUS-BACKUP?color=d29922" alt="Stars"></a>
 </p>
 
 <p align="center">
@@ -42,13 +42,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases">Releases</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/es-Home">Wiki</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/es-USER-GUIDE">Guía de usuario</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/es-AI-AGENTS">Agentes de IA</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/es-ARCHITECTURE">Arquitectura</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/es-BINARIES">Binarios incluidos</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/es-CHANGELOG">Registro de cambios</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases">Releases</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-Home">Wiki</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-USER-GUIDE">Guía de usuario</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-AI-AGENTS">Agentes de IA</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-ARCHITECTURE">Arquitectura</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-BINARIES">Binarios incluidos</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-CHANGELOG">Registro de cambios</a> ·
   <a href="https://xdaforums.com/t/VD-Backup.4807267/">XDA thread</a>
 </p>
 
@@ -64,7 +64,7 @@
 
 ## Por qué
 
-VDBackup es un **módulo WebUI** root que hace copias de seguridad y restaura tus apps y sus
+Magnus Backup es un **módulo WebUI** root que hace copias de seguridad y restaura tus apps y sus
 datos **sin una app complementaria para las funciones principales**: porque el módulo ya
 es root, no hay nada que "permitir". Pretende cubrir todo lo que hacen las apps de copia de
 seguridad populares, en un único lugar, con una WebUI limpia.
@@ -114,7 +114,7 @@ importar copias de seguridad existentes de Neo-Backup y Android-DataBackup para 
 
 ## Agentes de IA
 
-VDBackup está hecho para ser acogedor con asistentes y agentes de IA, no solo con personas.
+Magnus Backup está hecho para ser acogedor con asistentes y agentes de IA, no solo con personas.
 El engine habla JSON (cada verbo de `helper.sh` devuelve un único objeto JSON), el
 código, la documentación y la estructura de archivos están dispuestos para la lectura por máquina, y
 las contribuciones asistidas por IA se revisan y aceptan como cualquier otra. Un agente puede administrar
@@ -124,17 +124,17 @@ mira **[docs/AI-AGENTS.md](docs/AI-AGENTS.md)** para la superficie de control co
 
 ## Instalación
 
-1. Descarga el `VD-Backup-vX.Y.zip` más reciente desde [Versiones](https://github.com/VD171/VD-Backup/releases).
+1. Descarga el `MAGNUS-BACKUP-vX.Y.zip` más reciente desde [Versiones](https://github.com/Satyam8873/MAGNUS-BACKUP/releases).
 2. Instálalo en el gestor KernelSU / APatch / Magisk, utilizable al instante, sin necesidad de reiniciar.
 3. Abre la **WebUI** del módulo para configurar y ejecutar las copias. Eso es todo.
 
-**Ediciones.** Cada release viene como seis zips. `universal-full`, todas las arquitecturas y todos los binarios integrados (incl. `rclone` para proveedores de nube y `restic` para instantáneas), totalmente sin conexión, nunca se descarga nada, cualquier dispositivo, el más grande. `universal-lite`, todas las arquitecturas sin los dos binarios más grandes (`rclone`, `restic`), el más pequeño, sigue haciendo copias locales, SSH/SFTP y `rsync` sin ninguna descarga, y la primera vez que uses un destino en la nube (`rclone`) o el modo de instantáneas (`restic`) ofrece descargar ese pequeño complemento específico de la arquitectura una sola vez (verificado por SHA-256) y lo guarda en caché, de modo que esas funciones también funcionan. `<abi>-full` (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), una sola arquitectura con todos los binarios integrados, más pequeño que `universal-full`. ¿Conoces tu arquitectura? -> elige `<abi>-full`, ¿quieres el más pequeño y no te importa una descarga única para la nube o las instantáneas? -> `universal-lite`, ¿quieres todo integrado sin ninguna descarga (sin conexión / recuperación)? -> una edición full. Ve [Versiones](https://github.com/VD171/VD-Backup/releases).
+**Ediciones.** Cada release viene como seis zips. `universal-full`, todas las arquitecturas y todos los binarios integrados (incl. `rclone` para proveedores de nube y `restic` para instantáneas), totalmente sin conexión, nunca se descarga nada, cualquier dispositivo, el más grande. `universal-lite`, todas las arquitecturas sin los dos binarios más grandes (`rclone`, `restic`), el más pequeño, sigue haciendo copias locales, SSH/SFTP y `rsync` sin ninguna descarga, y la primera vez que uses un destino en la nube (`rclone`) o el modo de instantáneas (`restic`) ofrece descargar ese pequeño complemento específico de la arquitectura una sola vez (verificado por SHA-256) y lo guarda en caché, de modo que esas funciones también funcionan. `<abi>-full` (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), una sola arquitectura con todos los binarios integrados, más pequeño que `universal-full`. ¿Conoces tu arquitectura? -> elige `<abi>-full`, ¿quieres el más pequeño y no te importa una descarga única para la nube o las instantáneas? -> `universal-lite`, ¿quieres todo integrado sin ninguna descarga (sin conexión / recuperación)? -> una edición full. Ve [Versiones](https://github.com/Satyam8873/MAGNUS-BACKUP/releases).
 
 ¿Recién llegas? La [Guía de usuario](docs/USER-GUIDE.md) te lleva desde la instalación hasta la restauración.
 
 ## Seguridad
 
-VDBackup se ejecuta como root y maneja los datos de tus apps y, opcionalmente, tus credenciales y frases de contraseña de cifrado, una copia de seguridad puede contener datos sensibles, así que protégela con una frase de contraseña y guárdala en un lugar de confianza. Las credenciales se almacenan cifradas en reposo, nunca en texto claro, y el cifrado nunca está atado al hardware del dispositivo, por lo que la frase de contraseña es lo que protege una copia cifrada. Informa una vulnerabilidad según [SECURITY.md](SECURITY.md).
+Magnus Backup se ejecuta como root y maneja los datos de tus apps y, opcionalmente, tus credenciales y frases de contraseña de cifrado, una copia de seguridad puede contener datos sensibles, así que protégela con una frase de contraseña y guárdala en un lugar de confianza. Las credenciales se almacenan cifradas en reposo, nunca en texto claro, y el cifrado nunca está atado al hardware del dispositivo, por lo que la frase de contraseña es lo que protege una copia cifrada. Informa una vulnerabilidad según [SECURITY.md](SECURITY.md).
 
 ## Build
 
@@ -151,7 +151,7 @@ nota **RECOVERY** con los comandos exactos para descifrar y extraer en un PC.
 
 ## Actualizaciones incrementales (VDLU)
 
-VD Backup incluye el engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (incorporado en `vdlu/`): el módulo se actualiza descargando solo los
+Magnus Backup incluye el engine **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (incorporado en `vdlu/`): el módulo se actualiza descargando solo los
 archivos que cambiaron (blobs direccionados por contenido + un `manifest.json` firmado), en lugar de volver a
 descargar el `.zip` completo. Perfil **reforzado**: la firma ed25519 es obligatoria y las degradaciones están
 bloqueadas, el `.zip` completo sigue siendo válido como alternativa.
@@ -162,14 +162,14 @@ bloqueadas, el `.zip` completo sigue siendo válido como alternativa.
 
 ## Documentación
 
-- **[Wiki](https://github.com/VD171/VD-Backup/wiki/es-Home)**: la documentación, navegable en línea.
-- **[Guía de usuario](https://github.com/VD171/VD-Backup/wiki/es-USER-GUIDE)**: de principio a fin, desde la instalación hasta la restauración.
-- **[Agentes de IA](https://github.com/VD171/VD-Backup/wiki/es-AI-AGENTS)**: gestiona cada acción sin interfaz mediante la API JSON.
-- **[Arquitectura](https://github.com/VD171/VD-Backup/wiki/es-ARCHITECTURE)** y **[Estructura de archivos](https://github.com/VD171/VD-Backup/wiki/es-FILE-STRUCTURE)**: cómo funciona.
-- **[Binarios incluidos](https://github.com/VD171/VD-Backup/wiki/es-BINARIES)**: procedencia y SHA-256 de cada binario precompilado, para una auditoría completa.
-- **[Recuperación](https://github.com/VD171/VD-Backup/wiki/es-RECOVERY)**: abre y descifra una copia de seguridad en un PC, sin el módulo.
-- **[Cómo contribuir](https://github.com/VD171/VD-Backup/wiki/es-CONTRIBUTING)** y **[Seguridad](https://github.com/VD171/VD-Backup/wiki/es-SECURITY)**.
-- **[Registro de cambios](https://github.com/VD171/VD-Backup/wiki/es-CHANGELOG)** y **[Código de Conducta](https://github.com/VD171/VD-Backup/wiki/es-CODE_OF_CONDUCT)**.
+- **[Wiki](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-Home)**: la documentación, navegable en línea.
+- **[Guía de usuario](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-USER-GUIDE)**: de principio a fin, desde la instalación hasta la restauración.
+- **[Agentes de IA](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-AI-AGENTS)**: gestiona cada acción sin interfaz mediante la API JSON.
+- **[Arquitectura](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-ARCHITECTURE)** y **[Estructura de archivos](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-FILE-STRUCTURE)**: cómo funciona.
+- **[Binarios incluidos](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-BINARIES)**: procedencia y SHA-256 de cada binario precompilado, para una auditoría completa.
+- **[Recuperación](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-RECOVERY)**: abre y descifra una copia de seguridad en un PC, sin el módulo.
+- **[Cómo contribuir](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-CONTRIBUTING)** y **[Seguridad](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-SECURITY)**.
+- **[Registro de cambios](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-CHANGELOG)** y **[Código de Conducta](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/es-CODE_OF_CONDUCT)**.
 
 <!-- /vd-docs -->
 
@@ -205,7 +205,7 @@ incluso como servicio, debes ofrecer su código fuente.
 
 ## Marcas comerciales
 
-VD Backup es un proyecto independiente y no oficial. No está afiliado a Google LLC ni a ningún otro proveedor, ni cuenta con su respaldo o patrocinio. "Google Drive", "Android" y los nombres y logotipos relacionados son marcas comerciales de sus respectivos propietarios. VD Backup se ejecuta en tu dispositivo y solo sube datos a los destinos que configures.
+Magnus Backup es un proyecto independiente y no oficial. No está afiliado a Google LLC ni a ningún otro proveedor, ni cuenta con su respaldo o patrocinio. "Google Drive", "Android" y los nombres y logotipos relacionados son marcas comerciales de sus respectivos propietarios. Magnus Backup se ejecuta en tu dispositivo y solo sube datos a los destinos que configures.
 
 ## Tags
 

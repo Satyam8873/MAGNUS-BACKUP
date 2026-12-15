@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -23,17 +23,17 @@
   ======================================================================
 -->
 
-# VD Backup
+# Magnus Backup
 
 <p align="center">
-  <img src="module/webroot/assets/logo-wordmark.png" alt="VD Backup" width="320">
+  <img src="module/webroot/assets/logo-wordmark.png" alt="Magnus Backup" width="320">
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases/latest"><img src="https://img.shields.io/github/v/release/VD171/VD-Backup?label=release&color=0969da" alt="Release"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases/latest"><img src="https://img.shields.io/github/v/release/Satyam8873/MAGNUS-BACKUP?label=release&color=0969da" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-1a7f37" alt="License"></a>
-  <a href="https://github.com/VD171/VD-Backup/releases"><img src="https://img.shields.io/github/downloads/VD171/VD-Backup/total?label=downloads&color=8250df" alt="Downloads"></a>
-  <a href="https://github.com/VD171/VD-Backup/stargazers"><img src="https://img.shields.io/github/stars/VD171/VD-Backup?color=d29922" alt="Stars"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases"><img src="https://img.shields.io/github/downloads/Satyam8873/MAGNUS-BACKUP/total?label=downloads&color=8250df" alt="Downloads"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/stargazers"><img src="https://img.shields.io/github/stars/Satyam8873/MAGNUS-BACKUP?color=d29922" alt="Stars"></a>
 </p>
 
 <p align="center">
@@ -42,13 +42,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases">Releases</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/uk-Home">Wiki</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/uk-USER-GUIDE">Посібник користувача</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/uk-AI-AGENTS">Агенти ШІ</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/uk-ARCHITECTURE">Архітектура</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/uk-BINARIES">Вбудовані бінарники</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/uk-CHANGELOG">Changelog</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases">Releases</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-Home">Wiki</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-USER-GUIDE">Посібник користувача</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-AI-AGENTS">Агенти ШІ</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-ARCHITECTURE">Архітектура</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-BINARIES">Вбудовані бінарники</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-CHANGELOG">Changelog</a> ·
   <a href="https://xdaforums.com/t/VD-Backup.4807267/">XDA thread</a>
 </p>
 
@@ -64,7 +64,7 @@
 
 ## Навіщо
 
-VDBackup: це root **WebUI-модуль**, який робить резервні копії та відновлює ваші застосунки й
+Magnus Backup: це root **WebUI-модуль**, який робить резервні копії та відновлює ваші застосунки й
 їхні дані **без застосунку-компаньйона для основних функцій**, бо модуль уже має root, і нема чого
 "дозволяти". Він має на меті охопити все, що роблять популярні застосунки резервного копіювання,
 в одному місці, з чистим WebUI.
@@ -114,7 +114,7 @@ Android-DataBackup**: об'єднання того, що вони роблять
 
 ## Агенти ШІ
 
-VDBackup створений так, щоб бути привітним до AI-асистентів та агентів, а не лише до людей.
+Magnus Backup створений так, щоб бути привітним до AI-асистентів та агентів, а не лише до людей.
 Рушій говорить JSON (кожне дієслово `helper.sh` повертає єдиний об'єкт JSON), код, документація й
 структура файлів викладені для машинного читання, а внески, зроблені за допомогою AI, розглядаються
 й приймаються як будь-які інші. Агент може адмініструвати **кожну** дію модуля без інтерфейсу через
@@ -123,7 +123,7 @@ VDBackup створений так, щоб бути привітним до AI-�
 
 ## Встановлення
 
-1. Завантажте найновіший `VD-Backup-vX.Y.zip` із розділу [Releases](https://github.com/VD171/VD-Backup/releases).
+1. Завантажте найновіший `MAGNUS-BACKUP-vX.Y.zip` із розділу [Releases](https://github.com/Satyam8873/MAGNUS-BACKUP/releases).
 2. Прошийте його в менеджері KernelSU / APatch / Magisk, придатний до використання одразу, без перезавантаження.
 3. Відкрийте **WebUI** модуля, щоб налаштувати й запустити резервне копіювання. Ось і все.
 
@@ -137,13 +137,13 @@ VDBackup створений так, щоб бути привітним до AI-�
 (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`): одна архітектура з кожним вбудованим бінарником,
 менший за `universal-full`. Знаєте свою архітектуру -> оберіть `<abi>-full`, хочете найменший і не
 проти одноразового завантаження для хмари чи знімків -> `universal-lite`, хочете все вбудоване з
-нульовим завантаженням (офлайн / відновлення) -> повне видання. Див. [Releases](https://github.com/VD171/VD-Backup/releases).
+нульовим завантаженням (офлайн / відновлення) -> повне видання. Див. [Releases](https://github.com/Satyam8873/MAGNUS-BACKUP/releases).
 
 Уперше тут? [Посібник користувача](docs/USER-GUIDE.md) проведе вас від встановлення до відновлення.
 
 ## Безпека
 
-VDBackup працює з правами root і обробляє дані ваших застосунків і, за бажанням, ваші облікові дані та парольні фрази шифрування, резервна копія може містити конфіденційні дані, тож захистіть її парольною фразою та зберігайте в надійному місці. Облікові дані зберігаються зашифрованими в стані спокою, ніколи у відкритому вигляді, а шифрування ніколи не прив'язане до апаратного забезпечення пристрою, тож саме парольна фраза захищає зашифровану копію. Повідомляйте про вразливість згідно з [SECURITY.md](SECURITY.md).
+Magnus Backup працює з правами root і обробляє дані ваших застосунків і, за бажанням, ваші облікові дані та парольні фрази шифрування, резервна копія може містити конфіденційні дані, тож захистіть її парольною фразою та зберігайте в надійному місці. Облікові дані зберігаються зашифрованими в стані спокою, ніколи у відкритому вигляді, а шифрування ніколи не прив'язане до апаратного забезпечення пристрою, тож саме парольна фраза захищає зашифровану копію. Повідомляйте про вразливість згідно з [SECURITY.md](SECURITY.md).
 
 ## Збирання
 
@@ -160,7 +160,7 @@ VDBackup працює з правами root і обробляє дані ваш
 
 ## Інкрементні оновлення (VDLU)
 
-VD Backup постачається з рушієм **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (вбудований у `vdlu/`): модуль оновлює себе, завантажуючи лише ті
+Magnus Backup постачається з рушієм **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** (вбудований у `vdlu/`): модуль оновлює себе, завантажуючи лише ті
 файли, що змінилися (адресовані за вмістом блоби + підписаний `manifest.json`), замість повторного
 завантаження всього `.zip`. **Посилений** профіль: підпис ed25519 обов'язковий, а пониження версії
 блокуються, повний `.zip` залишається дійсним як запасний варіант.
@@ -171,14 +171,14 @@ VD Backup постачається з рушієм **[VDLiveUpdate](https://gith
 
 ## Документація
 
-- **[Wiki](https://github.com/VD171/VD-Backup/wiki/uk-Home)**: документація для перегляду онлайн.
-- **[Посібник користувача](https://github.com/VD171/VD-Backup/wiki/uk-USER-GUIDE)**: від початку до кінця, від встановлення до відновлення.
-- **[Агенти ШІ](https://github.com/VD171/VD-Backup/wiki/uk-AI-AGENTS)**: керуйте кожною дією без інтерфейсу через JSON API.
-- **[Архітектура](https://github.com/VD171/VD-Backup/wiki/uk-ARCHITECTURE)** та **[Структура файлів](https://github.com/VD171/VD-Backup/wiki/uk-FILE-STRUCTURE)**: як це працює.
-- **[Вбудовані бінарники](https://github.com/VD171/VD-Backup/wiki/uk-BINARIES)**: походження та SHA-256 кожного попередньо зібраного бінарника, для повного аудиту.
-- **[Відновлення](https://github.com/VD171/VD-Backup/wiki/uk-RECOVERY)**: відкрийте та розшифруйте резервну копію на ПК, без модуля.
-- **[Внесок](https://github.com/VD171/VD-Backup/wiki/uk-CONTRIBUTING)** та **[Безпека](https://github.com/VD171/VD-Backup/wiki/uk-SECURITY)**.
-- **[Changelog](https://github.com/VD171/VD-Backup/wiki/uk-CHANGELOG)** та **[Кодекс поведінки](https://github.com/VD171/VD-Backup/wiki/uk-CODE_OF_CONDUCT)**.
+- **[Wiki](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-Home)**: документація для перегляду онлайн.
+- **[Посібник користувача](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-USER-GUIDE)**: від початку до кінця, від встановлення до відновлення.
+- **[Агенти ШІ](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-AI-AGENTS)**: керуйте кожною дією без інтерфейсу через JSON API.
+- **[Архітектура](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-ARCHITECTURE)** та **[Структура файлів](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-FILE-STRUCTURE)**: як це працює.
+- **[Вбудовані бінарники](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-BINARIES)**: походження та SHA-256 кожного попередньо зібраного бінарника, для повного аудиту.
+- **[Відновлення](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-RECOVERY)**: відкрийте та розшифруйте резервну копію на ПК, без модуля.
+- **[Внесок](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-CONTRIBUTING)** та **[Безпека](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-SECURITY)**.
+- **[Changelog](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-CHANGELOG)** та **[Кодекс поведінки](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/uk-CODE_OF_CONDUCT)**.
 
 <!-- /vd-docs -->
 
@@ -214,7 +214,7 @@ VD Backup постачається з рушієм **[VDLiveUpdate](https://gith
 
 ## Торгові марки
 
-VD Backup: незалежний, неофіційний проєкт. Він не пов'язаний із Google LLC чи будь-яким іншим виробником, не схвалений і не спонсорований ними. "Google Drive", "Android" та пов'язані назви й логотипи є торговими марками їхніх відповідних власників. VD Backup працює на вашому пристрої й вивантажує лише до призначень, які ви налаштуєте.
+Magnus Backup: незалежний, неофіційний проєкт. Він не пов'язаний із Google LLC чи будь-яким іншим виробником, не схвалений і не спонсорований ними. "Google Drive", "Android" та пов'язані назви й логотипи є торговими марками їхніх відповідних власників. Magnus Backup працює на вашому пристрої й вивантажує лише до призначень, які ви налаштуєте.
 
 ## Tags
 

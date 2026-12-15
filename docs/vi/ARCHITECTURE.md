@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,7 +29,7 @@
 
 # Kiến trúc
 
-VDBackup là một mô-đun WebUI chạy root. Nó có ba lớp: **WebUI** (những gì bạn thấy),
+Magnus Backup là một mô-đun WebUI chạy root. Nó có ba lớp: **WebUI** (những gì bạn thấy),
 **backend shell** (thứ thực hiện công việc, với quyền root) và các **tệp nhị phân đi kèm**
 (các trình lưu trữ và các kênh truyền). Mọi thứ đều chạy sẵn với quyền root, nên không có
 lời nhắc cấp quyền và không có ứng dụng đồng hành cho các tính năng cốt lõi.
@@ -107,11 +107,11 @@ Kể từ bản phát hành công khai đầu tiên trở đi, lời hứa dư�
   liệt kê được ở đó). Thư mục giữ tên `<package>/<timestamp>` của nó, nên gói là thứ duy nhất mà
   lối vẫn để lộ, và mọi thứ khác đều được niêm phong.
 - **Khôi phục tương thích tiến.** Khôi phục không bao giờ từ chối một bản sao lưu vì nó cũ, và một
-  VDBackup cũ hơn sẽ âm thầm bỏ qua các loại mục mà nó không biết thay vì thất bại. Do đó một VDBackup mới hơn
+  Magnus Backup cũ hơn sẽ âm thầm bỏ qua các loại mục mà nó không biết thay vì thất bại. Do đó một Magnus Backup mới hơn
   khôi phục được bất kỳ bản sao lưu cũ nào, và các kho lưu trữ định dạng chuẩn vẫn
   khôi phục được bằng tay bất kể thế nào.
 
-Nói ngắn gọn: bất cứ thứ gì VDBackup từng ghi, mọi VDBackup trong tương lai (và một PC thông thường)
+Nói ngắn gọn: bất cứ thứ gì Magnus Backup từng ghi, mọi Magnus Backup trong tương lai (và một PC thông thường)
 đều vẫn khôi phục được. Thay đổi định dạng theo cách làm hỏng một bản sao lưu trước đó là không
 được phép, các khả năng mới được thêm phía sau `format_version` và các trường mới, chỉ bổ sung.
 

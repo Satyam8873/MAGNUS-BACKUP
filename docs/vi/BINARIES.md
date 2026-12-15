@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,7 +29,7 @@
 
 # Tệp nhị phân đi kèm: nguồn gốc và kiểm toán
 
-Quyền riêng tư và bảo mật không phải là tùy chọn trong VDBackup. Một công cụ sao lưu chạy với
+Quyền riêng tư và bảo mật không phải là tùy chọn trong Magnus Backup. Một công cụ sao lưu chạy với
 quyền root trên dữ liệu riêng tư nhất của bạn, vì vậy bạn phải có thể thấy chính xác những gì
 được đóng gói bên trong nó. Trang này ghi lại mọi tệp nhị phân và thư viện dựng sẵn mà mô-đun
 mang theo, mỗi tệp đến từ đâu, và cách kiểm chứng rằng không có gì mờ ám bị lén đưa vào.

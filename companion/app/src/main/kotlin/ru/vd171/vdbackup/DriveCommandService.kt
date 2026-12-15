@@ -1,6 +1,6 @@
 /*
  * ======================================================================
- *  VD BACKUP  ::  root backup & restore, no grant prompt
+ *  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
  *  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
  *
  *  Copyright (C) 2026  VD171
@@ -92,7 +92,7 @@ class DriveCommandService : Service() {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (nm.getNotificationChannel(CHANNEL_ID) == null) {
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, "VDBackup Drive", NotificationManager.IMPORTANCE_MIN)
+                NotificationChannel(CHANNEL_ID, "Magnus Backup Drive", NotificationManager.IMPORTANCE_MIN)
             )
         }
         val notification: Notification = Notification.Builder(this, CHANNEL_ID)

@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,7 +29,7 @@
 
 # 捆绑的二进制文件：来历与审计
 
-在 VDBackup 中，隐私和安全并非可选项。备份工具以 root 身份处理你最私密的数据，因此你必须能够
+在 Magnus Backup 中，隐私和安全并非可选项。备份工具以 root 身份处理你最私密的数据，因此你必须能够
 确切地看到其中捆绑了什么。本页记录了模块携带的每个预构建二进制文件和库、各自的来源，以及如何
 验证没有任何不透明的东西被偷偷塞进来。
 

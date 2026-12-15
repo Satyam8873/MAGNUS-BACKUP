@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -43,7 +43,7 @@ Qué esperabas que pasara.
 - Dispositivo / ROM:
 - Versión de Android:
 - Root (KernelSU / APatch / Magisk) + versión:
-- Versión de VDBackup:
+- Versión de Magnus Backup:
 - Modo de backup (Full / Snapshot / Mirror) y destino:
 
 **Logs**

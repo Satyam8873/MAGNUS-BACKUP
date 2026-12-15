@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,14 +27,14 @@
 
 ---
 
-# Đóng góp cho VDBackup
+# Đóng góp cho Magnus Backup
 
-Cảm ơn bạn đã giúp đỡ! VDBackup được thiết kế để dễ đóng góp. Hướng dẫn này cho bạn biết
+Cảm ơn bạn đã giúp đỡ! Magnus Backup được thiết kế để dễ đóng góp. Hướng dẫn này cho bạn biết
 mọi thứ nằm ở đâu và một vài quy ước mà chúng tôi tuân theo.
 
 ## Nhìn tổng quan về dự án
 
-VDBackup là một **module WebUI cho KernelSU/APatch/Magisk**: các script shell + một WebUI
+Magnus Backup là một **module WebUI cho KernelSU/APatch/Magisk**: các script shell + một WebUI
 vanilla-JS + các binary tĩnh theo từng ABI. Không cần ứng dụng nào cho các tính năng cốt lõi. Xem
 [ARCHITECTURE.md](ARCHITECTURE.md) và [docs/FILE-STRUCTURE.md](FILE-STRUCTURE.md).
 
@@ -54,7 +54,7 @@ Các trợ lý và tác nhân AI là những người đóng góp hạng nhất 
   [docs/AI-AGENTS.md](AI-AGENTS.md).
 - Các bản vá có AI hỗ trợ được xét duyệt và chấp nhận theo cùng điều kiện như bất kỳ bản vá nào khác, theo
   tính đúng đắn, sự rõ ràng và các quy ước bên dưới, không phải theo ai (hay cái gì) đã viết chúng.
-- Nếu bạn điều khiển VDBackup từ một tác nhân, hãy dùng đầu ra JSON của `helper.sh` làm
+- Nếu bạn điều khiển Magnus Backup từ một tác nhân, hãy dùng đầu ra JSON của `helper.sh` làm
   hợp đồng, đừng cào dữ liệu từ WebUI.
 - Cùng một tiêu chuẩn cho tất cả mọi người: các tính năng thực không bao giờ bị làm yếu đi, bí mật và dữ liệu thiết bị
   không bao giờ lọt vào repo (xem [.gitignore](../../.gitignore) nghiêm ngặt), và các hành động
@@ -63,7 +63,7 @@ Các trợ lý và tác nhân AI là những người đóng góp hạng nhất 
 ## Thiết lập môi trường phát triển
 
 - Bạn cần một thiết bị/trình giả lập đã root (KernelSU, APatch hoặc Magisk) để kiểm thử.
-- Dựng file zip có thể flash: `cd module && zip -r9 ../VD-Backup-dev.zip .` rồi flash nó.
+- Dựng file zip có thể flash: `cd module && zip -r9 ../MAGNUS-BACKUP-dev.zip .` rồi flash nó.
 - WebUI là `module/webroot/` (mở nó từ trình quản lý root). Backend là
   `module/helper.sh` (dispatcher) và `module/worker.sh` (engine tách rời).
 - Các binary native nằm trong `module/bin/<abi>/` và được tạo ra bởi CI

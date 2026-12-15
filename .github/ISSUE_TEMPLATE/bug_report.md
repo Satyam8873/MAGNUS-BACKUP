@@ -18,7 +18,7 @@ What you expected to happen.
 - Device / ROM:
 - Android version:
 - Root (KernelSU / APatch / Magisk) + version:
-- VDBackup version:
+- Magnus Backup version:
 - Backup mode (Full / Snapshot / Mirror) and destination:
 
 **Logs**

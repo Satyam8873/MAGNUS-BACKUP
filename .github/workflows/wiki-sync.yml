@@ -1,5 +1,5 @@
 # ======================================================================
-#  VD BACKUP  ::  root backup & restore, no grant prompt
+#  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
 #  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 #
 #  Copyright (C) 2026  VD171
@@ -22,7 +22,7 @@
 # ======================================================================
 
 # Mirror docs/ into the project Wiki. The files stay in docs/ (the source of
-# truth); this only copies them into the separate VD-Backup.wiki.git repo so the
+# truth); this only copies them into the separate MAGNUS-BACKUP.wiki.git repo so the
 # same content is browsable at /wiki/. The Wiki must be initialized once (create
 # any page in the web UI) before the first run, or the wiki clone has no repo.
 

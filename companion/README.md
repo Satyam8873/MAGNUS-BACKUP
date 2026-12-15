@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -23,9 +23,9 @@
   ======================================================================
 -->
 
-# VDBackup Drive companion (`ru.vd171.vdbackup`)
+# Magnus Backup Drive companion (`ru.vd171.vdbackup`)
 
-Headless, optional, on-demand Google Drive companion for the **VDBackup** root module.
+Headless, optional, on-demand Google Drive companion for the **Magnus Backup** root module.
 
 > SCAFFOLD NOTICE: this project is structurally complete but has **not** been built or tested
 > in this environment. It needs a real Google Cloud OAuth client id and an on-device consent
@@ -33,7 +33,7 @@ Headless, optional, on-demand Google Drive companion for the **VDBackup** root m
 
 ## What it is
 
-The VDBackup module does **all** backup/restore work already-root from its WebUI. Google Drive is
+The Magnus Backup module does **all** backup/restore work already-root from its WebUI. Google Drive is
 just another file destination (tar.zst files uploaded as ordinary Drive files). Android reserves the
 OAuth consent screen for a real, foreground Activity owned by an installed app, so that one step
 cannot be driven from a root shell. This companion exists only to cover it:
@@ -229,7 +229,7 @@ companion/
 
 ## See also
 
-- **[VDBackup](https://github.com/VD171/VD-Backup)**, the root backup/restore module this companion serves.
+- **[Magnus Backup](https://github.com/Satyam8873/MAGNUS-BACKUP)**, the root backup/restore module this companion serves.
 - **[VDInfos](https://github.com/VD171/VD-Infos)**, a device method debugger: reads each item through every method that can read it and compares them side by side.
 - **[VDGoogle](https://github.com/VD171/VD-Google)**, your Google services (RCS, Wallet, Play Integrity attestations), read on your device with no internet.
 - **[COPG-VD](https://github.com/VD171/COPG-VD)**, a device spoofer that turns a fresh fingerprint into a coherent, consistent profile.

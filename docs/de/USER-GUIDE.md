@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# VDBackup-Benutzerhandbuch
+# Magnus Backup-Benutzerhandbuch
 
-Eine vollständige, freundliche Durchführung durch VDBackup, von der Installation des Moduls
+Eine vollständige, freundliche Durchführung durch Magnus Backup, von der Installation des Moduls
 über dein erstes Backup, dessen Wiederherstellung, das Senden in die Cloud, das Planen bis
 hin zum Öffnen auf einem PC Jahre später. Wenn du zuvor Swift Backup, Neo-Backup oder
 Android-DataBackup genutzt hast, wird sich das vertraut anfühlen, nur dass alles an einem
@@ -37,7 +37,7 @@ Ort geschieht, ohne dass etwas "erlaubt" werden muss.
 
 ## Inhaltsverzeichnis
 
-- [1. Was VDBackup ist](#1-was-vdbackup-ist)
+- [1. Was Magnus Backup ist](#1-was-vdbackup-ist)
 - [2. Voraussetzungen](#2-voraussetzungen)
 - [3. Installation und erster Start](#3-installation-und-erster-start)
 - [4. Die WebUI-Tour](#4-die-webui-tour)
@@ -57,28 +57,28 @@ Ort geschieht, ohne dass etwas "erlaubt" werden muss.
 - [9. Hereinmigrieren: Neo-Backup und Android-DataBackup importieren](#9-hereinmigrieren-neo-backup-und-android-databackup-importieren)
 - [10. SSAID (Geräte-ANDROID_ID)](#10-ssaid-geräte-android_id)
 - [11. Portabilität: Backups auf einem PC öffnen](#11-portabilität-backups-auf-einem-pc-öffnen)
-- [12. VDBackup von einem KI-Assistenten aus steuern](#12-vdbackup-von-einem-ki-assistenten-aus-steuern)
+- [12. Magnus Backup von einem KI-Assistenten aus steuern](#12-vdbackup-von-einem-ki-assistenten-aus-steuern)
 - [13. Fehlerbehebung und FAQ](#13-fehlerbehebung-und-faq)
 - [14. Deinstallation](#14-deinstallation)
 
 ---
 
-## 1. Was VDBackup ist
+## 1. Was Magnus Backup ist
 
-VDBackup ist ein root-Modul mit einer integrierten WebUI, das deine Apps und ihre Daten
+Magnus Backup ist ein root-Modul mit einer integrierten WebUI, das deine Apps und ihre Daten
 sichert und wiederherstellt. Es ist als der offene, root-native Nachfolger von Swift Backup,
 Neo-Backup und Android-DataBackup konzipiert: Es zielt darauf ab, die Vereinigung dessen zu
 leisten, was diese Werkzeuge tun, an einem einzigen Ort, und es kann sogar deine bestehenden
 Neo-Backup- und Android-DataBackup-Backups importieren, sodass du umziehen kannst, ohne etwas
 zu verlieren.
 
-Der entscheidende Unterschied zu einer gewöhnlichen Backup-App: VDBackup läuft **vollständig
+Der entscheidende Unterschied zu einer gewöhnlichen Backup-App: Magnus Backup läuft **vollständig
 aus der WebUI deines root-Managers**, und das Modul ist bereits root. Es gibt keine Begleit-App
 zu installieren für die Kernfunktionen, keine "su gewähren"-Aufforderung zu bestätigen und
 nichts einzuschalten. Du öffnest die WebUI, wählst aus, was gesichert werden soll, und führst
 es aus.
 
-Alles, was VDBackup erzeugt, verwendet **Standardformate** (tar, gzip, zstd, age, zip,
+Alles, was Magnus Backup erzeugt, verwendet **Standardformate** (tar, gzip, zstd, age, zip,
 restic), sodass deine Backups nie an das Modul gebunden und nie an dein spezielles Gerät
 gekoppelt sind. Siehe [Abschnitt 11](#11-portabilität-backups-auf-einem-pc-öffnen).
 
@@ -93,7 +93,7 @@ gekoppelt sind. Siehe [Abschnitt 11](#11-portabilität-backups-auf-einem-pc-öff
 ## 2. Voraussetzungen
 
 - **Ein gerootetes Android-Gerät**, verwaltet von **KernelSU**, **APatch** oder **Magisk**.
-  VDBackup wird als Modul aus diesem Manager installiert.
+  Magnus Backup wird als Modul aus diesem Manager installiert.
 - Genügend freier Speicher für deine Backups (lokale Backups liegen unter dem
   Zustandsverzeichnis des Moduls, siehe [Abschnitt 3](#3-installation-und-erster-start)).
 - Sonst nichts. Das Modul bündelt alle benötigten Binärdateien (tar, zstd, lz4, rclone,
@@ -106,7 +106,7 @@ sie degradieren elegant, wenn sie auf deinem Gerät nicht verfügbar sind.
 
 ## 3. Installation und erster Start
 
-1. Lade das neueste `VD-Backup-vX.Y.zip`-Release herunter.
+1. Lade das neueste `MAGNUS-BACKUP-vX.Y.zip`-Release herunter.
 2. Flashe in deinem KernelSU-/APatch-/Magisk-Manager die Modul-Zip wie jedes andere Modul.
 3. Es ist sofort nutzbar, **kein Neustart nötig**. (Ein Neustart ist nur beim Wiederherstellen
    von SSAID jemals relevant, siehe [Abschnitt 10](#10-ssaid-geräte-android_id).)
@@ -114,16 +114,16 @@ sie degradieren elegant, wenn sie auf deinem Gerät nicht verfügbar sind.
 
 **Welche Edition herunterladen.** Jedes Release wird als mehrere flashbare Zip-Editionen ausgeliefert, sodass du nur herunterlädst, was du brauchst. Wähle eine:
 
-- **`VD-Backup-<ver>-universal-full.zip`**: jede CPU-Architektur und jede Binärdatei eingebettet, einschließlich `rclone` (Cloud-Anbieter: Google Drive, S3 und 70+ weitere rclone-Backends) und `restic` (deduplizierte Snapshots). Vollständig offline, nie wird etwas heruntergeladen. Funktioniert auf jedem Gerät. Größter Download.
-- **`VD-Backup-<ver>-universal-lite.zip`**: jede Architektur, aber **ohne** die zwei größten Binärdateien (`rclone` und `restic`). Kleinster Download, erledigt weiterhin lokale, SSH/SFTP- und rsync-Backups ohne jeden Download, mit portabler `age`-Verschlüsselung. Beim ersten Mal, wenn du ein Cloud-Ziel (`rclone`) oder den Snapshot-Modus (`restic`) nutzt, bietet die WebUI an, dieses kleine, architekturspezifische Add-on einmalig herunterzuladen (per SHA-256 verifiziert) und zwischenzuspeichern, danach laufen auch diese Funktionen.
-- **`VD-Backup-<ver>-<abi>-full.zip`** (eine von `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), eine einzige Architektur mit jeder Binärdatei eingebettet (dieselben Funktionen wie `universal-full`, aber nur für die Architektur deines Geräts, also kleiner als `universal-full`).
+- **`MAGNUS-BACKUP-<ver>-universal-full.zip`**: jede CPU-Architektur und jede Binärdatei eingebettet, einschließlich `rclone` (Cloud-Anbieter: Google Drive, S3 und 70+ weitere rclone-Backends) und `restic` (deduplizierte Snapshots). Vollständig offline, nie wird etwas heruntergeladen. Funktioniert auf jedem Gerät. Größter Download.
+- **`MAGNUS-BACKUP-<ver>-universal-lite.zip`**: jede Architektur, aber **ohne** die zwei größten Binärdateien (`rclone` und `restic`). Kleinster Download, erledigt weiterhin lokale, SSH/SFTP- und rsync-Backups ohne jeden Download, mit portabler `age`-Verschlüsselung. Beim ersten Mal, wenn du ein Cloud-Ziel (`rclone`) oder den Snapshot-Modus (`restic`) nutzt, bietet die WebUI an, dieses kleine, architekturspezifische Add-on einmalig herunterzuladen (per SHA-256 verifiziert) und zwischenzuspeichern, danach laufen auch diese Funktionen.
+- **`MAGNUS-BACKUP-<ver>-<abi>-full.zip`** (eine von `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), eine einzige Architektur mit jeder Binärdatei eingebettet (dieselben Funktionen wie `universal-full`, aber nur für die Architektur deines Geräts, also kleiner als `universal-full`).
 
 Wenn du die Architektur deines Geräts kennst und alles eingebettet willst, wähle die passende **`<abi>-full`** (die meisten Telefone sind **`arm64-v8a`**). Wenn du den kleinsten Download willst und nichts gegen einen einmaligen, per SHA-256 verifizierten Download beim ersten Nutzen von Cloud-Anbietern (`rclone`) oder Snapshots (`restic`) hast, wähle **`universal-lite`**. Wenn du alles eingebettet ohne jeden Download (offline / Wiederherstellung) willst und dir bei der Architektur nicht sicher bist, wähle eine **full**-Edition. Bei der Installation behält das Modul unabhängig von der geflashten Edition nur die Architektur deines Geräts.
 
 Beim ersten Start legt das Modul eine Standardkonfiguration an (nur falls noch keine existiert),
 sodass deine Einstellungen über Modul-Updates hinweg erhalten bleiben.
 
-**Wo der Zustand lebt.** VDBackups Arbeitsdaten, deine Konfiguration, geplante Aufträge,
+**Wo der Zustand lebt.** Magnus Backups Arbeitsdaten, deine Konfiguration, geplante Aufträge,
 gespeicherte Ziele, verschlüsselte Zugangsdaten, Protokolle und Audit-Trail sowie der
 Staging-Bereich, liegen unter:
 
@@ -199,11 +199,11 @@ Der grundlegende Ablauf: öffne **Apps**, wähle eine App, wähle aus, was einbe
 wähle einen Modus, stelle Komprimierung und (optional) Verschlüsselung ein, dann führe aus. Der
 Fortschritt erscheint live, und eine Benachrichtigung sagt dir, wann er fertig ist.
 
-Während ein Backup oder eine Wiederherstellung läuft, hat ihre Fortschrittskarte eine Schaltfläche **Abbrechen**. Das Abbrechen eines Backups stoppt es und entfernt jede teilweise Kopie, die es begonnen hatte, sodass nichts halb Geschriebenes zurückbleibt. Das Abbrechen einer Wiederherstellung stoppt sie ebenfalls, aber die App bleibt möglicherweise teilweise wiederhergestellt, daher warnt dich VDBackup zuerst, führe die Wiederherstellung erneut aus, um sie abzuschließen.
+Während ein Backup oder eine Wiederherstellung läuft, hat ihre Fortschrittskarte eine Schaltfläche **Abbrechen**. Das Abbrechen eines Backups stoppt es und entfernt jede teilweise Kopie, die es begonnen hatte, sodass nichts halb Geschriebenes zurückbleibt. Das Abbrechen einer Wiederherstellung stoppt sie ebenfalls, aber die App bleibt möglicherweise teilweise wiederhergestellt, daher warnt dich Magnus Backup zuerst, führe die Wiederherstellung erneut aus, um sie abzuschließen.
 
 Im Backup-Dialog kannst du auch das **Ziel** dieses Backups wählen, lokaler Speicher oder ein von dir hinzugefügtes Cloud-/Remote-Ziel, ohne vorher das Standardziel in den Einstellungen zu ändern.
 
-VDBackup führt während eines Backups zwei automatische Schutzmaßnahmen aus, beide in den Einstellungen standardmäßig an. **"Zum Abkühlen pausieren, wenn das Gerät heiß wird"** lässt einen langen Vorgang durchatmen und wartet, bis das Gerät abkühlt, wenn es wirklich heiß ist, sodass ein großes Backup das Telefon nie überhitzt, nur das Tempo ändert sich, nie die Originaltreue. **"Freien Speicher vor einer Stapelsicherung prüfen"** schätzt, was eine Mehr-App-Sicherung benötigt, und stoppt am Anfang statt auf halbem Weg, falls der Speicher nicht ausreicht.
+Magnus Backup führt während eines Backups zwei automatische Schutzmaßnahmen aus, beide in den Einstellungen standardmäßig an. **"Zum Abkühlen pausieren, wenn das Gerät heiß wird"** lässt einen langen Vorgang durchatmen und wartet, bis das Gerät abkühlt, wenn es wirklich heiß ist, sodass ein großes Backup das Telefon nie überhitzt, nur das Tempo ändert sich, nie die Originaltreue. **"Freien Speicher vor einer Stapelsicherung prüfen"** schätzt, was eine Mehr-App-Sicherung benötigt, und stoppt am Anfang statt auf halbem Weg, falls der Speicher nicht ausreicht.
 
 ### 5.1 Auswählen, was gesichert werden soll
 
@@ -222,13 +222,13 @@ Ein guter Standard für "diese App vollständig sichern" ist, sie alle einzubezi
 die Daten möchtest (zum Beispiel, um einen Spielstand zu verschieben), kannst du das APK und die
 großen OBB-/Medien-Elemente abwählen.
 
-VDBackup bewahrt außerdem die Dinge, die eine Wiederherstellung originalgetreu machen:
+Magnus Backup bewahrt außerdem die Dinge, die eine Wiederherstellung originalgetreu machen:
 SELinux-Kontexte, uid/gid-Eigentümerschaft, Dateimodi, erweiterte Attribute (xattr) und
 Capabilities.
 
 ### 5.2 Backup-Modi: Full, Snapshot, Mirror
 
-VDBackup bietet drei Modi. Die WebUI wählt **Voll** vor, was für die meisten Menschen die
+Magnus Backup bietet drei Modi. Die WebUI wählt **Voll** vor, was für die meisten Menschen die
 richtige Wahl ist.
 
 - **Voll**: ein vollständiges, eigenständiges, portables Backup, geschrieben als `tar.zst`
@@ -259,12 +259,12 @@ Du kannst die Komprimierung für ein Full-Backup wählen:
   zu installieren ist. Wähle dies, wenn dir am wichtigsten ist, das Archiv überall öffnen zu
   können.
 
-Wenn du nichts wählst, verwendet VDBackup seinen konfigurierten Standard (zstd auf einer
+Wenn du nichts wählst, verwendet Magnus Backup seinen konfigurierten Standard (zstd auf einer
 sinnvollen Stufe).
 
 ### 5.4 Verschlüsselung
 
-Verschlüsselung ist **optional** und portabel. VDBackup verschlüsselt mit **age** unter
+Verschlüsselung ist **optional** und portabel. Magnus Backup verschlüsselt mit **age** unter
 Verwendung einer Passphrase (scrypt), was speziell wegen der Portabilität gewählt wurde: jedes
 standardmäßige `age`-Werkzeug auf jedem Betriebssystem kann dein Backup allein mit der
 Passphrase entschlüsseln. Verschlüsselung ist **nie** an die Hardware-Schlüssel deines Geräts
@@ -298,7 +298,7 @@ Hardware-Schlüssel und keine Wiederherstellungs-Hintertür.
 
 Zwei Sicherheitsoptionen helfen dir, einem Backup zu vertrauen, bevor du dich darauf verlässt:
 
-- **Verify**: nach dem Schreiben re-hasht VDBackup jedes Archiv und prüft es gegen das
+- **Verify**: nach dem Schreiben re-hasht Magnus Backup jedes Archiv und prüft es gegen das
   Manifest. Dies ist **standardmäßig an für Full**-Backups. Wenn eine Datei nicht übereinstimmt,
   schlägt der Auftrag mit einem klaren Fehler fehl, statt dir ein stillschweigend beschädigtes
   Backup zu hinterlassen.
@@ -306,7 +306,7 @@ Zwei Sicherheitsoptionen helfen dir, einem Backup zu vertrauen, bevor du dich da
   schreiben**. Nutze es, um Platz abzuschätzen oder deine Elementauswahl zu prüfen, bevor du die
   echte Sache ausführst.
 
-Wenn ein Backup zu einem **Cloud**-Ziel geht, fügt VDBackup zwei weitere Absicherungen hinzu.
+Wenn ein Backup zu einem **Cloud**-Ziel geht, fügt Magnus Backup zwei weitere Absicherungen hinzu.
 Es führt einen abschließenden **checksum-verified**-Schritt aus, der die hochgeladene Kopie
 erneut gegen das Original auf dem Remote prüft, und lässt den Auftrag fehlschlagen (statt eine
 beschädigte Kopie in der Cloud zu hinterlassen), wenn sie nicht übereinstimmen. Und vor einem
@@ -354,7 +354,7 @@ Systemeinstellungen werden einfach erneut angewendet.
 ### 5.7 Eigenständige Backups von Ordnern und Dateien
 
 Manchmal möchtest du einen einfachen Ordner oder eine Datei sichern, die keine App ist, einen
-Kameraordner, ein Dokumentenverzeichnis, eine einzelne Datenbank. VDBackup kann **jeden absoluten
+Kameraordner, ein Dokumentenverzeichnis, eine einzelne Datenbank. Magnus Backup kann **jeden absoluten
 Pfad** auf dem geteilten Speicher oder unter `/data` sichern, mit demselben portablen Format wie ein
 App-Backup: ein `tar.zst`-Archiv plus eine `manifest.json`, SHA-256-versiegelt, mit einer
 RECOVERY-Notiz, wenn du es verschlüsselst. Diese Pfad-Backups werden getrennt gehalten, unter einem
@@ -371,13 +371,13 @@ RECOVERY-Notiz, wenn du es verschlüsselst. Diese Pfad-Backups werden getrennt g
 ### 5.8 Systemdateien (`/data/adb`)
 
 `/data/adb` ist der Ort, an dem dein root-Manager installierte Module, ihre Daten und ihre Konfiguration
-aufbewahrt, die root-Umgebung selbst. VDBackup kann dies sichern, ganz oder teilweise, sodass du deine
+aufbewahrt, die root-Umgebung selbst. Magnus Backup kann dies sichern, ganz oder teilweise, sodass du deine
 root-Einrichtung über ein Löschen oder einen ROM-Wechsel mitnimmst.
 
 - **Ganz oder selektiv.** Sichere ganz `/data/adb`, oder öffne den Dateibaum und wähle genau die Ordner
   und Dateien, die du willst, ein halb angekreuzter Ordner umfasst nur die Kinder, die du angehakt hast.
 - **Alles bleibt in deiner Hand.** Der Baum ist neutral, nichts ist vorausgewählt oder versteckt, außer
-  VDBackups eigenen Arbeitsdateien, die sonst nur sich selbst sichern würden. Komprimierung und
+  Magnus Backups eigenen Arbeitsdateien, die sonst nur sich selbst sichern würden. Komprimierung und
   Verschlüsselung sind dieselben portablen Optionen wie bei jedem anderen Backup.
 - **Die Wiederherstellung hält root funktionsfähig.** Jede Datei wird mit ihrem ursprünglichen Eigentümer,
   ihrer Gruppe, ihrem Modus und SELinux-Kontext zurückgeschrieben, eine Datei nach der anderen, über den
@@ -385,7 +385,7 @@ root-Einrichtung über ein Löschen oder einen ROM-Wechsel mitnimmst.
   erhalten bleiben und dein root-Manager weiterhin bootet.
 - **Fortgeschritten.** Dies berührt die root-Umgebung direkt. Das Wiederherstellen ist destruktiv und
   bittet dich zu bestätigen, eine selektive Wiederherstellung schreibt nur die von dir gewählten Pfade zurück.
-  Bevor es irgendetwas überschreibt, erstellt VDBackup einen Rollback-Snapshot genau der Pfade, die es
+  Bevor es irgendetwas überschreibt, erstellt Magnus Backup einen Rollback-Snapshot genau der Pfade, die es
   berührt, außerhalb von `/data/adb` aufbewahrt, sodass die Wiederherstellung rückgängig gemacht werden
   kann, und wenn dieser Snapshot nicht erstellt werden kann, stoppt die Wiederherstellung, statt
   unwiederbringlich zu überschreiben.
@@ -393,14 +393,14 @@ root-Einrichtung über ein Löschen oder einen ROM-Wechsel mitnimmst.
 ## 6. Ein Backup wiederherstellen
 
 Öffne den **Backups**-Tab, wähle das gewünschte Backup und starte die Wiederherstellung. Da die
-Wiederherstellung eine destruktive Aktion ist, bittet VDBackup dich zuerst um **Bestätigung**,
+Wiederherstellung eine destruktive Aktion ist, bittet Magnus Backup dich zuerst um **Bestätigung**,
 und es hält die Aktion in einem lokalen Audit-Protokoll fest.
 
-Eine Wiederherstellung ist **originalgetreu**: VDBackup löscht den aktuellen Zustand der App und
+Eine Wiederherstellung ist **originalgetreu**: Magnus Backup löscht den aktuellen Zustand der App und
 extrahiert das Backup, sodass die App auf den **exakten Zustand** zurückgesetzt wird, der in
 diesem Backup erfasst wurde (einschließlich Eigentümerschaft, Modi, SELinux-Kontexte und xattr).
 Es ist keine Zusammenführung, es ist eine echte Wiederherstellung auf den Zeitpunkt des Backups.
-Da eine Wiederherstellung als root läuft, prüft VDBackup außerdem jedes Archiv, bevor es
+Da eine Wiederherstellung als root läuft, prüft Magnus Backup außerdem jedes Archiv, bevor es
 irgendetwas extrahiert, und verweigert ein manipuliertes, das außerhalb seines Ziels zu schreiben
 versucht, sodass ein verändertes Backup nie den Rest deines Systems überschreiben kann.
 
@@ -425,7 +425,7 @@ Nützliche Wiederherstellungsoptionen:
   System-Paketdatenbank (zuvor gesichert) und wird nach einem Neustart wirksam.
 - **Als System-App wiederherstellen**: hake bei einer App, die eine System-App war, im
   Wiederherstellungsbildschirm **Als System-App wiederherstellen** an. Statt sie nach `/data` zu
-  installieren, hängt VDBackup das gesicherte APK (und seine Splits) unter `/system` ein, sodass das
+  installieren, hängt Magnus Backup das gesicherte APK (und seine Splits) unter `/system` ein, sodass das
   System sie beim **nächsten Neustart** als echte System-App erkennt und ihre Daten dann angewendet
   werden. Ein Neustart ist nötig, und die Daten eines verschlüsselten Backups werden nach diesem Neustart
   von Hand wiederhergestellt. Wie bei jeder als System eingehängten App solltest du erwägen, sie mit
@@ -444,13 +444,13 @@ geschrieben. Du kannst außerdem begrenzen, wie viele Backups pro App behalten w
 (Aufbewahrung), sodass alte automatisch beschnitten werden.
 
 **Eine installierte App als System-App einhängen.** Aus dem Backup-Verlauf einer App stellt
-**Als System einhängen** das APK der App in ein VDBackup-Overlay-Submodul bereit, sodass der
+**Als System einhängen** das APK der App in ein Magnus Backup-Overlay-Submodul bereit, sodass der
 root-Manager es aus `/system/app` (oder `/system/priv-app`) bereitstellt, die echte
 `/system`-Partition wird nie angefasst. Eine privilegierte App erhält zudem automatisch ihre privapp-permissions-Allowlist geschrieben, sodass ihre privilegierten Berechtigungen auf ROMs gewährt werden, die sie erzwingen. Mit **NoMount** auf KernelSU greift es live, andernfalls
 greift es nach einem Neustart. Dies hängt nie davon ab, dass NoMount installiert ist. Die Liste
 **Eingehängte System-Apps** im Tab Backups zeigt jede so eingehängte App, lässt dich eine
 **aushängen** und prüft, ob jede tatsächlich in HMA-OSS verborgen ist. Nach einem Einhängen schlägt
-VDBackup vor, die App mit **HMA-OSS** und ihren Einhängepfad mit **SUSFS** zu verbergen, damit eine
+Magnus Backup vor, die App mit **HMA-OSS** und ihren Einhängepfad mit **SUSFS** zu verbergen, damit eine
 von dir hinzugefügte System-App keinen root verrät.
 
 **Die Installationsquelle einer installierten App setzen oder löschen.** Aus dem Backup-Verlauf einer App öffnet **Installationsquelle** einen Dialog, der zeigt, was das System derzeit als Installer der App erfasst, und warnt dich, wenn die App ein verräterisches Zeichen ist: eine System-App, die noch einen Store-Installer trägt, was keine echte System-App hat. Du kannst die Quelle **löschen** (damit sie wie eine echte System-App aussieht) oder sie **auf den Play Store setzen** (damit sie store-installiert aussieht). Die Paketdatenbank wird zuerst gesichert und die Änderung wird nach einem Neustart wirksam. Die Quelle zu löschen ist die natürliche Folgeaktion, nachdem eine App als System-App eingehängt wurde.
@@ -502,7 +502,7 @@ Cloud-Transfer, manuell oder geplant, Upload oder Restore, zuerst die aktive Ver
 weigert sich, auf der falschen zu laufen, sodass eine Nur-WLAN-Richtlinie nie mobile Daten
 verbraucht. Lokale Backups sind nie betroffen.
 
-**Eine lokale Kopie behalten oder nur-remote arbeiten.** Wenn ein Backup an ein Remote geht, das VDBackup selbst auflisten und zurückholen kann (Telegram oder ein rclone-Remote), ist es **standardmäßig nur-remote**: das Backup wird hochgeladen und nichts bleibt auf diesem Gerät, was Platz spart und keine lokale Spur hinterlässt. Schalte in den Einstellungen **"Lokale Kopie behalten, wenn eine Sicherung an ein Ziel geht"** ein, um die Kopie zusätzlich für ein sofortiges lokales Restore auf dem Gerät zu behalten. So oder so kannst du ein Remote-Backup mit **Aus Cloud-Remote wiederherstellen** im Backups-Tab zurückholen, der deine Remote-Backups auflistet und das von dir gewählte herunterlädt.
+**Eine lokale Kopie behalten oder nur-remote arbeiten.** Wenn ein Backup an ein Remote geht, das Magnus Backup selbst auflisten und zurückholen kann (Telegram oder ein rclone-Remote), ist es **standardmäßig nur-remote**: das Backup wird hochgeladen und nichts bleibt auf diesem Gerät, was Platz spart und keine lokale Spur hinterlässt. Schalte in den Einstellungen **"Lokale Kopie behalten, wenn eine Sicherung an ein Ziel geht"** ein, um die Kopie zusätzlich für ein sofortiges lokales Restore auf dem Gerät zu behalten. So oder so kannst du ein Remote-Backup mit **Aus Cloud-Remote wiederherstellen** im Backups-Tab zurückholen, der deine Remote-Backups auflistet und das von dir gewählte herunterlädt.
 
 **Google Drive.** Du hast zwei Wege, Google Drive zu erreichen:
 
@@ -514,13 +514,13 @@ verbraucht. Lokale Backups sind nie betroffen.
    und den Drive-Upload handhabt. Sie wird **nur installiert, wenn du ausdrücklich das Google
    Drive-Begleitziel wählst**, nie standardmäßig, und sie wird entfernt, wenn du sie
    deaktivierst. Der einmalige Google-Zustimmungsbildschirm ist der einzige Schritt, der
-   außerhalb der WebUI geschieht. Wenn der Begleiter installiert ist, erinnert VDBackup dich
+   außerhalb der WebUI geschieht. Wenn der Begleiter installiert ist, erinnert Magnus Backup dich
    daran, ihn **immer mit [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) zu verbergen**, damit seine Anwesenheit nicht root oder einen
-   entsperrten Bootloader verrät, und es bietet an, ihn für dich zur [HMA-OSS](https://github.com/frknkrc44/HMA-OSS)-Liste hinzuzufügen. VDBackup erinnert dich außerdem, wenn du lokale Backups hast, den Backup-Ordner (/sdcard/VDBackup) aus demselben Grund mit SUSFS zu verbergen.
+   entsperrten Bootloader verrät, und es bietet an, ihn für dich zur [HMA-OSS](https://github.com/frknkrc44/HMA-OSS)-Liste hinzuzufügen. Magnus Backup erinnert dich außerdem, wenn du lokale Backups hast, den Backup-Ordner (/sdcard/VDBackup) aus demselben Grund mit SUSFS zu verbergen.
 
 ### 7.1 Ihre Einstellungen sichern
 
-Ihre VDBackup-Einrichtung selbst, die Ziele, Zeitpläne, Voreinstellungen und gespeicherten Zugangsdaten, kann in eine einzige Datei geschrieben und auf ein anderes Gerät mitgenommen oder nach einer Neuinstallation wiederhergestellt werden. Unter **Einstellungen**, bei **Einstellungssicherung**:
+Ihre Magnus Backup-Einrichtung selbst, die Ziele, Zeitpläne, Voreinstellungen und gespeicherten Zugangsdaten, kann in eine einzige Datei geschrieben und auf ein anderes Gerät mitgenommen oder nach einer Neuinstallation wiederhergestellt werden. Unter **Einstellungen**, bei **Einstellungssicherung**:
 
 - **Einstellungen exportieren** schreibt eine verschlüsselte Datei nach `VDBackup/.export`. Sie verlangt immer eine Passphrase, weil die Datei Ihre Remote-Passwörter enthält.
 - **Einstellungen importieren** liest eine solche Datei wieder ein und führt sie mit diesem Gerät zusammen, ohne etwas Vorhandenes zu entfernen.
@@ -528,7 +528,7 @@ Ihre VDBackup-Einrichtung selbst, die Ziele, Zeitpläne, Voreinstellungen und ge
 
 ## 8. Planung und Aufbewahrung
 
-VDBackup kann Backups, und Wiederherstellungen, automatisch nach einem Zeitplan ausführen.
+Magnus Backup kann Backups, und Wiederherstellungen, automatisch nach einem Zeitplan ausführen.
 Im Planer definierst du einen Auftrag mit:
 
 - einem **Ziel**: einer einzelnen App, einem Satz von Apps oder **allen Apps** (abzüglich der
@@ -591,7 +591,7 @@ Backups-Ordner), die du an eine Rückmeldung oder einen Fehlerbericht anhängen 
 Wenn du von Neo-Backup oder Android-DataBackup kommst, musst du nicht von vorne anfangen. Vom
 **Backups**-Tab aus kannst du deine bestehenden Backups **importieren**:
 
-1. Richte VDBackup auf deinen bestehenden Neo-Backup- oder Android-DataBackup-Backup-Ort
+1. Richte Magnus Backup auf deinen bestehenden Neo-Backup- oder Android-DataBackup-Backup-Ort
    (import-scan listet auf, was es dort findet).
 2. Wähle, welche Backups importiert werden sollen.
 3. Starte den Import. Wie andere lange Operationen läuft er abgekoppelt mit Live-Fortschritt.
@@ -603,10 +603,10 @@ wird, und das Passwort wird nur zum Entschlüsseln verwendet, nie in der Befehls
 ## 10. SSAID (Geräte-ANDROID_ID)
 
 SSAID ist die pro-App-`ANDROID_ID`, ein geräteweiter Bezeichner, den manche Apps lesen.
-VDBackup kann ihn sichern und wiederherstellen, aber dies ist das Sensibelste, das es berührt,
+Magnus Backup kann ihn sichern und wiederherstellen, aber dies ist das Sensibelste, das es berührt,
 daher wird es mit besonderer Sorgfalt behandelt:
 
-- **Es ist OPTIONAL und standardmäßig AUS.** VDBackup wird **niemals** SSAID erfassen oder
+- **Es ist OPTIONAL und standardmäßig AUS.** Magnus Backup wird **niemals** SSAID erfassen oder
   wiederherstellen, es sei denn, du schaltest es für diesen Auftrag explizit ein. Die WebUI
   zeigt einen klar markierten, hervorgehobenen "Optional"-Hinweis, wo immer SSAID erscheint
   (Backup, Restore und Import), und es bleibt aus, bis du dich dafür entscheidest.
@@ -614,7 +614,7 @@ daher wird es mit besonderer Sorgfalt behandelt:
   cacht diese Werte, sodass ein wiederhergestelltes SSAID erst nach einem Neustart des Geräts
   wirksam wird.
 - **Der vorherige Wert wird immer zuerst gesichert.** Bevor irgendein SSAID überschrieben wird,
-  kopiert VDBackup die Live-`settings_ssaid.xml` Byte für Byte in ein zeitgestempeltes Backup
+  kopiert Magnus Backup die Live-`settings_ssaid.xml` Byte für Byte in ein zeitgestempeltes Backup
   (das nie automatisch gelöscht wird). Wenn diese Sicherheitskopie nicht erstellt werden kann,
   geschieht das Überschreiben nicht. Um ein Rollback durchzuführen, stelle diese gesicherte
   Datei wieder her und starte neu.
@@ -627,7 +627,7 @@ Für gewöhnliche App- und Datenbackups brauchst du es nicht.
 
 Deine Backups sind **nicht an dieses Modul gebunden** und sind **nie hardwaregebunden**. Alles
 verwendet Standardformate, sodass du ein Backup auf Windows, macOS oder Linux ohne installiertes
-VDBackup öffnen kannst.
+Magnus Backup öffnen kannst.
 
 Ein Full-Backup-Ordner enthält eine `manifest.json` (die Quelle der Wahrheit, die jede Datei,
 die App-Version und den ursprünglichen Eigentümer/Kontext beschreibt), die APKs als `*.apk.zst`
@@ -650,9 +650,9 @@ Beachte, dass SELinux-Kontexte, uid/gid und Modi im tar gespeichert sind und nur
 wieder angewendet werden, wenn du auf Android wiederherstellst, auf einem PC bekommst du
 trotzdem all deine Dateien, nur ohne dass die Android-spezifische Eigentümerschaft erzwungen wird.
 
-## 12. VDBackup von einem KI-Assistenten aus steuern
+## 12. Magnus Backup von einem KI-Assistenten aus steuern
 
-VDBackup ist darauf ausgelegt, nicht nur für Menschen, sondern auch für KI-Assistenten und
+Magnus Backup ist darauf ausgelegt, nicht nur für Menschen, sondern auch für KI-Assistenten und
 -Agenten freundlich zu sein. Die WebUI ist nur ein Client einer kleinen JSON-API, ein Agent
 kann **jede** Aktion des Moduls kopflos über dieselbe API verwalten (jeder Befehl gibt ein
 einzelnes JSON-Objekt zurück, lange Operationen laufen abgekoppelt und du fragst ihren
@@ -705,7 +705,7 @@ schützt. Bewahre sie sicher auf.
 
 ## 14. Deinstallation
 
-Deinstallieren Sie VDBackup wie jedes andere Modul über Ihren KernelSU- / APatch- / Magisk-Manager. Die Deinstallation **bewahrt Ihre Einrichtung** und entfernt nur transienten Zustand, sodass eine spätere Neuinstallation Ihre Konfiguration, Ziele und Zeitpläne übernimmt. Sie behält Ihre Backups unter `/sdcard/VDBackup` (Standardformate, auf einem PC ohne das Modul zu öffnen), Ihre Konfiguration unter `/data/adb/vdbackup` und Ihre gespeicherten Zugangsdaten, die rclone-Konfiguration und den age-Schlüssel unter credential-verschlüsseltem `/data/misc_ce/0/vdbackup` (gesperrt bis zur ersten Entsperrung). Um eines davon ebenfalls zu entfernen, löschen Sie dieses Verzeichnis nach der Deinstallation manuell.
+Deinstallieren Sie Magnus Backup wie jedes andere Modul über Ihren KernelSU- / APatch- / Magisk-Manager. Die Deinstallation **bewahrt Ihre Einrichtung** und entfernt nur transienten Zustand, sodass eine spätere Neuinstallation Ihre Konfiguration, Ziele und Zeitpläne übernimmt. Sie behält Ihre Backups unter `/sdcard/VDBackup` (Standardformate, auf einem PC ohne das Modul zu öffnen), Ihre Konfiguration unter `/data/adb/vdbackup` und Ihre gespeicherten Zugangsdaten, die rclone-Konfiguration und den age-Schlüssel unter credential-verschlüsseltem `/data/misc_ce/0/vdbackup` (gesperrt bis zur ersten Entsperrung). Um eines davon ebenfalls zu entfernen, löschen Sie dieses Verzeichnis nach der Deinstallation manuell.
 
 <!-- doc-footer -->
 

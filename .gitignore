@@ -1,5 +1,5 @@
 # ======================================================================
-#  VDBackup .gitignore, deliberately strict. It keeps secrets, data
+#  Magnus Backup .gitignore, deliberately strict. It keeps secrets, data
 #  pulled from devices, and build artifacts OUT of the repo so a mistake
 #  or an accident cannot leak them. When in doubt, a file stays out.
 #  (Patterns are specific on purpose: broad name substrings are avoided

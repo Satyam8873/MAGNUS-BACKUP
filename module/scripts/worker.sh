@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # ======================================================================
-#  VD BACKUP  ::  root backup & restore, no grant prompt
+#  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
 #  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 #
 #  Copyright (C) 2026  VD171
@@ -315,9 +315,9 @@ notify() {
   _nl="$(cfg .language)"; case "$_nl" in ""|null|auto) _nl=en ;; esac
   _nn="$2"; case "$_nn" in *.*) _lbl="$(notify_label "$_nn")"; [ -n "$_lbl" ] && _nn="$_lbl" ;; esac
   if command -v vdb_notify_msg >/dev/null 2>&1; then _nm="$(vdb_notify_msg "$_nl" "$1" "$_nn")"; else _nm="$_nn"; fi
-  fw cmd notification post -t "VDBackup" "vdbackup_$OPID" "$_nm" >/dev/null 2>&1 && return 0
+  fw cmd notification post -t "Magnus Backup" "vdbackup_$OPID" "$_nm" >/dev/null 2>&1 && return 0
   [ -f "$MODDIR/etc/vdbackup_helper.dex" ] && LD_LIBRARY_PATH= app_process -Djava.class.path="$MODDIR/etc/vdbackup_helper.dex" \
-      /system/bin ru.vd171.vdbackup.Helper notify "VDBackup" "$_nm" >/dev/null 2>&1; }
+      /system/bin ru.vd171.vdbackup.Helper notify "Magnus Backup" "$_nm" >/dev/null 2>&1; }
 
 
 # active network transport: wifi | mobile | other | unknown. Layered detection so
@@ -888,7 +888,7 @@ drive_err() { printf '%s %s' "$(jget "$1" '.code // "?"')" "$(jget "$1" '.messag
 
 # Telegram destination: the backup lands in a private Telegram channel via the bundled
 # mtproto-store binary (static Go, runs as root). The session is a sensitive credential, so
-# STATE points at CE ($SECRETS), never DE. TAG=VDB keeps the VDBackup channel separate from
+# STATE points at CE ($SECRETS), never DE. TAG=VDB keeps the Magnus Backup channel separate from
 # the generic store. The binary reads only $STATE/staging (root-visible) + the network.
 TGBIN="$(bin_or mtproto-store)"
 TG_STATE="$SECRETS/telegram"
@@ -1567,7 +1567,7 @@ backup() {
   # gates any change; fields may be added but never removed/renamed/repurposed, and
   # restore reads every field defensively so old backups never stop restoring.
   "$JQ" -n \
-    --arg producer "VDBackup $(sed -n 's/^version=//p' "$MODDIR/module.prop")" \
+    --arg producer "Magnus Backup $(sed -n 's/^version=//p' "$MODDIR/module.prop")" \
     --arg root "$ROOTSOL" \
     --arg created "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --argjson epoch "$(date +%s)" \
     --arg fp "$FP" --argjson sdk "${SDK:-0}" --arg abi "$abi" --arg sel "${SEL:-unknown}" \
@@ -2486,7 +2486,7 @@ do_special_backup() {
   fi
   prog 92 manifest "special"
   FP="$(getprop ro.build.fingerprint)"; SDK="$(getprop ro.build.version.sdk)"; SEL="$(getenforce 2>/dev/null | tr 'A-Z' 'a-z')"
-  "$JQ" -n --arg producer "VDBackup $(sed -n 's/^version=//p' "$MODDIR/module.prop")" \
+  "$JQ" -n --arg producer "Magnus Backup $(sed -n 's/^version=//p' "$MODDIR/module.prop")" \
     --arg created "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --argjson epoch "$(date +%s)" \
     --arg fp "$FP" --argjson sdk "${SDK:-0}" --arg abi "$abi" --arg sel "${SEL:-unknown}" \
     --arg cats "$CATS" --slurpfile items "$IFILE" \
@@ -2681,7 +2681,7 @@ do_path_backup() {
   sha="$(sha256sum "$DEST/$arc" 2>/dev/null | cut -d' ' -f1)"
   prog 90 manifest "path"
   FP="$(getprop ro.build.fingerprint)"; SDK="$(getprop ro.build.version.sdk)"; SEL="$(getenforce 2>/dev/null | tr 'A-Z' 'a-z')"
-  "$JQ" -n --arg producer "VDBackup $(sed -n 's/^version=//p' "$MODDIR/module.prop")" \
+  "$JQ" -n --arg producer "Magnus Backup $(sed -n 's/^version=//p' "$MODDIR/module.prop")" \
     --arg created "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --argjson epoch "$(date +%s)" \
     --arg fp "$FP" --argjson sdk "${SDK:-0}" --arg abi "$abi" --arg sel "${SEL:-unknown}" \
     --arg src "$SRCP" --arg archive "$arc" --arg comp "$COMP" --arg enc "$enc" \
@@ -2848,7 +2848,7 @@ do_adb_backup() {
   sha="$(sha256sum "$DEST/$arc" 2>/dev/null | cut -d' ' -f1)"
   _paths="$("$JQ" -R -s -c 'split("\n")|map(select(length>0))' < "$_lst")"
   FP="$(getprop ro.build.fingerprint)"; SDK="$(getprop ro.build.version.sdk)"; SEL="$(getenforce 2>/dev/null | tr 'A-Z' 'a-z')"
-  "$JQ" -n --arg producer "VDBackup $(sed -n 's/^version=//p' "$MODDIR/module.prop")" \
+  "$JQ" -n --arg producer "Magnus Backup $(sed -n 's/^version=//p' "$MODDIR/module.prop")" \
     --arg created "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --argjson epoch "$(date +%s)" \
     --arg fp "$FP" --argjson sdk "${SDK:-0}" --arg abi "$abi" --arg sel "${SEL:-unknown}" \
     --argjson paths "$_paths" --arg mode "$_mode" --arg archive "$arc" --arg comp "$COMP" --arg enc "$enc" --arg sha "$sha" \

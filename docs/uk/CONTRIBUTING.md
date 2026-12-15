@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,14 +27,14 @@
 
 ---
 
-# Внесок у VDBackup
+# Внесок у Magnus Backup
 
-Дякуємо, що допомагаєте! VDBackup задуманий так, щоб у нього було легко робити внески. Цей
+Дякуємо, що допомагаєте! Magnus Backup задуманий так, щоб у нього було легко робити внески. Цей
 посібник пояснює, де що лежить, і ті кілька домовленостей, яких ми дотримуємося.
 
 ## Проєкт коротко
 
-VDBackup: це **WebUI-модуль для KernelSU/APatch/Magisk**: shell-скрипти + WebUI на
+Magnus Backup: це **WebUI-модуль для KernelSU/APatch/Magisk**: shell-скрипти + WebUI на
 чистому JS + статичні бінарники для кожного ABI. Для основних функцій застосунок не потрібен. Див.
 [ARCHITECTURE.md](ARCHITECTURE.md) і [docs/FILE-STRUCTURE.md](FILE-STRUCTURE.md).
 
@@ -54,7 +54,7 @@ Android-DataBackup**: об'єднання їхніх функцій під лі�
   [docs/AI-AGENTS.md](AI-AGENTS.md).
 - Патчі, створені за допомогою ШІ, рецензуються й приймаються на тих самих умовах, що й будь-які
   інші: за правильністю, ясністю та домовленостями нижче, а не за тим, хто (чи що) їх написав.
-- Якщо ви керуєте VDBackup з агента, використовуйте вивід JSON `helper.sh` як
+- Якщо ви керуєте Magnus Backup з агента, використовуйте вивід JSON `helper.sh` як
   контракт, не скрейпте WebUI.
 - Однакова планка для всіх: справжні функції ніколи не послаблюються, секрети та дані пристрою
   ніколи не потрапляють у репозиторій (див. строгий [.gitignore](../../.gitignore)), а дії, що
@@ -63,7 +63,7 @@ Android-DataBackup**: об'єднання їхніх функцій під лі�
 ## Налаштування для розробки
 
 - Для тестування вам потрібен пристрій/емулятор з root (KernelSU, APatch або Magisk).
-- Зберіть прошиваний zip: `cd module && zip -r9 ../VD-Backup-dev.zip .`, потім прошийте його.
+- Зберіть прошиваний zip: `cd module && zip -r9 ../MAGNUS-BACKUP-dev.zip .`, потім прошийте його.
 - WebUI: це `module/webroot/` (відкрийте його з менеджера root). Бекенд: це
   `module/helper.sh` (диспетчер) і `module/worker.sh` (відокремлений рушій).
 - Нативні бінарники лежать у `module/bin/<abi>/` і створюються CI

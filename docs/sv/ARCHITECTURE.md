@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,7 +29,7 @@
 
 # Arkitektur
 
-VDBackup är en WebUI-modul med root. Den har tre lager: **WebUI** (det du ser),
+Magnus Backup är en WebUI-modul med root. Den har tre lager: **WebUI** (det du ser),
 **shell-backenden** (det som utför arbetet, som root) och de **medföljande binärerna**
 (arkiverarna och transporterna). Allt körs redan som root, så det finns ingen
 behörighetsfråga och ingen följeslagarapp för kärnfunktionerna.
@@ -107,11 +107,11 @@ utvecklingsbyggen täcks inte. Från den första offentliga utgåvan och framåt
   flyttats till en annan enhet förblir listbar där). Katalogen behåller sitt `<package>/<timestamp>`-
   namn, så paketet är det enda som vägen fortfarande avslöjar, och allt annat är förseglat.
 - **Framåtkompatibel återställning.** Återställningen avvisar aldrig en säkerhetskopia för att den är gammal, och en
-  äldre VDBackup hoppar tyst över objekttyper den inte känner till i stället för att misslyckas. En nyare
-  VDBackup återställer därför vilken äldre säkerhetskopia som helst, och arkiven i standardformat förblir
+  äldre Magnus Backup hoppar tyst över objekttyper den inte känner till i stället för att misslyckas. En nyare
+  Magnus Backup återställer därför vilken äldre säkerhetskopia som helst, och arkiven i standardformat förblir
   återställbara för hand oavsett.
 
-Kort sagt: allt VDBackup någonsin har skrivit kan varje framtida VDBackup (och en vanlig PC)
+Kort sagt: allt Magnus Backup någonsin har skrivit kan varje framtida Magnus Backup (och en vanlig PC)
 fortfarande återställa. Att ändra formatet på ett sätt som bryter en tidigare säkerhetskopia är inte
 tillåtet, nya funktioner läggs till bakom `format_version` och nya, tillkommande fält.
 

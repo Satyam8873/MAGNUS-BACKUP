@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -23,17 +23,17 @@
   ======================================================================
 -->
 
-# VD Backup
+# Magnus Backup
 
 <p align="center">
-  <img src="module/webroot/assets/logo-wordmark.png" alt="VD Backup" width="320">
+  <img src="module/webroot/assets/logo-wordmark.png" alt="Magnus Backup" width="320">
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases/latest"><img src="https://img.shields.io/github/v/release/VD171/VD-Backup?label=release&color=0969da" alt="Release"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases/latest"><img src="https://img.shields.io/github/v/release/Satyam8873/MAGNUS-BACKUP?label=release&color=0969da" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-1a7f37" alt="License"></a>
-  <a href="https://github.com/VD171/VD-Backup/releases"><img src="https://img.shields.io/github/downloads/VD171/VD-Backup/total?label=downloads&color=8250df" alt="Downloads"></a>
-  <a href="https://github.com/VD171/VD-Backup/stargazers"><img src="https://img.shields.io/github/stars/VD171/VD-Backup?color=d29922" alt="Stars"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases"><img src="https://img.shields.io/github/downloads/Satyam8873/MAGNUS-BACKUP/total?label=downloads&color=8250df" alt="Downloads"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/stargazers"><img src="https://img.shields.io/github/stars/Satyam8873/MAGNUS-BACKUP?color=d29922" alt="Stars"></a>
 </p>
 
 <p align="center">
@@ -42,13 +42,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases">Releases</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/cs-Home">Wiki</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/cs-USER-GUIDE">Uživatelská příručka</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/cs-AI-AGENTS">AI agenti</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/cs-ARCHITECTURE">Architektura</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/cs-BINARIES">Přibalené binárky</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/cs-CHANGELOG">Seznam změn</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases">Releases</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-Home">Wiki</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-USER-GUIDE">Uživatelská příručka</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-AI-AGENTS">AI agenti</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-ARCHITECTURE">Architektura</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-BINARIES">Přibalené binárky</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-CHANGELOG">Seznam změn</a> ·
   <a href="https://xdaforums.com/t/VD-Backup.4807267/">XDA thread</a>
 </p>
 
@@ -64,7 +64,7 @@
 
 ## Proč
 
-VDBackup je root-**modul WebUI**, který zálohuje a obnovuje vaše aplikace a jejich data
+Magnus Backup je root-**modul WebUI**, který zálohuje a obnovuje vaše aplikace a jejich data
 **bez doprovodné aplikace pro základní funkce**: protože modul už běží jako root, není co
 "povolovat". Jeho cílem je pokrýt vše, co dělají oblíbené zálohovací aplikace, na jednom
 místě a s přehledným WebUI.
@@ -114,7 +114,7 @@ importovat existující zálohy Neo-Backup a Android-DataBackup, abyste mohli p�
 
 ## AI agenti
 
-VDBackup je postaven tak, aby byl vstřícný k asistentům a agentům AI, nejen k lidem.
+Magnus Backup je postaven tak, aby byl vstřícný k asistentům a agentům AI, nejen k lidem.
 Engine mluví JSON (každé sloveso `helper.sh` vrací jediný objekt JSON), kód, dokumentace
 a struktura souborů jsou uspořádány pro strojové čtení a příspěvky s pomocí AI se posuzují
 a přijímají jako kterékoli jiné. Agent může spravovat **každou** akci modulu bezhlavě přes
@@ -124,17 +124,17 @@ stejné API, které používá WebUI, úplnou řídicí plochu najdete v
 
 ## Instalace
 
-1. Stáhněte nejnovější `VD-Backup-vX.Y.zip` z [Vydání](https://github.com/VD171/VD-Backup/releases).
+1. Stáhněte nejnovější `MAGNUS-BACKUP-vX.Y.zip` z [Vydání](https://github.com/Satyam8873/MAGNUS-BACKUP/releases).
 2. Nainstalujte jej ve správci KernelSU / APatch / Magisk, použitelný okamžitě, restart není potřeba.
 3. Otevřete **WebUI** modulu, abyste nakonfigurovali a spouštěli zálohy. A je to.
 
-**Edice.** Každé vydání se dodává jako šest zipů. `universal-full`, každá architektura a každá binárka zabudovaná (včetně `rclone` pro cloudové poskytovatele a `restic` pro snímky), plně offline, nikdy se nic nestahuje, jakékoli zařízení, největší. `universal-lite`, každá architektura bez dvou největších binárek (`rclone`, `restic`), nejmenší, stále zvládá lokální zálohy, SSH/SFTP a `rsync` bez jakéhokoli stahování a při prvním použití cloudového cíle (`rclone`) nebo režimu snímků (`restic`) nabídne jednorázové stažení onoho malého doplňku pro danou architekturu (ověřeného přes SHA-256) a uloží jej do mezipaměti, takže poté fungují i tyto funkce. `<abi>-full` (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), jediná architektura se všemi binárkami zabudovanými, menší než `universal-full`. Znáte svou architekturu -> zvolte `<abi>-full`, chcete nejmenší a nevadí vám jednorázové stažení pro cloud nebo snímky -> `universal-lite`, chcete vše zabudované bez jakéhokoli stahování (offline / obnova) -> edici full. Viz [Vydání](https://github.com/VD171/VD-Backup/releases).
+**Edice.** Každé vydání se dodává jako šest zipů. `universal-full`, každá architektura a každá binárka zabudovaná (včetně `rclone` pro cloudové poskytovatele a `restic` pro snímky), plně offline, nikdy se nic nestahuje, jakékoli zařízení, největší. `universal-lite`, každá architektura bez dvou největších binárek (`rclone`, `restic`), nejmenší, stále zvládá lokální zálohy, SSH/SFTP a `rsync` bez jakéhokoli stahování a při prvním použití cloudového cíle (`rclone`) nebo režimu snímků (`restic`) nabídne jednorázové stažení onoho malého doplňku pro danou architekturu (ověřeného přes SHA-256) a uloží jej do mezipaměti, takže poté fungují i tyto funkce. `<abi>-full` (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), jediná architektura se všemi binárkami zabudovanými, menší než `universal-full`. Znáte svou architekturu -> zvolte `<abi>-full`, chcete nejmenší a nevadí vám jednorázové stažení pro cloud nebo snímky -> `universal-lite`, chcete vše zabudované bez jakéhokoli stahování (offline / obnova) -> edici full. Viz [Vydání](https://github.com/Satyam8873/MAGNUS-BACKUP/releases).
 
 Jste tu noví? [Uživatelská příručka](docs/USER-GUIDE.md) vás provede od instalace až po obnovu.
 
 ## Bezpečnost
 
-VDBackup běží jako root a pracuje s daty vašich aplikací a volitelně s vašimi přihlašovacími údaji a šifrovacími heslovými frázemi, záloha může obsahovat citlivá data, proto ji chraňte heslovou frází a uchovávejte na místě, kterému důvěřujete. Přihlašovací údaje jsou uloženy šifrovaně v klidu, nikdy v otevřeném textu, a šifrování není nikdy vázáno na hardware zařízení, takže to, co chrání šifrovanou zálohu, je heslová fráze. Zranitelnost nahlaste podle [SECURITY.md](SECURITY.md).
+Magnus Backup běží jako root a pracuje s daty vašich aplikací a volitelně s vašimi přihlašovacími údaji a šifrovacími heslovými frázemi, záloha může obsahovat citlivá data, proto ji chraňte heslovou frází a uchovávejte na místě, kterému důvěřujete. Přihlašovací údaje jsou uloženy šifrovaně v klidu, nikdy v otevřeném textu, a šifrování není nikdy vázáno na hardware zařízení, takže to, co chrání šifrovanou zálohu, je heslová fráze. Zranitelnost nahlaste podle [SECURITY.md](SECURITY.md).
 
 ## Sestavení
 
@@ -151,7 +151,7 @@ poznámkou **RECOVERY** obsahující přesné příkazy pro dešifrování a roz
 
 ## Přírůstkové aktualizace (VDLU)
 
-VD Backup obsahuje **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** engine (vestavěný v `vdlu/`): modul se aktualizuje tak, že stahuje jen
+Magnus Backup obsahuje **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** engine (vestavěný v `vdlu/`): modul se aktualizuje tak, že stahuje jen
 soubory, které se změnily (obsahově adresované bloby + podepsaný `manifest.json`), místo opětovného stažení
 celého `.zip`. **Zpevněný** profil: podpis ed25519 je povinný a downgrady jsou blokovány, úplný `.zip`
 zůstává platný jako záloha.
@@ -162,14 +162,14 @@ zůstává platný jako záloha.
 
 ## Dokumentace
 
-- **[Wiki](https://github.com/VD171/VD-Backup/wiki/cs-Home)**: dokumentace k procházení online.
-- **[Uživatelská příručka](https://github.com/VD171/VD-Backup/wiki/cs-USER-GUIDE)**: od začátku do konce, od instalace po obnovu.
-- **[AI agenti](https://github.com/VD171/VD-Backup/wiki/cs-AI-AGENTS)**: řiďte každou akci bezhlavě přes JSON API.
-- **[Architektura](https://github.com/VD171/VD-Backup/wiki/cs-ARCHITECTURE)** a **[Struktura souborů](https://github.com/VD171/VD-Backup/wiki/cs-FILE-STRUCTURE)**: jak to funguje.
-- **[Přibalené binárky](https://github.com/VD171/VD-Backup/wiki/cs-BINARIES)**: původ a SHA-256 každé předkompilované binárky, pro úplný audit.
-- **[Obnovení](https://github.com/VD171/VD-Backup/wiki/cs-RECOVERY)**: otevřete a dešifrujte zálohu na počítači, bez modulu.
-- **[Přispívání](https://github.com/VD171/VD-Backup/wiki/cs-CONTRIBUTING)** a **[Bezpečnost](https://github.com/VD171/VD-Backup/wiki/cs-SECURITY)**.
-- **[Seznam změn](https://github.com/VD171/VD-Backup/wiki/cs-CHANGELOG)** a **[Kodex chování](https://github.com/VD171/VD-Backup/wiki/cs-CODE_OF_CONDUCT)**.
+- **[Wiki](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-Home)**: dokumentace k procházení online.
+- **[Uživatelská příručka](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-USER-GUIDE)**: od začátku do konce, od instalace po obnovu.
+- **[AI agenti](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-AI-AGENTS)**: řiďte každou akci bezhlavě přes JSON API.
+- **[Architektura](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-ARCHITECTURE)** a **[Struktura souborů](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-FILE-STRUCTURE)**: jak to funguje.
+- **[Přibalené binárky](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-BINARIES)**: původ a SHA-256 každé předkompilované binárky, pro úplný audit.
+- **[Obnovení](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-RECOVERY)**: otevřete a dešifrujte zálohu na počítači, bez modulu.
+- **[Přispívání](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-CONTRIBUTING)** a **[Bezpečnost](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-SECURITY)**.
+- **[Seznam změn](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-CHANGELOG)** a **[Kodex chování](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/cs-CODE_OF_CONDUCT)**.
 
 <!-- /vd-docs -->
 
@@ -205,7 +205,7 @@ i jako službu, musíte nabídnout její zdrojový kód.
 
 ## Ochranné známky
 
-VD Backup je nezávislý, neoficiální projekt. Není spojen se společností Google LLC ani s žádným jiným dodavatelem, není jí podporován ani sponzorován. "Google Drive", "Android" a související názvy a loga jsou ochranné známky příslušných vlastníků. VD Backup běží na vašem zařízení a nahrává pouze do cílů, které nastavíte.
+Magnus Backup je nezávislý, neoficiální projekt. Není spojen se společností Google LLC ani s žádným jiným dodavatelem, není jí podporován ani sponzorován. "Google Drive", "Android" a související názvy a loga jsou ochranné známky příslušných vlastníků. Magnus Backup běží na vašem zařízení a nahrává pouze do cílů, které nastavíte.
 
 ## Tagy
 

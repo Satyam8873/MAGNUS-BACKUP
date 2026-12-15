@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,14 +29,14 @@
 
 # Güvenlik Politikası
 
-VDBackup root olarak çalışır ve verilerinizi ve (isteğe bağlı olarak) kimlik
+Magnus Backup root olarak çalışır ve verilerinizi ve (isteğe bağlı olarak) kimlik
 bilgilerinizi ve şifreleme parolalarınızı işler. Güvenliği ciddiye alıyoruz.
 
 ## Bir güvenlik açığını bildirme
 
 - **Site:** https://vd171.ru
 - **Site:** https://vd.priv8.ru
-- **Issues:** https://github.com/VD171/VD-Backup/issues
+- **Issues:** https://github.com/Satyam8873/MAGNUS-BACKUP/issues
 - **GitHub:** [@VD171](https://github.com/VD171)
 - **XDA-Developers:** [@VD171](https://xdaforums.com/m/vd171.4699873/)
 - **XDA thread:** https://xdaforums.com/t/VD-Backup.4807267/

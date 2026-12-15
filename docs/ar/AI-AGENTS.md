@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# تشغيل VDBackup من وكيل ذكاء اصطناعي
+# تشغيل Magnus Backup من وكيل ذكاء اصطناعي
 
-صُمم VDBackup بحيث يستطيع مساعد أو وكيل ذكاء اصطناعي إدارة **كل** محتوى
+صُمم Magnus Backup بحيث يستطيع مساعد أو وكيل ذكاء اصطناعي إدارة **كل** محتوى
 وإجراء في الوحدة دون واجهة رسومية، تماما مثلما يفعل الإنسان عبر الـ WebUI. إن
 الـ WebUI ليس إلا أحد عملاء واجهة JSON صغيرة؛ ووكيلك عميل آخر. استخدم الواجهة،
 ولا تكشط الـ WebUI.
@@ -359,7 +359,7 @@ Mirror، نسخ/استعادة لقطة `restic` البعيدة، استعادة
 
 ينسخ `path-backup` / `path-restore` احتياطيا ويستعيد **أي مسار مطلق**: مجلدا أو ملفا واحدا -
 على التخزين المشترك أو تحت `/data`، خارج نموذج كل-تطبيق. يُكتَب الأرشيف بصيغة `tar.zst` بالإضافة
-إلى `manifest.json` بتنسيق VDBackup الخاص (مختوم بـ SHA-256، مع عدة RECOVERY عند التشفير) تحت
+إلى `manifest.json` بتنسيق Magnus Backup الخاص (مختوم بـ SHA-256، مع عدة RECOVERY عند التشفير) تحت
 `.paths/` في دليل النسخ الاحتياطية.
 
 ```json

@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,14 +27,14 @@
 
 ---
 
-# VDBackup에 기여하기
+# Magnus Backup에 기여하기
 
-도움을 주셔서 감사합니다! VDBackup은 기여하기 쉽도록 만들어졌습니다. 이 가이드는
+도움을 주셔서 감사합니다! Magnus Backup은 기여하기 쉽도록 만들어졌습니다. 이 가이드는
 무엇이 어디에 있는지와 우리가 따르는 몇 가지 관례를 알려줍니다.
 
 ## 프로젝트 한눈에 보기
 
-VDBackup은 **KernelSU/APatch/Magisk WebUI 모듈**입니다: shell 스크립트 + vanilla-JS
+Magnus Backup은 **KernelSU/APatch/Magisk WebUI 모듈**입니다: shell 스크립트 + vanilla-JS
 WebUI + ABI별 정적 바이너리. 핵심 기능에는 앱이 필요하지 않습니다.
 [ARCHITECTURE.md](ARCHITECTURE.md)와 [docs/FILE-STRUCTURE.md](FILE-STRUCTURE.md)를 참조하세요.
 
@@ -54,7 +54,7 @@ Android-DataBackup 백업을 가져올 수 있어 사람들이 마이그레이�
   [docs/AI-AGENTS.md](AI-AGENTS.md)에 있습니다.
 - AI가 지원한 패치는 다른 패치와 동일한 기준으로 검토되고 수락됩니다, 누가(또는
   무엇이) 작성했는지가 아니라 정확성, 명확성, 아래의 관례에 따라서입니다.
-- 에이전트에서 VDBackup을 구동한다면 `helper.sh`의 JSON 출력을 계약으로 사용하세요.
+- 에이전트에서 Magnus Backup을 구동한다면 `helper.sh`의 JSON 출력을 계약으로 사용하세요.
   WebUI를 스크래핑하지 마세요.
 - 모두에게 동일한 기준: 실제 기능은 절대 약화되지 않고, 비밀과 장치 데이터는
   저장소에 절대 들어가지 않으며(엄격한 [.gitignore](../../.gitignore) 참조), 변경을 일으키는
@@ -63,7 +63,7 @@ Android-DataBackup 백업을 가져올 수 있어 사람들이 마이그레이�
 ## 개발 환경 설정
 
 - 테스트하려면 root가 적용된 장치/에뮬레이터(KernelSU, APatch 또는 Magisk)가 필요합니다.
-- 플래시 가능한 zip 빌드: `cd module && zip -r9 ../VD-Backup-dev.zip .` 그런 다음 플래시하세요.
+- 플래시 가능한 zip 빌드: `cd module && zip -r9 ../MAGNUS-BACKUP-dev.zip .` 그런 다음 플래시하세요.
 - WebUI는 `module/webroot/`입니다 (root 관리자에서 엽니다). 백엔드는
   `module/helper.sh` (dispatcher)와 `module/worker.sh` (detached 엔진)입니다.
 - 네이티브 바이너리는 `module/bin/<abi>/`에 있으며 CI

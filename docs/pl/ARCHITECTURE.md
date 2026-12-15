@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,7 +29,7 @@
 
 # Architektura
 
-VDBackup to rootowy moduł WebUI. Ma trzy warstwy: **WebUI** (to, co widzisz),
+Magnus Backup to rootowy moduł WebUI. Ma trzy warstwy: **WebUI** (to, co widzisz),
 **backend powłoki** (to, co wykonuje pracę, jako root) oraz **dołączone pliki binarne**
 (archiwizatory i mechanizmy transportu). Wszystko działa już jako root, więc nie ma żadnego
 monitu o uprawnienia ani aplikacji towarzyszącej dla funkcji podstawowych.
@@ -107,11 +107,11 @@ objęte. Od pierwszego publicznego wydania obietnica poniżej jest absolutna:
   pozostaje tam możliwa do wylistowania). Katalog zachowuje swoją nazwę `<package>/<timestamp>`,
   więc pakiet jest jedyną rzeczą, którą ścieżka nadal ujawnia, a cała reszta jest zapieczętowana.
 - **Przywracanie zgodne w przód.** Przywracanie nigdy nie odrzuca kopii zapasowej z powodu jej wieku, a
-  starszy VDBackup po cichu pomija typy elementów, których nie zna, zamiast zawodzić. Nowszy
-  VDBackup przywraca zatem każdą starszą kopię zapasową, a archiwa w standardowym formacie i tak pozostają
+  starszy Magnus Backup po cichu pomija typy elementów, których nie zna, zamiast zawodzić. Nowszy
+  Magnus Backup przywraca zatem każdą starszą kopię zapasową, a archiwa w standardowym formacie i tak pozostają
   możliwe do przywrócenia ręcznie.
 
-Krótko mówiąc: wszystko, co VDBackup kiedykolwiek zapisał, każdy przyszły VDBackup (oraz zwykły komputer)
+Krótko mówiąc: wszystko, co Magnus Backup kiedykolwiek zapisał, każdy przyszły Magnus Backup (oraz zwykły komputer)
 może nadal przywrócić. Zmiana formatu w sposób, który psuje wcześniejszą kopię zapasową, nie jest
 dozwolona, nowe możliwości są dodawane za `format_version` oraz nowymi, dopisywanymi polami.
 

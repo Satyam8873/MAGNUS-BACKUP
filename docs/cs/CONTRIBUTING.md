@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,14 +27,14 @@
 
 ---
 
-# Přispívání do VDBackup
+# Přispívání do Magnus Backup
 
-Děkujeme za pomoc! VDBackup je navržen tak, aby se do něj snadno přispívalo. Tento návod
+Děkujeme za pomoc! Magnus Backup je navržen tak, aby se do něj snadno přispívalo. Tento návod
 vám řekne, kde co leží, a popisuje těch pár konvencí, které dodržujeme.
 
 ## Projekt ve zkratce
 
-VDBackup je **KernelSU/APatch/Magisk WebUI modul**: shellové skripty + vanilla-JS
+Magnus Backup je **KernelSU/APatch/Magisk WebUI modul**: shellové skripty + vanilla-JS
 WebUI + statické binárky pro každé ABI. Pro hlavní funkce není potřeba žádná aplikace. Viz
 [ARCHITECTURE.md](ARCHITECTURE.md) a [docs/FILE-STRUCTURE.md](FILE-STRUCTURE.md).
 
@@ -54,7 +54,7 @@ AI asistenti a agenti jsou zde plnohodnotnými přispěvateli, nikoli dodatečno
   [docs/AI-AGENTS.md](AI-AGENTS.md).
 - Záplaty vytvořené s pomocí AI jsou posuzovány a přijímány za stejných podmínek jako jakékoli jiné, podle
   správnosti, srozumitelnosti a níže uvedených konvencí, nikoli podle toho, kdo (nebo co) je napsal.
-- Pokud řídíte VDBackup z agenta, používejte jako smlouvu JSON výstup `helper.sh`;
+- Pokud řídíte Magnus Backup z agenta, používejte jako smlouvu JSON výstup `helper.sh`;
   nescrapujte WebUI.
 - Stejná laťka pro všechny: skutečné funkce se nikdy neoslabují, tajemství a data zařízení
   se nikdy nedostanou do repozitáře (viz striktní [.gitignore](../../.gitignore)) a měnící
@@ -63,7 +63,7 @@ AI asistenti a agenti jsou zde plnohodnotnými přispěvateli, nikoli dodatečno
 ## Vývojové prostředí
 
 - K testování potřebujete rootnuté zařízení/emulátor (KernelSU, APatch nebo Magisk).
-- Sestavte flashovatelný zip: `cd module && zip -r9 ../VD-Backup-dev.zip .` a poté ho flashněte.
+- Sestavte flashovatelný zip: `cd module && zip -r9 ../MAGNUS-BACKUP-dev.zip .` a poté ho flashněte.
 - WebUI je `module/webroot/` (otevřete ho ze správce rootu). Backend je
   `module/helper.sh` (dispatcher) a `module/worker.sh` (odpojený engine).
 - Nativní binárky žijí v `module/bin/<abi>/` a vytváří je CI

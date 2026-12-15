@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,14 +27,14 @@
 
 ---
 
-# Contribuindo com o VDBackup
+# Contribuindo com o Magnus Backup
 
-Obrigado por ajudar! VDBackup foi pensado para ser fácil de contribuir. Este guia diz
+Obrigado por ajudar! Magnus Backup foi pensado para ser fácil de contribuir. Este guia diz
 onde as coisas ficam e as poucas convenções que seguimos.
 
 ## O projeto num relance
 
-VDBackup é um **módulo WebUI KernelSU/APatch/Magisk**: scripts de shell + uma WebUI
+Magnus Backup é um **módulo WebUI KernelSU/APatch/Magisk**: scripts de shell + uma WebUI
 em vanilla-JS + binários estáticos por-ABI. Nenhum app é necessário para os recursos principais. Veja
 [ARCHITECTURE.md](ARCHITECTURE.md) e [docs/FILE-STRUCTURE.md](FILE-STRUCTURE.md).
 
@@ -54,7 +54,7 @@ Assistentes e agentes de IA são colaboradores de primeira classe aqui, não um 
   [docs/AI-AGENTS.md](AI-AGENTS.md).
 - Patches assistidos por IA são revisados e aceitos nos mesmos termos de qualquer outro, por
   correção, clareza e as convenções abaixo, não por quem (ou o quê) os escreveu.
-- Se você dirige o VDBackup a partir de um agente, use a saída JSON do `helper.sh` como o
+- Se você dirige o Magnus Backup a partir de um agente, use a saída JSON do `helper.sh` como o
   contrato, não raspe a WebUI.
 - Mesma régua para todos: recursos reais nunca são enfraquecidos, segredos e dados do dispositivo
   nunca vão para o repo (veja o estrito [.gitignore](../../.gitignore)), e ações
@@ -63,7 +63,7 @@ Assistentes e agentes de IA são colaboradores de primeira classe aqui, não um 
 ## Setup de dev
 
 - Você precisa de um dispositivo/emulador rooteado (KernelSU, APatch ou Magisk) para testar.
-- Monte o zip flashável: `cd module && zip -r9 ../VD-Backup-dev.zip .` e então flashe.
+- Monte o zip flashável: `cd module && zip -r9 ../MAGNUS-BACKUP-dev.zip .` e então flashe.
 - A WebUI é `module/webroot/` (abra-a pelo gerenciador de root). O backend é
   `module/helper.sh` (dispatcher) e `module/worker.sh` (engine destacada).
 - Binários nativos vivem em `module/bin/<abi>/` e são produzidos pela CI

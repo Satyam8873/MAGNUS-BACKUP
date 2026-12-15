@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,17 +27,17 @@
 
 ---
 
-# VDBackup kullanıcı kılavuzu
+# Magnus Backup kullanıcı kılavuzu
 
 Modülü kurmaktan ilk yedeğinizi almaya, geri yüklemeye, buluta göndermeye,
-zamanlamaya ve yıllar sonra bir PC'de açmaya kadar VDBackup'ın eksiksiz, dostane bir
+zamanlamaya ve yıllar sonra bir PC'de açmaya kadar Magnus Backup'ın eksiksiz, dostane bir
 rehberi. Daha önce Swift Backup, Neo-Backup veya Android-DataBackup kullandıysanız,
 bu size tanıdık gelecek, yalnızca her şey tek bir yerde olur ve "izin vermeniz"
 gereken hiçbir şey yoktur.
 
 ## İçindekiler
 
-- [1. VDBackup nedir](#1-vdbackup-nedir)
+- [1. Magnus Backup nedir](#1-vdbackup-nedir)
 - [2. Gereksinimler](#2-gereksinimler)
 - [3. Kurulum ve ilk çalıştırma](#3-kurulum-ve-ilk-çalıştırma)
 - [4. WebUI turu](#4-webui-turu)
@@ -57,26 +57,26 @@ gereken hiçbir şey yoktur.
 - [9. İçe aktarma: Neo-Backup ve Android-DataBackup'ı içe aktarma](#9-içe-aktarma-neo-backup-ve-android-databackupı-içe-aktarma)
 - [10. SSAID (cihaz ANDROID_ID)](#10-ssaid-cihaz-android_id)
 - [11. Taşınabilirlik: yedekleri bir PC'de açma](#11-taşınabilirlik-yedekleri-bir-pcde-açma)
-- [12. VDBackup'ı bir YZ asistanından yönetme](#12-vdbackupı-bir-yz-asistanından-yönetme)
+- [12. Magnus Backup'ı bir YZ asistanından yönetme](#12-vdbackupı-bir-yz-asistanından-yönetme)
 - [13. Sorun giderme ve SSS](#13-sorun-giderme-ve-sss)
 - [14. Kaldırma](#14-kaldırma)
 
 ---
 
-## 1. VDBackup nedir
+## 1. Magnus Backup nedir
 
-VDBackup, uygulamalarınızı ve verilerini yedekleyen ve geri yükleyen, yerleşik bir
+Magnus Backup, uygulamalarınızı ve verilerini yedekleyen ve geri yükleyen, yerleşik bir
 WebUI'ye sahip bir root modülüdür. Swift Backup, Neo-Backup ve Android-DataBackup'ın
 açık, root-yerel halefi olarak tasarlanmıştır: bu araçların yaptıklarının birleşimini
 tek bir yerde yapmayı hedefler ve hiçbir şey kaybetmeden geçiş yapabilmeniz için mevcut
 Neo-Backup ve Android-DataBackup yedeklerinizi bile içe aktarabilir.
 
-Sıradan bir yedekleme uygulamasından temel farkı: VDBackup **tamamen root
+Sıradan bir yedekleme uygulamasından temel farkı: Magnus Backup **tamamen root
 yöneticinizin WebUI'sinden** çalışır ve modül zaten root'tur. Temel özellikler için
 kurulacak eşlik eden bir uygulama, onaylanacak bir "su ver" istemi ve açılacak hiçbir
 şey yoktur. WebUI'yi açar, neyi yedekleyeceğinizi seçer ve çalıştırırsınız.
 
-VDBackup'ın ürettiği her şey **standart formatlar** kullanır (tar, gzip, zstd, age, zip,
+Magnus Backup'ın ürettiği her şey **standart formatlar** kullanır (tar, gzip, zstd, age, zip,
 restic), bu nedenle yedekleriniz asla modüle kilitlenmez ve asla belirli cihazınıza
 bağlı değildir. Bkz. [bölüm 11](#11-taşınabilirlik-yedekleri-bir-pcde-açma).
 
@@ -91,7 +91,7 @@ bağlı değildir. Bkz. [bölüm 11](#11-taşınabilirlik-yedekleri-bir-pcde-aç
 ## 2. Gereksinimler
 
 - **KernelSU**, **APatch** veya **Magisk** tarafından yönetilen **root'lanmış bir
-  Android cihaz**. VDBackup, o yöneticiden bir modül olarak kurulur.
+  Android cihaz**. Magnus Backup, o yöneticiden bir modül olarak kurulur.
 - Yedekleriniz için yeterli boş depolama (yerel yedekler modülün durum dizini altında
   yaşar, bkz. [bölüm 3](#3-kurulum-ve-ilk-çalıştırma)).
 - Başka hiçbir şey. Modül, ihtiyaç duyduğu tüm ikili dosyaları paketler (tar, zstd, lz4,
@@ -104,7 +104,7 @@ cihazınızda kullanılamadıklarında zarif bir şekilde devre dışı kalırla
 
 ## 3. Kurulum ve ilk çalıştırma
 
-1. En son `VD-Backup-vX.Y.zip` sürümünü indirin.
+1. En son `MAGNUS-BACKUP-vX.Y.zip` sürümünü indirin.
 2. KernelSU / APatch / Magisk yöneticinizde, modül zip'ini başka herhangi bir modül
    gibi flaşlayın.
 3. Hemen kullanılabilir, **yeniden başlatma gerekmez**. (Yeniden başlatma yalnızca
@@ -114,17 +114,17 @@ cihazınızda kullanılamadıklarında zarif bir şekilde devre dışı kalırla
 **Hangi sürümü indirmeli.** Her sürüm, yalnızca ihtiyacınız olanı indirmeniz için birkaç
 flaşlanabilir zip sürümü halinde gelir. Birini seçin:
 
-- **`VD-Backup-<ver>-universal-full.zip`**: her CPU mimarisi ve her ikili dosya gömülü halde;
+- **`MAGNUS-BACKUP-<ver>-universal-full.zip`**: her CPU mimarisi ve her ikili dosya gömülü halde;
   `rclone` (bulut sağlayıcıları: Google Drive, S3 ve 70+ diğer rclone arka ucu) ve `restic`
   (tekilleştirilmiş anlık görüntüler) dahil. Tamamen çevrimdışı, hiçbir şey asla indirilmez. Her
   cihazda çalışır. En büyük indirme.
-- **`VD-Backup-<ver>-universal-lite.zip`**: her mimari, ancak en büyük iki ikili dosya
+- **`MAGNUS-BACKUP-<ver>-universal-lite.zip`**: her mimari, ancak en büyük iki ikili dosya
   (`rclone` ve `restic`) **olmadan**. En küçük indirme, yine de taşınabilir `age`
   şifrelemesiyle yerel, SSH/SFTP ve rsync yedeklerini indirme olmadan yapar. Bir bulut hedefini
   (`rclone`) ya da anlık görüntü modunu (`restic`) ilk kez kullandığınızda, WebUI o küçük
   mimariye özel eklentiyi bir kez indirmeyi önerir (SHA-256 ile doğrulanır) ve önbelleğe alır;
   ardından o özellikler de çalışır.
-- **`VD-Backup-<ver>-<abi>-full.zip`** (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`
+- **`MAGNUS-BACKUP-<ver>-<abi>-full.zip`** (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`
   sürümlerinden biri), her ikili dosya gömülü halde tek bir mimari (`universal-full` ile aynı
   özellikler, ancak yalnızca cihazınızın mimarisi için, dolayısıyla `universal-full`'dan daha
   küçük).
@@ -140,7 +140,7 @@ tutar.
 İlk çalıştırmada modül, varsayılan bir yapılandırma tohumlar (yalnızca henüz yoksa),
 böylece ayarlarınız modül güncellemeleri boyunca korunur.
 
-**Durum nerede yaşar.** VDBackup'ın çalışan verileri, yapılandırmanız, zamanlanmış
+**Durum nerede yaşar.** Magnus Backup'ın çalışan verileri, yapılandırmanız, zamanlanmış
 işleriniz, kaydedilmiş hedefleriniz, şifrelenmiş kimlik bilgileriniz, günlükler ve
 denetim izi ve hazırlık alanı, şurada yaşar:
 
@@ -212,11 +212,11 @@ Temel akış: **Uygulamalar**'ı açın, bir uygulama seçin, neyi dahil edeceğ
 seçin, sıkıştırmayı ve (isteğe bağlı olarak) şifrelemeyi ayarlayın, sonra çalıştırın.
 İlerleme canlı olarak görünür ve bir bildirim bittiğinde size haber verir.
 
-Bir yedekleme ya da geri yükleme sürerken, ilerleme kartında bir **İptal** düğmesi bulunur. Bir yedeklemeyi iptal etmek onu durdurur ve başlatmış olduğu kısmi kopyayı kaldırır, böylece yarım yazılmış hiçbir şey geride kalmaz. Bir geri yüklemeyi iptal etmek de onu durdurur, ancak uygulama kısmen geri yüklenmiş kalabilir, bu yüzden VDBackup önce sizi uyarır, bitirmek için geri yüklemeyi yeniden çalıştırın.
+Bir yedekleme ya da geri yükleme sürerken, ilerleme kartında bir **İptal** düğmesi bulunur. Bir yedeklemeyi iptal etmek onu durdurur ve başlatmış olduğu kısmi kopyayı kaldırır, böylece yarım yazılmış hiçbir şey geride kalmaz. Bir geri yüklemeyi iptal etmek de onu durdurur, ancak uygulama kısmen geri yüklenmiş kalabilir, bu yüzden Magnus Backup önce sizi uyarır, bitirmek için geri yüklemeyi yeniden çalıştırın.
 
 Yedekleme iletişim kutusunda bu yedeğin **hedefini** de seçebilirsin, yerel depolama ya da eklediğin herhangi bir bulut/uzak hedef, önce Ayarlar'daki varsayılan hedefi değiştirmeden.
 
-VDBackup bir yedekleme sırasında, ikisi de Ayarlar'da varsayılan olarak açık olan iki otomatik güvenlik önlemi çalıştırır. **"Cihaz ısındığında soğuması için duraklat"** uzun bir işe nefes aldırır ve cihaz gerçekten sıcaksa soğumasını bekler, böylece büyük bir yedekleme telefonu asla aşırı ısıtmaz, yalnızca tempo değişir, sadakat asla. **"Toplu yedeklemeden önce boş alanı denetle"**, çok uygulamalı bir yedeklemenin neye ihtiyaç duyacağını tahmin eder ve depolama yetmeyecekse yarı yolda değil, en başta durur.
+Magnus Backup bir yedekleme sırasında, ikisi de Ayarlar'da varsayılan olarak açık olan iki otomatik güvenlik önlemi çalıştırır. **"Cihaz ısındığında soğuması için duraklat"** uzun bir işe nefes aldırır ve cihaz gerçekten sıcaksa soğumasını bekler, böylece büyük bir yedekleme telefonu asla aşırı ısıtmaz, yalnızca tempo değişir, sadakat asla. **"Toplu yedeklemeden önce boş alanı denetle"**, çok uygulamalı bir yedeklemenin neye ihtiyaç duyacağını tahmin eder ve depolama yetmeyecekse yarı yolda değil, en başta durur.
 
 ### 5.1 Neyi yedekleyeceğinizi seçme
 
@@ -235,12 +235,12 @@ Her uygulama için bu öğelerin herhangi bir kombinasyonunu dahil edebilirsiniz
 veriyi istiyorsanız (örneğin bir oyun kaydını taşımak için), APK'yı ve büyük OBB/media
 öğelerini seçimden kaldırabilirsiniz.
 
-VDBackup ayrıca bir geri yüklemeyi sadık kılan şeyleri de korur: SELinux bağlamları,
+Magnus Backup ayrıca bir geri yüklemeyi sadık kılan şeyleri de korur: SELinux bağlamları,
 uid/gid sahipliği, dosya modları, genişletilmiş öznitelikler (xattr) ve yetenekler.
 
 ### 5.2 Yedekleme modları: Full, Snapshot, Mirror
 
-VDBackup üç mod sunar. WebUI, çoğu kişi için doğru seçim olan **Tam**'ı önceden seçer.
+Magnus Backup üç mod sunar. WebUI, çoğu kişi için doğru seçim olan **Tam**'ı önceden seçer.
 
 - **Tam**: `tar.zst` (veya seçtiğiniz sıkıştırma) olarak yazılan eksiksiz, kendi
   kendine yeten, taşınabilir bir yedek. Her çalıştırma, herhangi bir yere kopyalayıp bir
@@ -269,11 +269,11 @@ Bir Full yedeği için sıkıştırmayı seçebilirsiniz:
   yöneticisinde yerleşik araçlarla, ekstra kurulacak bir şey olmadan açılır. Arşivi her
   yerde açabilmeyi en çok önemsediğinizde bunu seçin.
 
-Seçmezseniz, VDBackup yapılandırılmış varsayılanını kullanır (makul bir seviyede zstd).
+Seçmezseniz, Magnus Backup yapılandırılmış varsayılanını kullanır (makul bir seviyede zstd).
 
 ### 5.4 Şifreleme
 
-Şifreleme **isteğe bağlıdır** ve taşınabilirdir. VDBackup, özellikle taşınabilirlik için
+Şifreleme **isteğe bağlıdır** ve taşınabilirdir. Magnus Backup, özellikle taşınabilirlik için
 seçilen bir parola (scrypt) kullanarak **age** ile şifreler: herhangi bir işletim
 sistemindeki herhangi bir standart `age` aracı, yedeğinizi yalnızca parolayla çözebilir.
 Şifreleme **asla** cihazınızın donanım anahtarlarına bağlı değildir, bu nedenle
@@ -307,7 +307,7 @@ yoktur.
 
 İki güvenlik seçeneği, bir yedeğe güvenmeden önce ona güvenmenize yardımcı olur:
 
-- **Verify**: yazdıktan sonra, VDBackup her arşivi yeniden hashler ve manifeste karşı
+- **Verify**: yazdıktan sonra, Magnus Backup her arşivi yeniden hashler ve manifeste karşı
   kontrol eder. Bu, **Full** yedekler için **varsayılan olarak açıktır**. Bir dosya
   eşleşmezse, iş sessizce bozuk bir yedekle sizi bırakmak yerine açık bir hatayla
   başarısız olur.
@@ -315,7 +315,7 @@ yoktur.
   tahmin etmek veya gerçek işi çalıştırmadan önce öğe seçiminizi kontrol etmek için
   kullanın.
 
-Bir yedek **bulut** hedefine gittiğinde, VDBackup iki güvence daha ekler. Yüklenen kopyayı uzak
+Bir yedek **bulut** hedefine gittiğinde, Magnus Backup iki güvence daha ekler. Yüklenen kopyayı uzak
 hedefteki orijinaline karşı yeniden kontrol eden son bir **checksum-verified** adımı çalıştırır
 ve eşleşmezlerse (buluta bozuk bir kopya bırakmak yerine) işi başarısız kılar. Ve bir Full
 yüklemeden önce uzak hedefin **boş alanını** kontrol eder ve yedek sığmayacaksa, uzak hedefi
@@ -358,7 +358,7 @@ yinelenenler oluşturmaz, ve DNS ile sistem ayarları yalnızca yeniden uygulan�
 ### 5.7 Bağımsız klasör ve dosya yedekleri
 
 Bazen bir uygulama olmayan sade bir klasörü veya dosyayı yedeklemek istersiniz, bir kamera klasörü,
-bir belgeler dizini, tek bir veritabanı. VDBackup, paylaşılan depolamada veya `/data` altında
+bir belgeler dizini, tek bir veritabanı. Magnus Backup, paylaşılan depolamada veya `/data` altında
 **herhangi bir mutlak yolu**, bir uygulama yedeğiyle aynı taşınabilir formatta yedekleyebilir: bir
 `tar.zst` arşivi artı bir `manifest.json`, SHA-256 ile mühürlü, onu şifrelediğinizde bir RECOVERY
 notuyla. Bu yol yedekleri ayrı tutulur, yedekler dizininizdeki bir `.paths` klasörünün altında.
@@ -374,13 +374,13 @@ notuyla. Bu yol yedekleri ayrı tutulur, yedekler dizininizdeki bir `.paths` kla
 ### 5.8 Sistem dosyaları (`/data/adb`)
 
 `/data/adb`, root yöneticinizin kurulu modülleri, verilerini ve yapılandırmalarını, yani root
-ortamının kendisini sakladığı yerdir. VDBackup bunu tamamen veya kısmen yedekleyebilir, böylece
+ortamının kendisini sakladığı yerdir. Magnus Backup bunu tamamen veya kısmen yedekleyebilir, böylece
 root kurulumunuzu bir silme işlemi veya bir ROM değişikliği boyunca taşıyabilirsiniz.
 
 - **Tümü veya seçmeli.** `/data/adb`'nin tamamını yedekleyin ya da dosya ağacını açıp tam olarak
   istediğiniz klasörleri ve dosyaları seçin, yarısı işaretli bir klasör yalnızca işaretlediğiniz
   alt öğeleri içerir.
-- **Her şey sizin elinizde kalır.** Ağaç tarafsızdır, VDBackup'ın kendi çalışma dosyaları dışında
+- **Her şey sizin elinizde kalır.** Ağaç tarafsızdır, Magnus Backup'ın kendi çalışma dosyaları dışında
   hiçbir şey önceden seçili veya gizli değildir, o dosyalar aksi halde yalnızca kendisini
   yedeklerdi. Sıkıştırma ve şifreleme, diğer herhangi bir yedekle aynı taşınabilir seçeneklerdir.
 - **Geri yükleme root'u çalışır tutar.** Her dosya kendi özgün sahibi, grubu, modu ve SELinux
@@ -388,20 +388,20 @@ root kurulumunuzu bir silme işlemi veya bir ROM değişikliği boyunca taşıya
   `/data/adb` altındaki farklı bağlamlar korunur ve root yöneticiniz hâlâ önyükleme yapar.
 - **Gelişmiş.** Bu, doğrudan root ortamına dokunur. Geri yükleme yıkıcıdır ve onaylamanızı ister;
   seçmeli bir geri yükleme yalnızca seçtiğiniz yolları geri yazar. Herhangi bir şeyin üzerine
-  yazmadan önce VDBackup, tam olarak dokunacağı yolların, `/data/adb` dışında tutulan bir geri alma
+  yazmadan önce Magnus Backup, tam olarak dokunacağı yolların, `/data/adb` dışında tutulan bir geri alma
   anlık görüntüsünü alır, böylece geri yükleme geri alınabilir ve o anlık görüntü alınamazsa geri
   yükleme kurtarılamaz biçimde üzerine yazmak yerine durur.
 
 ## 6. Bir yedeği geri yükleme
 
 **Yedekler** sekmesini açın, istediğiniz yedeği seçin ve geri yüklemeyi başlatın. Geri
-yükleme yıkıcı bir eylem olduğundan, VDBackup önce **onaylamanızı** ister ve eylemi yerel
+yükleme yıkıcı bir eylem olduğundan, Magnus Backup önce **onaylamanızı** ister ve eylemi yerel
 bir denetim günlüğüne kaydeder.
 
-Bir geri yükleme **sadıktır**: VDBackup uygulamanın mevcut durumunu siler ve yedeği
+Bir geri yükleme **sadıktır**: Magnus Backup uygulamanın mevcut durumunu siler ve yedeği
 çıkarır, böylece uygulama o yedekte yakalanan **tam duruma** döndürülür (sahiplik,
 modlar, SELinux bağlamları ve xattr dahil). Bu bir birleştirme değildir, yedeğin zaman
-noktasına gerçek bir geri yüklemedir. Bir geri yükleme root olarak çalıştığından, VDBackup ayrıca
+noktasına gerçek bir geri yüklemedir. Bir geri yükleme root olarak çalıştığından, Magnus Backup ayrıca
 herhangi bir şey çıkarmadan önce her arşivi kontrol eder ve hedefinin dışına yazmaya çalışan
 kurcalanmış bir arşivi reddeder, böylece değiştirilmiş bir yedek sisteminizin geri kalanının asla
 üzerine yazamaz.
@@ -426,7 +426,7 @@ Yararlı geri yükleme seçenekleri:
   paketini ve paket kaynağını Play'den kurulmuş gibi gösterir, sistem paket veritabanını
   düzenler (önce yedeklenir) ve yeniden başlatmadan sonra geçerli olur.
 - **Sistem uygulaması olarak geri yükle**: sistem uygulaması olan bir uygulama için, geri yükleme
-  ekranında **Sistem uygulaması olarak geri yükle**'yi işaretleyin. VDBackup onu `/data`'ya kurmak
+  ekranında **Sistem uygulaması olarak geri yükle**'yi işaretleyin. Magnus Backup onu `/data`'ya kurmak
   yerine, yedeklenen APK'yı (ve splitlerini) `/system` altına bağlar, böylece sistem onu **sonraki
   yeniden başlatmada** gerçek bir sistem uygulaması olarak tanır ve verisi o zaman uygulanır. Bir yeniden
   başlatma gerekir ve şifrelenmiş bir yedeğin verisi o yeniden başlatmadan sonra elle geri yüklenir. Sistem
@@ -445,14 +445,14 @@ Ayrıca uygulama başına kaç yedek tutulacağını da sınırlayabilirsiniz (s
 eskiler otomatik olarak budanır.
 
 **Kurulu bir uygulamayı sistem uygulaması olarak bağlama.** Bir uygulamanın yedek
-geçmişinden, **Mount as system**, uygulamanın APK'sını bir VDBackup overlay alt-modülüne
+geçmişinden, **Mount as system**, uygulamanın APK'sını bir Magnus Backup overlay alt-modülüne
 hazırlar, böylece root yöneticisi onu `/system/app`'ten (veya `/system/priv-app`'ten)
 sunar, gerçek `/system` bölümüne asla dokunulmaz. Ayrıcalıklı bir uygulama ayrıca privapp-permissions izin listesini otomatik olarak
 yazar, böylece ayrıcalıklı izinleri, bunları zorunlu kılan ROM'larda verilir. KernelSU'da **NoMount** ile canlı
 olarak uygulanır, aksi takdirde yeniden başlatmadan sonra uygulanır. Bu asla NoMount'un
 kurulu olmasına bağlı değildir. Yedekler sekmesindeki **Mounted system apps** listesi bu şekilde
 bağlanan her uygulamayı gösterir, birini ayırmanıza izin verir ve her birinin **HMA-OSS**'ta gerçekten
-gizli olup olmadığını denetler. Bir bağlamadan sonra VDBackup, eklediğiniz bir sistem uygulamasının
+gizli olup olmadığını denetler. Bir bağlamadan sonra Magnus Backup, eklediğiniz bir sistem uygulamasının
 root'u açığa vurmaması için uygulamayı **HMA-OSS** ile ve bağlama yolunu **SUSFS** ile gizlemenizi önerir.
 
 **Kurulu bir uygulamanın kurulum kaynağını ayarlama veya temizleme.** Bir uygulamanın yedek
@@ -508,7 +508,7 @@ Kısıtladığınızda, her bulut aktarımı, manuel veya zamanlanmış, yüklem
 - önce etkin bağlantıyı kontrol eder ve yanlış olanda çalışmayı reddeder, böylece yalnızca
 Wi-Fi politikası asla mobil veri harcamaz. Yerel yedekler asla etkilenmez.
 
-**Yerel bir kopya tut ya da yalnızca uzak git.** Bir yedek, VDBackup'ın kendi başına listeleyip geri çekebileceği bir uzak hedefe (Telegram ya da bir rclone uzak hedefi) gittiğinde, **varsayılan olarak yalnızca uzaktır**: yedek yüklenir ve bu cihazda hiçbir şey tutulmaz, bu da yerden tasarruf sağlar ve yerel bir iz bırakmaz. Kopyayı anında yerel geri yükleme için cihazda da tutmak üzere Settings'te **"Bir yedek bir hedefe giderken yerel bir kopya tut"** seçeneğini aç. Her iki durumda da bir uzak yedeği, Backups sekmesindeki **Bulut uzak biriminden geri yükle** ile geri alabilirsin, bu, uzak yedeklerini listeler ve seçtiğini geri çeker.
+**Yerel bir kopya tut ya da yalnızca uzak git.** Bir yedek, Magnus Backup'ın kendi başına listeleyip geri çekebileceği bir uzak hedefe (Telegram ya da bir rclone uzak hedefi) gittiğinde, **varsayılan olarak yalnızca uzaktır**: yedek yüklenir ve bu cihazda hiçbir şey tutulmaz, bu da yerden tasarruf sağlar ve yerel bir iz bırakmaz. Kopyayı anında yerel geri yükleme için cihazda da tutmak üzere Settings'te **"Bir yedek bir hedefe giderken yerel bir kopya tut"** seçeneğini aç. Her iki durumda da bir uzak yedeği, Backups sekmesindeki **Bulut uzak biriminden geri yükle** ile geri alabilirsin, bu, uzak yedeklerini listeler ve seçtiğini geri çeker.
 
 **Google Drive.** Google Drive'a ulaşmanın iki yolu vardır:
 
@@ -521,13 +521,13 @@ Wi-Fi politikası asla mobil veri harcamaz. Yerel yedekler asla etkilenmez.
    yüklemesini ele alan küçük, katılımlı bir eşlik eden uygulama. **Yalnızca açıkça
    Google Drive eşlik eden hedefi seçtiğinizde** kurulur, asla varsayılan olarak değil ve
    onu devre dışı bıraktığınızda kaldırılır. Tek seferlik Google onay ekranı, WebUI
-   dışında gerçekleşen tek adımdır. Eşlik eden uygulama kuruluyken, VDBackup, varlığının
+   dışında gerçekleşen tek adımdır. Eşlik eden uygulama kuruluyken, Magnus Backup, varlığının
    root'u veya kilitsiz bir önyükleyiciyi açığa çıkarmaması için onu **her zaman [HMA-OSS](https://github.com/frknkrc44/HMA-OSS)
-   ile gizlemenizi** hatırlatır ve sizin için [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) listesine eklemeyi teklif eder. VDBackup ayrıca, yerel yedekleriniz olduğunda, aynı nedenle yedek klasörünü (/sdcard/VDBackup) SUSFS ile gizlemenizi hatırlatır.
+   ile gizlemenizi** hatırlatır ve sizin için [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) listesine eklemeyi teklif eder. Magnus Backup ayrıca, yerel yedekleriniz olduğunda, aynı nedenle yedek klasörünü (/sdcard/VDBackup) SUSFS ile gizlemenizi hatırlatır.
 
 ### 7.1 Ayarlarınızı yedekleme
 
-VDBackup kurulumunuzun kendisi, yani hedefler, zamanlamalar, hazır ayarlar ve kayıtlı kimlik bilgileri, tek bir dosyaya yazılabilir ve başka bir cihaza taşınabilir veya temiz kurulumdan sonra geri yüklenebilir. **Ayarlar**'da, **Ayar yedeği** altında:
+Magnus Backup kurulumunuzun kendisi, yani hedefler, zamanlamalar, hazır ayarlar ve kayıtlı kimlik bilgileri, tek bir dosyaya yazılabilir ve başka bir cihaza taşınabilir veya temiz kurulumdan sonra geri yüklenebilir. **Ayarlar**'da, **Ayar yedeği** altında:
 
 - **Ayarları dışa aktar**, `VDBackup/.export` içine şifreli bir dosya yazar. Dosya uzak parolalarınızı içerdiği için her zaman bir parola ifadesi ister.
 - **Ayarları içe aktar**, böyle bir dosyayı geri okur ve zaten var olanları kaldırmadan bu cihazla birleştirir.
@@ -535,7 +535,7 @@ VDBackup kurulumunuzun kendisi, yani hedefler, zamanlamalar, hazır ayarlar ve k
 
 ## 8. Zamanlama ve saklama
 
-VDBackup, yedekleri, ve geri yüklemeleri, bir zamanlamaya göre otomatik olarak
+Magnus Backup, yedekleri, ve geri yüklemeleri, bir zamanlamaya göre otomatik olarak
 çalıştırabilir. Zamanlayıcıda şu şekilde bir iş tanımlarsınız:
 
 - bir **hedef**: tek bir uygulama, bir uygulama kümesi veya **tüm uygulamalar** (hariç
@@ -596,7 +596,7 @@ altına) kaydeder.
 Neo-Backup veya Android-DataBackup'tan geliyorsanız, baştan başlamak zorunda değilsiniz.
 **Yedekler** sekmesinden mevcut yedeklerinizi **içe aktarabilirsiniz**:
 
-1. VDBackup'ı mevcut Neo-Backup veya Android-DataBackup yedek konumunuza yönlendirin
+1. Magnus Backup'ı mevcut Neo-Backup veya Android-DataBackup yedek konumunuza yönlendirin
    (import-scan orada bulduğunu listeler).
 2. Hangi yedekleri içe aktaracağınızı seçin.
 3. İçe aktarmayı başlatın. Diğer uzun işlemler gibi, canlı ilerlemeyle ayrık çalışır.
@@ -608,10 +608,10 @@ yedekleri içe aktarılabilir, gerektiğinde **parola istenir** ve parola yalnı
 ## 10. SSAID (cihaz ANDROID_ID)
 
 SSAID, uygulama başına `ANDROID_ID`'dir, bazı uygulamaların okuduğu cihaz düzeyinde bir
-tanımlayıcı. VDBackup onu yedekleyip geri yükleyebilir, ancak bu, dokunduğu en hassas
+tanımlayıcı. Magnus Backup onu yedekleyip geri yükleyebilir, ancak bu, dokunduğu en hassas
 şeydir, bu yüzden ekstra özenle ele alınır:
 
-- **İSTEĞE BAĞLIDIR ve varsayılan olarak KAPALIDIR.** VDBackup, o iş için açıkça
+- **İSTEĞE BAĞLIDIR ve varsayılan olarak KAPALIDIR.** Magnus Backup, o iş için açıkça
   açmadıkça SSAID'yi **asla** yakalamaz veya geri yüklemez. WebUI, SSAID'nin göründüğü
   her yerde (yedekleme, geri yükleme ve içe aktarma) açıkça işaretlenmiş, vurgulanmış bir
   "Optional" uyarısı gösterir ve siz katılana kadar kapalı kalır.
@@ -619,7 +619,7 @@ tanımlayıcı. VDBackup onu yedekleyip geri yükleyebilir, ancak bu, dokunduğu
   sağlayıcısı bu değerleri önbelleğe alır, bu nedenle geri yüklenen bir SSAID yalnızca
   cihazı yeniden başlattıktan sonra etkili olur.
 - **Önceki değer her zaman önce yedeklenir.** Herhangi bir SSAID'nin üzerine yazmadan
-  önce, VDBackup canlı `settings_ssaid.xml`'i bayt bayt zaman damgalı bir yedeğe kopyalar
+  önce, Magnus Backup canlı `settings_ssaid.xml`'i bayt bayt zaman damgalı bir yedeğe kopyalar
   (bu asla otomatik silinmez). O güvenlik kopyası yapılamazsa, üzerine yazma gerçekleşmez.
   Geri almak için, o kaydedilmiş dosyayı geri yükleyin ve yeniden başlatın.
 
@@ -630,7 +630,7 @@ bırakın. Sıradan uygulama ve veri yedekleri için ona ihtiyacınız yoktur.
 ## 11. Taşınabilirlik: yedekleri bir PC'de açma
 
 Yedekleriniz **bu modüle kilitli değildir** ve **asla donanıma bağlı değildir**. Her şey
-standart formatlar kullanır, bu nedenle bir yedeği VDBackup kurulu olmadan Windows, macOS
+standart formatlar kullanır, bu nedenle bir yedeği Magnus Backup kurulu olmadan Windows, macOS
 veya Linux'ta açabilirsiniz.
 
 Bir Full yedek klasörü bir `manifest.json` (her dosyayı, uygulama sürümünü ve orijinal
@@ -655,9 +655,9 @@ SELinux bağlamları, uid/gid ve modların tar içinde saklandığını ve yaln�
 geri yüklediğinizde düzgün bir şekilde yeniden uygulandığını unutmayın, bir PC'de yine
 de tüm dosyalarınızı alırsınız, yalnızca Android'e özgü sahiplik zorunlu kılınmadan.
 
-## 12. VDBackup'ı bir YZ asistanından yönetme
+## 12. Magnus Backup'ı bir YZ asistanından yönetme
 
-VDBackup, yalnızca insanlara değil, YZ asistanlarına ve ajanlarına dostane olacak şekilde
+Magnus Backup, yalnızca insanlara değil, YZ asistanlarına ve ajanlarına dostane olacak şekilde
 inşa edilmiştir. WebUI, küçük bir JSON API'nin yalnızca bir istemcisidir, bir ajan,
 modülün **her** eylemini aynı API üzerinden başsız olarak yönetebilir (her komut tek bir
 JSON nesnesi döndürür, uzun işlemler ayrık çalışır ve ilerlemelerini yoklarsınız ve aynı
@@ -707,7 +707,7 @@ kapısı yoktur, yedeği koruyan şey paroladır. Onu güvende tutun.
 
 ## 14. Kaldırma
 
-VDBackup'ı diğer modüller gibi KernelSU / APatch / Magisk yöneticinizden kaldırın. Kaldırma **kurulumunuzu korur** ve yalnızca geçici durumu siler, böylece sonradan yeniden kurmak yapılandırmanızı, hedeflerinizi ve zamanlamalarınızı geri alır. Yedeklerinizi `/sdcard/VDBackup` (standart biçimler, modül olmadan bir PC'de açılabilir), yapılandırmanızı `/data/adb/vdbackup` ve kayıtlı kimlik bilgilerinizi, rclone.conf ve age anahtarını kimlik bilgisiyle şifreli `/data/misc_ce/0/vdbackup` (ilk kilit açmaya kadar kilitli) içinde tutar. Bunlardan herhangi birini de kaldırmak için, kaldırmadan sonra o dizini elle silin.
+Magnus Backup'ı diğer modüller gibi KernelSU / APatch / Magisk yöneticinizden kaldırın. Kaldırma **kurulumunuzu korur** ve yalnızca geçici durumu siler, böylece sonradan yeniden kurmak yapılandırmanızı, hedeflerinizi ve zamanlamalarınızı geri alır. Yedeklerinizi `/sdcard/VDBackup` (standart biçimler, modül olmadan bir PC'de açılabilir), yapılandırmanızı `/data/adb/vdbackup` ve kayıtlı kimlik bilgilerinizi, rclone.conf ve age anahtarını kimlik bilgisiyle şifreli `/data/misc_ce/0/vdbackup` (ilk kilit açmaya kadar kilitli) içinde tutar. Bunlardan herhangi birini de kaldırmak için, kaldırmadan sonra o dizini elle silin.
 
 <!-- doc-footer -->
 

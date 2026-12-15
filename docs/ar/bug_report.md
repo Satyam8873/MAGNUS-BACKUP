@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -43,7 +43,7 @@ labels: bug
 - الجهاز / ROM:
 - إصدار أندرويد:
 - الجذر (KernelSU / APatch / Magisk) + الإصدار:
-- إصدار VDBackup:
+- إصدار Magnus Backup:
 - وضع النسخ الاحتياطي (Full / Snapshot / Mirror) والوجهة:
 
 **السجلات**

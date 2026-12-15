@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# VDBackup användarguide
+# Magnus Backup användarguide
 
-En komplett, vänlig genomgång av VDBackup, från att installera modulen till att göra
+En komplett, vänlig genomgång av Magnus Backup, från att installera modulen till att göra
 din första säkerhetskopia, återställa den, skicka den till molnet, schemalägga den och öppna
 den på en PC flera år senare. Om du har använt Swift Backup, Neo-Backup eller
 Android-DataBackup tidigare kommer detta att kännas bekant, bara att allt händer på ett
@@ -37,7 +37,7 @@ ställe, med inget att "tillåta".
 
 ## Innehållsförteckning
 
-- [1. Vad VDBackup är](#1-vad-vdbackup-är)
+- [1. Vad Magnus Backup är](#1-vad-vdbackup-är)
 - [2. Krav](#2-krav)
 - [3. Installation och första körning](#3-installation-och-första-körning)
 - [4. Rundturen i WebUI](#4-rundturen-i-webui)
@@ -57,26 +57,26 @@ ställe, med inget att "tillåta".
 - [9. Migrera in: importera Neo-Backup och Android-DataBackup](#9-migrera-in-importera-neo-backup-och-android-databackup)
 - [10. SSAID (enhetens ANDROID_ID)](#10-ssaid-enhetens-android_id)
 - [11. Portabilitet: öppna säkerhetskopior på en PC](#11-portabilitet-öppna-säkerhetskopior-på-en-pc)
-- [12. Styra VDBackup från en AI-assistent](#12-styra-vdbackup-från-en-ai-assistent)
+- [12. Styra Magnus Backup från en AI-assistent](#12-styra-vdbackup-från-en-ai-assistent)
 - [13. Felsökning och vanliga frågor](#13-felsökning-och-vanliga-frågor)
 - [14. Avinstallera](#14-avinstallera)
 
 ---
 
-## 1. Vad VDBackup är
+## 1. Vad Magnus Backup är
 
-VDBackup är en root-modul med ett inbyggt WebUI som säkerhetskopierar och återställer dina appar
+Magnus Backup är en root-modul med ett inbyggt WebUI som säkerhetskopierar och återställer dina appar
 och deras data. Det är utformat som den öppna, root-nativa efterföljaren till Swift Backup,
 Neo-Backup och Android-DataBackup: det syftar till att göra unionen av vad dessa verktyg gör, på ett
 enda ställe, och det kan till och med importera dina befintliga Neo-Backup- och
 Android-DataBackup-säkerhetskopior så att du kan flytta över utan att förlora något.
 
-Den avgörande skillnaden från en vanlig backup-app: VDBackup körs **helt från din
+Den avgörande skillnaden från en vanlig backup-app: Magnus Backup körs **helt från din
 root-hanterares WebUI**, och modulen är redan root. Det finns ingen följeslagarapp att
 installera för kärnfunktionerna, ingen "bevilja su"-fråga att godkänna, och inget att slå
 på. Du öppnar WebUI, väljer vad som ska säkerhetskopieras, och kör det.
 
-Allt VDBackup producerar använder **standardformat** (tar, gzip, zstd, age, zip,
+Allt Magnus Backup producerar använder **standardformat** (tar, gzip, zstd, age, zip,
 restic), så dina säkerhetskopior är aldrig inlåsta i modulen och är aldrig bundna till din
 specifika enhet. Se [avsnitt 11](#11-portabilitet-öppna-säkerhetskopior-på-en-pc).
 
@@ -91,7 +91,7 @@ specifika enhet. Se [avsnitt 11](#11-portabilitet-öppna-säkerhetskopior-på-en
 ## 2. Krav
 
 - **En rootad Android-enhet** hanterad av **KernelSU**, **APatch** eller **Magisk**.
-  VDBackup installeras som en modul från den hanteraren.
+  Magnus Backup installeras som en modul från den hanteraren.
 - Tillräckligt med fritt lagringsutrymme för dina säkerhetskopior (lokala säkerhetskopior ligger under modulens tillstånds-
   katalog, se [avsnitt 3](#3-installation-och-första-körning)).
 - Inget annat. Modulen levereras med alla binärer den behöver (tar, zstd, lz4, rclone,
@@ -104,7 +104,7 @@ när de inte är tillgängliga på din enhet.
 
 ## 3. Installation och första körning
 
-1. Ladda ner den senaste `VD-Backup-vX.Y.zip`-releasen.
+1. Ladda ner den senaste `MAGNUS-BACKUP-vX.Y.zip`-releasen.
 2. I din KernelSU / APatch / Magisk-hanterare, flasha modul-zip:en som vilken annan
    modul som helst.
 3. Den är användbar omedelbart, **ingen omstart behövs**. (En omstart är endast någonsin relevant
@@ -114,17 +114,17 @@ när de inte är tillgängliga på din enhet.
 **Vilken utgåva du laddar ner.** Varje release levereras som flera flashbara zip-utgåvor, så att du
 bara laddar ner det du behöver. Välj en:
 
-- **`VD-Backup-<ver>-universal-full.zip`**: varje CPU-arkitektur och varje binärfil inbäddad,
+- **`MAGNUS-BACKUP-<ver>-universal-full.zip`**: varje CPU-arkitektur och varje binärfil inbäddad,
   inklusive `rclone` (molnleverantörer: Google Drive, S3 och 70+ andra rclone-backends) och
   `restic` (deduplicerade ögonblicksbilder). Helt offline, ingenting laddas någonsin ner.
   Fungerar på vilken enhet som helst. Största nedladdningen.
-- **`VD-Backup-<ver>-universal-lite.zip`**: varje arkitektur, men **utan** de två största
+- **`MAGNUS-BACKUP-<ver>-universal-lite.zip`**: varje arkitektur, men **utan** de två största
   binärfilerna (`rclone` och `restic`). Minsta nedladdningen, gör fortfarande lokala,
   SSH/SFTP- och rsync-säkerhetskopior utan nedladdning, med portabel `age`-kryptering. Första
   gången du använder en molndestination (`rclone`) eller ögonblicksbildsläge (`restic`) erbjuder
   WebUI:t sig att ladda ner det lilla arkitekturspecifika tillägget en gång (verifierat med
   SHA-256) och cachar det, därefter fungerar även de funktionerna.
-- **`VD-Backup-<ver>-<abi>-full.zip`** (en av `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), en
+- **`MAGNUS-BACKUP-<ver>-<abi>-full.zip`** (en av `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), en
   enda arkitektur med varje binärfil inbäddad (samma funktioner som `universal-full` men endast
   för din enhets arkitektur, alltså mindre än `universal-full`).
 
@@ -139,7 +139,7 @@ modulen endast din enhets arkitektur oavsett vilken utgåva du flashar.
 Vid första körningen sår modulen en standardkonfiguration (endast om ingen finns ännu), så att
 dina inställningar bevaras över moduluppdateringar.
 
-**Var tillståndet bor.** VDBackups arbetsdata, din konfiguration, schemalagda jobb,
+**Var tillståndet bor.** Magnus Backups arbetsdata, din konfiguration, schemalagda jobb,
 sparade destinationer, krypterade inloggningsuppgifter, loggar och granskningsspår, och staging-område -
 bor under:
 
@@ -207,11 +207,11 @@ Det grundläggande flödet: öppna **Appar**, välj en app, välj vad som ska in
 ställ in komprimering och (valfritt) kryptering, kör sedan. Förloppet visas live och en
 notis talar om när det är klart.
 
-Medan en säkerhetskopiering eller återställning pågår har dess förloppskort en **Avbryt**-knapp. Att avbryta en säkerhetskopiering stoppar den och tar bort eventuell delvis kopia som den hade påbörjat, så att inget halvskrivet lämnas kvar. Att avbryta en återställning stoppar den också, men appen kan lämnas delvis återställd, så VDBackup varnar dig först, kör återställningen igen för att slutföra.
+Medan en säkerhetskopiering eller återställning pågår har dess förloppskort en **Avbryt**-knapp. Att avbryta en säkerhetskopiering stoppar den och tar bort eventuell delvis kopia som den hade påbörjat, så att inget halvskrivet lämnas kvar. Att avbryta en återställning stoppar den också, men appen kan lämnas delvis återställd, så Magnus Backup varnar dig först, kör återställningen igen för att slutföra.
 
 I säkerhetskopieringsdialogen kan du även välja **mål** för denna kopia, lokal lagring eller valfritt tillagt moln-/fjärrmål, utan att först ändra standardmålet i Inställningar.
 
-VDBackup kör två automatiska skyddsåtgärder under en säkerhetskopiering, båda på som standard i Inställningar. **"Pausa för att svalna när enheten blir varm"** låter ett långt jobb andas och väntar på att enheten ska svalna om den verkligen är het, så att en stor säkerhetskopiering aldrig överhettar telefonen, bara takten ändras, aldrig troheten. **"Kontrollera ledigt utrymme före en batch-säkerhetskopiering"** uppskattar vad en säkerhetskopiering av flera appar behöver och stoppar vid starten, i stället för halvvägs, om lagringen inte skulle rymma den.
+Magnus Backup kör två automatiska skyddsåtgärder under en säkerhetskopiering, båda på som standard i Inställningar. **"Pausa för att svalna när enheten blir varm"** låter ett långt jobb andas och väntar på att enheten ska svalna om den verkligen är het, så att en stor säkerhetskopiering aldrig överhettar telefonen, bara takten ändras, aldrig troheten. **"Kontrollera ledigt utrymme före en batch-säkerhetskopiering"** uppskattar vad en säkerhetskopiering av flera appar behöver och stoppar vid starten, i stället för halvvägs, om lagringen inte skulle rymma den.
 
 ### 5.1 Välja vad som ska säkerhetskopieras
 
@@ -230,12 +230,12 @@ En bra standard för "säkerhetskopiera denna app fullständigt" är att inklude
 bara vill ha datan (till exempel för att flytta en spelsparning) kan du avmarkera APK:n och de
 stora OBB/media-objekten.
 
-VDBackup bevarar också de saker som gör en återställning trogen: SELinux-kontexter,
+Magnus Backup bevarar också de saker som gör en återställning trogen: SELinux-kontexter,
 uid/gid-ägande, fillägen, utökade attribut (xattr) och förmågor.
 
 ### 5.2 Backup-lägen: Full, Snapshot, Mirror
 
-VDBackup erbjuder tre lägen. WebUI förväljer **Fullständig**, vilket är det rätta valet
+Magnus Backup erbjuder tre lägen. WebUI förväljer **Fullständig**, vilket är det rätta valet
 för de flesta.
 
 - **Fullständig**: en komplett, fristående, portabel säkerhetskopia skriven som `tar.zst` (eller
@@ -264,11 +264,11 @@ Du kan välja komprimering för en Full-säkerhetskopia:
   praktiskt taget vilken dator som helst och i de flesta filhanterare, utan något extra att installera.
   Välj detta när du bryr dig mest om att kunna öppna arkivet var som helst.
 
-Om du inte väljer använder VDBackup sin konfigurerade standard (zstd på en förnuftig nivå).
+Om du inte väljer använder Magnus Backup sin konfigurerade standard (zstd på en förnuftig nivå).
 
 ### 5.4 Kryptering
 
-Kryptering är **valfri** och portabel. VDBackup krypterar med **age** med en
+Kryptering är **valfri** och portabel. Magnus Backup krypterar med **age** med en
 lösenfras (scrypt), som valdes specifikt för portabilitet: vilket standard-
 `age`-verktyg som helst på vilket operativsystem som helst kan dekryptera din säkerhetskopia med bara lösenfrasen.
 Kryptering är **aldrig** bunden till din enhets hårdvarunycklar, så en krypterad säkerhetskopia
@@ -299,7 +299,7 @@ säkerhetskopian, så välj en stark, det finns ingen hårdvarunyckel och ingen 
 
 Två säkerhetsalternativ hjälper dig att lita på en säkerhetskopia innan du förlitar dig på den:
 
-- **Verify**: efter skrivning hashar VDBackup om varje arkiv och kontrollerar det mot
+- **Verify**: efter skrivning hashar Magnus Backup om varje arkiv och kontrollerar det mot
   manifestet. Detta är **på som standard för Full**-säkerhetskopior. Om en fil inte matchar
   misslyckas jobbet med ett tydligt fel i stället för att lämna dig med en tyst korrupt
   säkerhetskopia.
@@ -307,7 +307,7 @@ Två säkerhetsalternativ hjälper dig att lita på en säkerhetskopia innan du 
   något**. Använd det för att uppskatta utrymme eller för att kontrollera ditt objekturval innan du kör
   det riktiga.
 
-När en säkerhetskopia går till en **moln**-destination lägger VDBackup till två ytterligare
+När en säkerhetskopia går till en **moln**-destination lägger Magnus Backup till två ytterligare
 skyddsåtgärder. Det kör ett avslutande **checksum-verified**-steg som kontrollerar den uppladdade
 kopian mot originalet på fjärren igen, och låter jobbet misslyckas (i stället för att lämna en
 korrupt kopia i molnet) om de inte matchar. Och före en Full-uppladdning kontrollerar det fjärrens
@@ -352,7 +352,7 @@ samma säkerhetskopia två gånger skapar aldrig dubbletter, och DNS och systemi
 ### 5.7 Fristående säkerhetskopior av mappar och filer
 
 Ibland vill du säkerhetskopiera en vanlig mapp eller fil som inte är en app, en kameramapp, en
-dokumentkatalog, en enskild databas. VDBackup kan säkerhetskopiera **valfri absolut sökväg** på
+dokumentkatalog, en enskild databas. Magnus Backup kan säkerhetskopiera **valfri absolut sökväg** på
 delad lagring eller under `/data`, med samma portabla format som en app-säkerhetskopia: ett
 `tar.zst`-arkiv plus en `manifest.json`, SHA-256-förseglad, med en RECOVERY-notis när du krypterar
 den. Dessa sökvägs-säkerhetskopior hålls separat, under en `.paths`-mapp i din backup-katalog.
@@ -368,13 +368,13 @@ den. Dessa sökvägs-säkerhetskopior hålls separat, under en `.paths`-mapp i d
 ### 5.8 Systemfiler (`/data/adb`)
 
 `/data/adb` är där din root-hanterare förvarar installerade moduler, deras data och deras
-konfiguration, själva root-miljön. VDBackup kan säkerhetskopiera detta, helt eller delvis, så att
+konfiguration, själva root-miljön. Magnus Backup kan säkerhetskopiera detta, helt eller delvis, så att
 du kan ta med din root-uppsättning genom en rensning eller ett ROM-byte.
 
 - **Helt eller selektivt.** Säkerhetskopiera hela `/data/adb`, eller öppna filträdet och välj
   exakt de mappar och filer du vill ha, en halvmarkerad mapp inkluderar bara de barn du bockade i.
 - **Allt stannar i dina händer.** Trädet är neutralt, inget är förvalt eller dolt, förutom
-  VDBackups egna arbetsfiler, som annars bara skulle säkerhetskopiera sig själv. Komprimering och
+  Magnus Backups egna arbetsfiler, som annars bara skulle säkerhetskopiera sig själv. Komprimering och
   kryptering är samma portabla alternativ som för vilken annan säkerhetskopia som helst.
 - **Återställning håller root fungerande.** Varje fil skrivs tillbaka med sin ursprungliga ägare,
   grupp, läge och SELinux-kontext, en fil i taget, över det levande trädet (aldrig en svepande
@@ -382,21 +382,21 @@ du kan ta med din root-uppsättning genom en rensning eller ett ROM-byte.
   fortfarande startar.
 - **Avancerat.** Detta berör root-miljön direkt. Återställning är destruktiv och ber dig bekräfta.
   En selektiv återställning skriver bara tillbaka de sökvägar du valde. Innan den skriver över något
-  tar VDBackup en rollback-ögonblicksbild av exakt de sökvägar den kommer att röra, bevarad utanför
+  tar Magnus Backup en rollback-ögonblicksbild av exakt de sökvägar den kommer att röra, bevarad utanför
   `/data/adb`, så att återställningen kan ångras, och om den ögonblicksbilden inte kan tas stoppar
   återställningen istället för att skriva över oåterkalleligt.
 
 ## 6. Återställa en säkerhetskopia
 
 Öppna **Säkerhetskopior**-fliken, välj den säkerhetskopia du vill ha, och starta återställningen. Eftersom
-återställning är en destruktiv åtgärd ber VDBackup dig **bekräfta** först, och det
+återställning är en destruktiv åtgärd ber Magnus Backup dig **bekräfta** först, och det
 registrerar åtgärden i en lokal granskningslogg.
 
-En återställning är **trogen**: VDBackup raderar appens aktuella tillstånd och extraherar
+En återställning är **trogen**: Magnus Backup raderar appens aktuella tillstånd och extraherar
 säkerhetskopian, så att appen återförs till det **exakta tillstånd** som fångats i den säkerhetskopian
 (inklusive ägande, lägen, SELinux-kontexter och xattr). Det är inte en sammanslagning, det är en
 sann återställning till säkerhetskopians tidpunkt. Eftersom en återställning körs som root
-kontrollerar VDBackup också varje arkiv innan det extraherar något och vägrar ett manipulerat arkiv
+kontrollerar Magnus Backup också varje arkiv innan det extraherar något och vägrar ett manipulerat arkiv
 som försöker skriva utanför sitt mål, så att en modifierad säkerhetskopia aldrig kan skriva över
 resten av ditt system.
 
@@ -420,7 +420,7 @@ Användbara återställningsalternativ:
   paketkälla att se Play-installerade ut, den redigerar systemets paketdatabas (säkerhetskopieras
   först) och träder i kraft efter en omstart.
 - **Återställ som en systemapp**: för en app som var en systemapp, kryssa för **Återställ som en
-  systemapp** på återställningsskärmen. I stället för att installera den till `/data` monterar VDBackup
+  systemapp** på återställningsskärmen. I stället för att installera den till `/data` monterar Magnus Backup
   den säkerhetskopierade APK:n (och dess splits) under `/system`, så att systemet känner igen den som en
   riktig systemapp vid **nästa omstart**, och dess data tillämpas då. En omstart behövs, och en krypterad
   säkerhetskopias data återställs för hand efter den omstarten. Som med vilken app som helst som monteras
@@ -438,12 +438,12 @@ tak för hur många säkerhetskopior som ska behållas per app (kvarhållning) s
 automatiskt.
 
 **Montera en installerad app som en systemapp.** Från en apps säkerhetskopiehistorik förbereder
-**Mount as system** appens APK i en VDBackup-overlay-undermodul så att root-hanteraren serverar den
+**Mount as system** appens APK i en Magnus Backup-overlay-undermodul så att root-hanteraren serverar den
 från `/system/app` (eller `/system/priv-app`), den riktiga `/system`-partitionen rörs aldrig. En privilegierad app får också sin privapp-permissions-tillåtlista skriven automatiskt, så att dess privilegierade behörigheter beviljas på ROM:ar som kräver dem. Med
 **NoMount** på KernelSU tillämpas det live, annars tillämpas det efter en omstart. Detta beror aldrig
 på att NoMount är installerat. Listan **Mounted system apps** på fliken Säkerhetskopior visar varje app
 som monterats på detta sätt, låter dig avmontera en, och kontrollerar om var och en faktiskt är dold i
-**HMA-OSS**. Efter en montering föreslår VDBackup att du döljer appen med **HMA-OSS** och dess
+**HMA-OSS**. Efter en montering föreslår Magnus Backup att du döljer appen med **HMA-OSS** och dess
 monteringssökväg med **SUSFS**, så att en systemapp du lagt till inte avslöjar root.
 
 **Ställ in eller rensa en installerad apps installationskälla.** Från en apps säkerhetskopiehistorik
@@ -498,7 +498,7 @@ standarden), **Endast Wi-Fi** eller **Endast mobildata**. När du begränsar det
 och vägrar köra på fel, så att en Wi-Fi-only-policy aldrig spenderar mobildata.
 Lokala säkerhetskopior påverkas aldrig.
 
-**Behåll en lokal kopia, eller kör enbart fjärr.** När en säkerhetskopia går till en fjärr som VDBackup själv kan lista och hämta tillbaka (Telegram eller en rclone-fjärr) är den **enbart fjärr som standard**: säkerhetskopian laddas upp och inget behålls på denna enhet, vilket sparar utrymme och lämnar inget lokalt spår. Slå på **"Behåll en lokal kopia när en säkerhetskopia går till ett mål"** i Settings för att även behålla kopian på enheten för en omedelbar lokal återställning. Hur som helst kan du få tillbaka en fjärrsäkerhetskopia med **Återställ från molnfjärr** på fliken Backups, som listar dina fjärrsäkerhetskopior och hämtar den du väljer.
+**Behåll en lokal kopia, eller kör enbart fjärr.** När en säkerhetskopia går till en fjärr som Magnus Backup själv kan lista och hämta tillbaka (Telegram eller en rclone-fjärr) är den **enbart fjärr som standard**: säkerhetskopian laddas upp och inget behålls på denna enhet, vilket sparar utrymme och lämnar inget lokalt spår. Slå på **"Behåll en lokal kopia när en säkerhetskopia går till ett mål"** i Settings för att även behålla kopian på enheten för en omedelbar lokal återställning. Hur som helst kan du få tillbaka en fjärrsäkerhetskopia med **Återställ från molnfjärr** på fliken Backups, som listar dina fjärrsäkerhetskopior och hämtar den du väljer.
 
 **Google Drive.** Du har två sätt att nå Google Drive:
 
@@ -510,13 +510,13 @@ Lokala säkerhetskopior påverkas aldrig.
    Google-inloggningen och Drive-uppladdningen. Den installeras **endast när du uttryckligen väljer
    Google Drive-följeslagardestinationen**, aldrig som standard, och den tas bort när
    du inaktiverar den. Den engångs Google-samtyckesskärmen är det enda steget som händer
-   utanför WebUI. När följeslagaren är installerad påminner VDBackup dig om att
+   utanför WebUI. När följeslagaren är installerad påminner Magnus Backup dig om att
    **alltid dölja den med [HMA-OSS](https://github.com/frknkrc44/HMA-OSS)** så att dess närvaro inte avslöjar root eller
-   en upplåst bootloader, och den erbjuder att lägga till den i [HMA-OSS](https://github.com/frknkrc44/HMA-OSS)-listan åt dig. VDBackup påminner dig också, när du har lokala säkerhetskopior, om att dölja säkerhetskopiemappen (/sdcard/VDBackup) med SUSFS av samma skäl.
+   en upplåst bootloader, och den erbjuder att lägga till den i [HMA-OSS](https://github.com/frknkrc44/HMA-OSS)-listan åt dig. Magnus Backup påminner dig också, när du har lokala säkerhetskopior, om att dölja säkerhetskopiemappen (/sdcard/VDBackup) med SUSFS av samma skäl.
 
 ### 7.1 Säkerhetskopiera dina inställningar
 
-Din egen VDBackup-konfiguration, destinationerna, schemana, förinställningarna och sparade inloggningsuppgifter, kan skrivas till en enda fil och tas med till en annan enhet eller återställas efter en ren installation. Under **Inställningar**, i **Säkerhetskopia av inställningar**:
+Din egen Magnus Backup-konfiguration, destinationerna, schemana, förinställningarna och sparade inloggningsuppgifter, kan skrivas till en enda fil och tas med till en annan enhet eller återställas efter en ren installation. Under **Inställningar**, i **Säkerhetskopia av inställningar**:
 
 - **Exportera inställningar** skriver en krypterad fil till `VDBackup/.export`. Den ber alltid om en lösenordsfras, eftersom filen innehåller dina fjärrlösenord.
 - **Importera inställningar** läser tillbaka en sådan fil och slår samman den med den här enheten, utan att ta bort något som redan finns.
@@ -524,7 +524,7 @@ Din egen VDBackup-konfiguration, destinationerna, schemana, förinställningarna
 
 ## 8. Schemaläggning och kvarhållning
 
-VDBackup kan köra säkerhetskopior, och återställningar, automatiskt enligt ett schema. I
+Magnus Backup kan köra säkerhetskopior, och återställningar, automatiskt enligt ett schema. I
 schemaläggaren definierar du ett jobb med:
 
 - ett **mål**: en enda app, en uppsättning appar, eller **alla appar** (minus listan över uteslutna
@@ -582,7 +582,7 @@ säkerhetskopieringsmappen) som du kan bifoga en feedback- eller felrapport.
 Om du kommer från Neo-Backup eller Android-DataBackup behöver du inte börja
 om. Från **Säkerhetskopior**-fliken kan du **importera** dina befintliga säkerhetskopior:
 
-1. Rikta VDBackup mot din befintliga Neo-Backup- eller Android-DataBackup-backup-plats
+1. Rikta Magnus Backup mot din befintliga Neo-Backup- eller Android-DataBackup-backup-plats
    (import-scan listar vad den hittar där).
 2. Välj vilka säkerhetskopior som ska importeras.
 3. Starta importen. Som andra långa operationer körs den frikopplat med live-förlopp.
@@ -594,17 +594,17 @@ behövs, och lösenordet används endast för att dekryptera, lagras aldrig i ko
 ## 10. SSAID (enhetens ANDROID_ID)
 
 SSAID är det per-app `ANDROID_ID`, en identifierare på enhetsnivå som vissa appar läser.
-VDBackup kan säkerhetskopiera och återställa det, men detta är det känsligaste det
+Magnus Backup kan säkerhetskopiera och återställa det, men detta är det känsligaste det
 rör, så det hanteras med extra omsorg:
 
-- **Det är VALFRITT och AV som standard.** VDBackup kommer **aldrig** att fånga eller återställa
+- **Det är VALFRITT och AV som standard.** Magnus Backup kommer **aldrig** att fånga eller återställa
   SSAID om du inte slår på det uttryckligen för det jobbet. WebUI visar en tydligt
   markerad, framhävd "Optional"-notis överallt där SSAID visas (backup, restore och
   import), och det förblir av tills du väljer in.
 - **Det tillämpas endast efter en omstart vid återställning.** Android-inställningsleverantören cachar
   dessa värden, så en återställd SSAID träder i kraft först efter att du startar om enheten.
 - **Det tidigare värdet säkerhetskopieras alltid först.** Innan någon SSAID skrivs över
-  kopierar VDBackup den aktiva `settings_ssaid.xml` byte-för-byte till en tidsstämplad säkerhetskopia
+  kopierar Magnus Backup den aktiva `settings_ssaid.xml` byte-för-byte till en tidsstämplad säkerhetskopia
   (som aldrig raderas automatiskt). Om den säkerhetskopian inte kan göras sker överskrivningen
   inte. För att rulla tillbaka, återställ den sparade filen och starta om.
 
@@ -616,7 +616,7 @@ avsiktligt). För vanliga app- och datasäkerhetskopior behöver du det inte.
 
 Dina säkerhetskopior är **inte inlåsta i den här modulen** och är **aldrig hårdvarubundna**.
 Allt använder standardformat, så du kan öppna en säkerhetskopia på Windows, macOS eller Linux
-utan VDBackup installerat.
+utan Magnus Backup installerat.
 
 En Full-backup-mapp innehåller en `manifest.json` (sanningskällan som beskriver varje
 fil, appversionen och den ursprungliga ägaren/kontexten), APK:erna som `*.apk.zst`, och
@@ -639,9 +639,9 @@ Observera att SELinux-kontexter, uid/gid och lägen lagras inuti tar:en och åte
 endast korrekt när du återställer på Android, på en PC får du fortfarande alla dina filer,
 bara utan att det Android-specifika ägandet upprätthålls.
 
-## 12. Styra VDBackup från en AI-assistent
+## 12. Styra Magnus Backup från en AI-assistent
 
-VDBackup är byggt för att vara vänligt mot AI-assistenter och agenter, inte bara människor. WebUI
+Magnus Backup är byggt för att vara vänligt mot AI-assistenter och agenter, inte bara människor. WebUI
 är endast en klient till ett litet JSON-API, en agent kan administrera **varje** åtgärd
 i modulen utan gränssnitt genom samma API (varje kommando returnerar ett enda JSON-
 objekt, långa operationer körs frikopplat och du pollar deras förlopp, och samma säkerhets-
@@ -691,7 +691,7 @@ bakdörr avsiktligt, lösenfrasen är det som skyddar säkerhetskopian. Håll de
 
 ## 14. Avinstallera
 
-Avinstallera VDBackup som vilken annan modul som helst från din KernelSU- / APatch- / Magisk-hanterare. Avinstallationen **bevarar din uppsättning** och tar bara bort tillfälligt tillstånd, så en senare ominstallation återupptar din konfiguration, dina destinationer och scheman. Den behåller dina säkerhetskopior under `/sdcard/VDBackup` (standardformat, öppningsbara på en PC utan modulen), din konfiguration under `/data/adb/vdbackup`, och dina sparade inloggningsuppgifter, rclone.conf och age-nyckeln under autentiseringskrypterad `/data/misc_ce/0/vdbackup` (låst till den första upplåsningen). För att ta bort något av dessa också, radera den katalogen manuellt efter avinstallationen.
+Avinstallera Magnus Backup som vilken annan modul som helst från din KernelSU- / APatch- / Magisk-hanterare. Avinstallationen **bevarar din uppsättning** och tar bara bort tillfälligt tillstånd, så en senare ominstallation återupptar din konfiguration, dina destinationer och scheman. Den behåller dina säkerhetskopior under `/sdcard/VDBackup` (standardformat, öppningsbara på en PC utan modulen), din konfiguration under `/data/adb/vdbackup`, och dina sparade inloggningsuppgifter, rclone.conf och age-nyckeln under autentiseringskrypterad `/data/misc_ce/0/vdbackup` (låst till den första upplåsningen). För att ta bort något av dessa också, radera den katalogen manuellt efter avinstallationen.
 
 <!-- doc-footer -->
 

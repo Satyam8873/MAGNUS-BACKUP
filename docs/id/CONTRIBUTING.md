@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,14 +27,14 @@
 
 ---
 
-# Berkontribusi ke VDBackup
+# Berkontribusi ke Magnus Backup
 
-Terima kasih sudah membantu! VDBackup dibuat agar mudah untuk dikontribusikan. Panduan ini memberi tahu
+Terima kasih sudah membantu! Magnus Backup dibuat agar mudah untuk dikontribusikan. Panduan ini memberi tahu
 Anda di mana segala sesuatu berada dan beberapa konvensi yang kami ikuti.
 
 ## Sekilas tentang proyek
 
-VDBackup adalah **modul WebUI KernelSU/APatch/Magisk**: skrip shell + WebUI
+Magnus Backup adalah **modul WebUI KernelSU/APatch/Magisk**: skrip shell + WebUI
 vanilla-JS + biner statis per-ABI. Tidak ada aplikasi yang diperlukan untuk fitur inti. Lihat
 [ARCHITECTURE.md](ARCHITECTURE.md) dan [docs/FILE-STRUCTURE.md](FILE-STRUCTURE.md).
 
@@ -54,7 +54,7 @@ Asisten dan agen AI adalah kontributor kelas satu di sini, bukan sekadar pelengk
   [docs/AI-AGENTS.md](AI-AGENTS.md).
 - Patch dengan bantuan AI ditinjau dan diterima dengan syarat yang sama seperti lainnya, berdasarkan
   kebenaran, kejelasan dan konvensi di bawah ini, bukan berdasarkan siapa (atau apa) yang menulisnya.
-- Jika Anda menjalankan VDBackup dari sebuah agen, gunakan keluaran JSON `helper.sh` sebagai
+- Jika Anda menjalankan Magnus Backup dari sebuah agen, gunakan keluaran JSON `helper.sh` sebagai
   kontrak, jangan scrape WebUI.
 - Standar yang sama untuk semua: fitur nyata tidak pernah dilemahkan, rahasia dan data perangkat
   tidak pernah masuk ke repo (lihat [.gitignore](../../.gitignore) yang ketat), dan aksi yang
@@ -63,7 +63,7 @@ Asisten dan agen AI adalah kontributor kelas satu di sini, bukan sekadar pelengk
 ## Penyiapan dev
 
 - Anda butuh perangkat/emulator yang di-root (KernelSU, APatch atau Magisk) untuk menguji.
-- Build zip yang dapat di-flash: `cd module && zip -r9 ../VD-Backup-dev.zip .` lalu flash.
+- Build zip yang dapat di-flash: `cd module && zip -r9 ../MAGNUS-BACKUP-dev.zip .` lalu flash.
 - WebUI ada di `module/webroot/` (buka dari root manager). Backend ada di
   `module/helper.sh` (dispatcher) dan `module/worker.sh` (mesin terlepas).
 - Biner native berada di `module/bin/<abi>/` dan dihasilkan oleh CI

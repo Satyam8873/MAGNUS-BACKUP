@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# Uživatelský průvodce VDBackup
+# Uživatelský průvodce Magnus Backup
 
-Úplný, přívětivý průchod VDBackup, od instalace modulu přes vytvoření
+Úplný, přívětivý průchod Magnus Backup, od instalace modulu přes vytvoření
 vaší první zálohy, její obnovu, odeslání do cloudu, naplánování, až po její otevření
 na PC o roky později. Pokud jste dříve používali Swift Backup, Neo-Backup nebo
 Android-DataBackup, bude vám to povědomé, jen se vše odehrává na jednom
@@ -37,7 +37,7 @@ místě, bez čehokoli, co by bylo potřeba "povolit".
 
 ## Obsah
 
-- [1. Co je VDBackup](#1-co-je-vdbackup)
+- [1. Co je Magnus Backup](#1-co-je-vdbackup)
 - [2. Požadavky](#2-požadavky)
 - [3. Instalace a první spuštění](#3-instalace-a-první-spuštění)
 - [4. Prohlídka WebUI](#4-prohlídka-webui)
@@ -57,26 +57,26 @@ místě, bez čehokoli, co by bylo potřeba "povolit".
 - [9. Migrace dovnitř: import Neo-Backup a Android-DataBackup](#9-migrace-dovnitř-import-neo-backup-a-android-databackup)
 - [10. SSAID (ANDROID_ID zařízení)](#10-ssaid-android_id-zařízení)
 - [11. Přenositelnost: otevírání záloh na PC](#11-přenositelnost-otevírání-záloh-na-pc)
-- [12. Ovládání VDBackup z AI asistenta](#12-ovládání-vdbackup-z-ai-asistenta)
+- [12. Ovládání Magnus Backup z AI asistenta](#12-ovládání-vdbackup-z-ai-asistenta)
 - [13. Řešení problémů a FAQ](#13-řešení-problémů-a-faq)
 - [14. Odinstalace](#14-odinstalace)
 
 ---
 
-## 1. Co je VDBackup
+## 1. Co je Magnus Backup
 
-VDBackup je root modul s vestavěným WebUI, který zálohuje a obnovuje vaše aplikace
+Magnus Backup je root modul s vestavěným WebUI, který zálohuje a obnovuje vaše aplikace
 a jejich data. Je navržen jako otevřený, root-native nástupce Swift Backup,
 Neo-Backup a Android-DataBackup: jeho cílem je dělat sjednocení toho, co tyto nástroje dělají, na
 jednom místě, a dokáže dokonce importovat vaše stávající zálohy Neo-Backup a
 Android-DataBackup, takže se můžete přesunout bez ztráty čehokoli.
 
-Klíčový rozdíl oproti běžné zálohovací aplikaci: VDBackup běží **zcela z WebUI vašeho
+Klíčový rozdíl oproti běžné zálohovací aplikaci: Magnus Backup běží **zcela z WebUI vašeho
 root manažera**, a modul už je root. Není žádná doprovodná aplikace k
 instalaci pro základní funkce, žádná výzva "udělit su" ke schválení, a nic k zapnutí.
 Otevřete WebUI, vyberete, co zálohovat, a spustíte to.
 
-Vše, co VDBackup produkuje, používá **standardní formáty** (tar, gzip, zstd, age, zip,
+Vše, co Magnus Backup produkuje, používá **standardní formáty** (tar, gzip, zstd, age, zip,
 restic), takže vaše zálohy nikdy nejsou uzamčené do modulu a nikdy nejsou vázané na vaše
 konkrétní zařízení. Viz [sekce 11](#11-přenositelnost-otevírání-záloh-na-pc).
 
@@ -91,7 +91,7 @@ konkrétní zařízení. Viz [sekce 11](#11-přenositelnost-otevírání-záloh-
 ## 2. Požadavky
 
 - **Rootnuté Android zařízení** spravované pomocí **KernelSU**, **APatch** nebo **Magisk**.
-  VDBackup se instaluje jako modul z toho manažera.
+  Magnus Backup se instaluje jako modul z toho manažera.
 - Dostatek volného úložiště pro vaše zálohy (lokální zálohy žijí pod stavovým adresářem
   modulu, viz [sekce 3](#3-instalace-a-první-spuštění)).
 - Nic dalšího. Modul přibaluje všechny binárky, které potřebuje (tar, zstd, lz4, rclone,
@@ -104,7 +104,7 @@ a degradují elegantně, když nejsou na vašem zařízení dostupné.
 
 ## 3. Instalace a první spuštění
 
-1. Stáhněte nejnovější release `VD-Backup-vX.Y.zip`.
+1. Stáhněte nejnovější release `MAGNUS-BACKUP-vX.Y.zip`.
 2. Ve svém manažeru KernelSU / APatch / Magisk flashněte zip modulu jako jakýkoli jiný
    modul.
 3. Je použitelný okamžitě, **není potřeba restart**. (Restart je relevantní pouze
@@ -113,16 +113,16 @@ a degradují elegantně, když nejsou na vašem zařízení dostupné.
 
 **Kterou edici stáhnout.** Každé vydání je dodáváno jako několik flashovatelných zip edic, takže si stáhnete jen to, co potřebujete. Vyberte jednu:
 
-- **`VD-Backup-<ver>-universal-full.zip`**: každá architektura CPU a každá binárka zabudovaná, včetně `rclone` (cloudoví poskytovatelé: Google Drive, S3 a 70+ dalších rclone backendů) a `restic` (deduplikované snapshoty). Plně offline, nikdy se nic nestahuje. Funguje na jakémkoli zařízení. Největší stahování.
-- **`VD-Backup-<ver>-universal-lite.zip`**: každá architektura, ale **bez** dvou největších binárek (`rclone` a `restic`). Nejmenší stahování, stále zvládá lokální zálohy a zálohy přes SSH/SFTP a rsync bez jakéhokoli stahování, s přenositelným šifrováním `age`. Při prvním použití cloudového cíle (`rclone`) nebo režimu snapshotů (`restic`) nabídne WebUI jednorázové stažení onoho malého doplňku pro danou architekturu (ověřeného přes SHA-256) a uloží jej do mezipaměti, poté fungují i tyto funkce.
-- **`VD-Backup-<ver>-<abi>-full.zip`** (jedna z `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), jediná architektura s každou binárkou zabudovanou (stejné funkce jako `universal-full`, ale jen pro architekturu vašeho zařízení, takže menší než `universal-full`).
+- **`MAGNUS-BACKUP-<ver>-universal-full.zip`**: každá architektura CPU a každá binárka zabudovaná, včetně `rclone` (cloudoví poskytovatelé: Google Drive, S3 a 70+ dalších rclone backendů) a `restic` (deduplikované snapshoty). Plně offline, nikdy se nic nestahuje. Funguje na jakémkoli zařízení. Největší stahování.
+- **`MAGNUS-BACKUP-<ver>-universal-lite.zip`**: každá architektura, ale **bez** dvou největších binárek (`rclone` a `restic`). Nejmenší stahování, stále zvládá lokální zálohy a zálohy přes SSH/SFTP a rsync bez jakéhokoli stahování, s přenositelným šifrováním `age`. Při prvním použití cloudového cíle (`rclone`) nebo režimu snapshotů (`restic`) nabídne WebUI jednorázové stažení onoho malého doplňku pro danou architekturu (ověřeného přes SHA-256) a uloží jej do mezipaměti, poté fungují i tyto funkce.
+- **`MAGNUS-BACKUP-<ver>-<abi>-full.zip`** (jedna z `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), jediná architektura s každou binárkou zabudovanou (stejné funkce jako `universal-full`, ale jen pro architekturu vašeho zařízení, takže menší než `universal-full`).
 
 Pokud znáte architekturu svého zařízení a chcete vše zabudované, vyberte odpovídající **`<abi>-full`** (většina telefonů je **`arm64-v8a`**). Pokud chcete nejmenší stahování a nevadí vám jednorázové stažení ověřené přes SHA-256 při prvním použití cloudových poskytovatelů (`rclone`) nebo snapshotů (`restic`), vyberte **`universal-lite`**. Pokud chcete vše zabudované bez jakéhokoli stahování (offline / obnova) a nejste si jisti architekturou, vyberte edici **full**. Při instalaci si modul ponechá pouze architekturu vašeho zařízení bez ohledu na to, kterou edici flashnete.
 
 Při prvním spuštění modul nasadí výchozí konfiguraci (pouze pokud ještě žádná neexistuje), takže
 vaše nastavení jsou zachována napříč aktualizacemi modulu.
 
-**Kde žije stav.** Pracovní data VDBackup, vaše konfigurace, naplánované úlohy,
+**Kde žije stav.** Pracovní data Magnus Backup, vaše konfigurace, naplánované úlohy,
 uložené cíle, šifrované přihlašovací údaje, logy a auditní stopa, a staging oblast -
 žijí pod:
 
@@ -191,11 +191,11 @@ Základní tok: otevřete **Aplikace**, vyberte aplikaci, zvolte, co zahrnout, v
 nastavte kompresi a (volitelně) šifrování, poté spusťte. Průběh se objevuje živě a
 notifikace vám řekne, až je hotovo.
 
-Během běhu zálohy nebo obnovení má její karta průběhu tlačítko **Zrušit**. Zrušení zálohy ji zastaví a odstraní jakoukoli částečnou kopii, kterou začala, takže nezůstane nic napůl zapsaného. Zrušení obnovení ji také zastaví, ale aplikace může zůstat částečně obnovená, proto vás VDBackup nejprve varuje, obnovení dokončíte tím, že je spustíte znovu.
+Během běhu zálohy nebo obnovení má její karta průběhu tlačítko **Zrušit**. Zrušení zálohy ji zastaví a odstraní jakoukoli částečnou kopii, kterou začala, takže nezůstane nic napůl zapsaného. Zrušení obnovení ji také zastaví, ale aplikace může zůstat částečně obnovená, proto vás Magnus Backup nejprve varuje, obnovení dokončíte tím, že je spustíte znovu.
 
 V dialogu zálohy můžeš také zvolit **cíl** této zálohy, místní úložiště nebo libovolný přidaný cloudový/vzdálený cíl, bez předchozí změny výchozího cíle v Nastavení.
 
-VDBackup během zálohy spouští dvě automatické pojistky, obě ve výchozím stavu zapnuté v Settings. **"Pozastavit kvůli ochlazení, když se zařízení zahřeje"** nechá dlouhou úlohu nadechnout a počká, až zařízení vychladne, pokud je opravdu horké, takže velká záloha telefon nikdy nepřehřeje, mění se jen tempo, nikdy ne věrnost. **"Před dávkovou zálohou zkontrolovat volné místo"** odhadne, co bude záloha více aplikací potřebovat, a zastaví se na začátku místo v půlce, pokud by se do úložiště nevešla.
+Magnus Backup během zálohy spouští dvě automatické pojistky, obě ve výchozím stavu zapnuté v Settings. **"Pozastavit kvůli ochlazení, když se zařízení zahřeje"** nechá dlouhou úlohu nadechnout a počká, až zařízení vychladne, pokud je opravdu horké, takže velká záloha telefon nikdy nepřehřeje, mění se jen tempo, nikdy ne věrnost. **"Před dávkovou zálohou zkontrolovat volné místo"** odhadne, co bude záloha více aplikací potřebovat, a zastaví se na začátku místo v půlce, pokud by se do úložiště nevešla.
 
 ### 5.1 Výběr toho, co zálohovat
 
@@ -214,12 +214,12 @@ Dobrým výchozím nastavením pro "zálohovat tuto aplikaci kompletně" je zahr
 chcete jen data (například k přesunu uložené hry), můžete odznačit APK a
 velké OBB/media položky.
 
-VDBackup také zachovává věci, které činí obnovu věrnou: SELinux kontexty,
+Magnus Backup také zachovává věci, které činí obnovu věrnou: SELinux kontexty,
 uid/gid vlastnictví, režimy souborů, rozšířené atributy (xattr) a capabilities.
 
 ### 5.2 Režimy zálohy: Full, Snapshot, Mirror
 
-VDBackup nabízí tři režimy. WebUI předvybírá **Úplná**, což je správná volba
+Magnus Backup nabízí tři režimy. WebUI předvybírá **Úplná**, což je správná volba
 pro většinu lidí.
 
 - **Úplná**: úplná, soběstačná, přenosná záloha zapsaná jako `tar.zst` (nebo
@@ -248,11 +248,11 @@ Pro Full zálohu můžete vybrat kompresi:
   prakticky jakémkoli počítači a ve většině správců souborů, bez čehokoli extra k instalaci.
   Zvolte toto, když vám nejvíce záleží na tom, abyste mohli archiv otevřít kdekoli.
 
-Pokud nevyberete, VDBackup použije svůj nakonfigurovaný výchozí (zstd na rozumné úrovni).
+Pokud nevyberete, Magnus Backup použije svůj nakonfigurovaný výchozí (zstd na rozumné úrovni).
 
 ### 5.4 Šifrování
 
-Šifrování je **volitelné** a přenosné. VDBackup šifruje pomocí **age** s použitím
+Šifrování je **volitelné** a přenosné. Magnus Backup šifruje pomocí **age** s použitím
 passphrase (scrypt), což bylo zvoleno specificky pro přenositelnost: jakýkoli standardní
 `age` nástroj na jakémkoli operačním systému dokáže dešifrovat vaši zálohu jen s passphrase.
 Šifrování **nikdy** není vázáno na hardwarové klíče vašeho zařízení, takže šifrovaná záloha
@@ -283,7 +283,7 @@ zálohu, takže zvolte silné, není žádný hardwarový klíč a žádná zadn
 
 Dvě bezpečnostní volby vám pomáhají důvěřovat záloze, než se na ni spolehnete:
 
-- **Verify**: po zápisu VDBackup znovu zahashuje každý archiv a zkontroluje jej vůči
+- **Verify**: po zápisu Magnus Backup znovu zahashuje každý archiv a zkontroluje jej vůči
   manifestu. Toto je **ve výchozím stavu zapnuto pro Full** zálohy. Pokud soubor neodpovídá,
   úloha selže s jasnou chybou místo toho, aby vám zanechala tiše poškozenou
   zálohu.
@@ -291,7 +291,7 @@ Dvě bezpečnostní volby vám pomáhají důvěřovat záloze, než se na ni sp
   čehokoli**. Použijte to k odhadu místa nebo ke kontrole výběru položek před spuštěním
   skutečné věci.
 
-Když záloha směřuje do **cloudového** cíle, VDBackup přidá dvě další pojistky. Provede finální
+Když záloha směřuje do **cloudového** cíle, Magnus Backup přidá dvě další pojistky. Provede finální
 krok **checksum-verified**, který znovu zkontroluje nahranou kopii proti originálu na remotu a
 úlohu nechá selhat (místo aby v cloudu zanechal poškozenou kopii), pokud se neshodují. A před
 nahráváním Full zkontroluje **volné místo** remotu a zavčas se zastaví s jasnou chybou **"not
@@ -334,7 +334,7 @@ znovu aplikují.
 ### 5.7 Samostatné zálohy složek a souborů
 
 Někdy chcete zálohovat prostou složku nebo soubor, který není aplikací, složku fotoaparátu,
-adresář dokumentů, jednu databázi. VDBackup umí zálohovat **libovolnou absolutní cestu** na sdíleném
+adresář dokumentů, jednu databázi. Magnus Backup umí zálohovat **libovolnou absolutní cestu** na sdíleném
 úložišti nebo pod `/data`, se stejným přenositelným formátem jako záloha aplikace: archiv `tar.zst`
 plus `manifest.json`, zapečetěný SHA-256, s poznámkou RECOVERY, když jej zašifrujete. Tyto zálohy
 cest jsou udržovány zvlášť, pod složkou `.paths` ve vašem adresáři záloh.
@@ -350,32 +350,32 @@ cest jsou udržovány zvlášť, pod složkou `.paths` ve vašem adresáři zál
 ### 5.8 Systémové soubory (`/data/adb`)
 
 `/data/adb` je místo, kde váš root manažer uchovává nainstalované moduly, jejich data a jejich
-konfiguraci, samotné rootové prostředí. VDBackup to umí zazálohovat, celé nebo zčásti, takže si
+konfiguraci, samotné rootové prostředí. Magnus Backup to umí zazálohovat, celé nebo zčásti, takže si
 svou root sestavu přenesete přes vymazání nebo změnu ROM.
 
 - **Celé, nebo výběrově.** Zazálohujte celé `/data/adb`, nebo otevřete strom souborů a vyberte přesně
   ty složky a soubory, které chcete, napůl zaškrtnutá složka zahrne jen potomky, které jste zaškrtli.
 - **Vše zůstává ve vašich rukou.** Strom je neutrální, nic není předvybrané ani skryté, kromě vlastních
-  pracovních souborů VDBackupu, které by jinak zálohovaly jen samy sebe. Komprese a šifrování jsou tytéž
+  pracovních souborů Magnus Backupu, které by jinak zálohovaly jen samy sebe. Komprese a šifrování jsou tytéž
   přenositelné volby jako u kterékoli jiné zálohy.
 - **Obnova udrží root funkční.** Každý soubor se zapisuje zpět s původním vlastníkem, skupinou, režimem
   a kontextem SELinux, po jednom souboru, přes živý strom (nikdy plošné vymazání), takže odlišné
   kontexty pod `/data/adb` zůstanou zachovány a váš root manažer stále nabootuje.
 - **Pokročilé.** Toto se dotýká rootového prostředí přímo. Obnova je destruktivní a žádá vás o potvrzení;
-  výběrová obnova zapíše zpět jen cesty, které jste zvolili. Než cokoli přepíše, VDBackup pořídí
+  výběrová obnova zapíše zpět jen cesty, které jste zvolili. Než cokoli přepíše, Magnus Backup pořídí
   snapshot pro rollback přesně těch cest, kterých se dotkne, uchovaný mimo `/data/adb`, takže obnovu
   lze vrátit zpět, a pokud takový snapshot nelze pořídit, obnova se zastaví, místo aby nevratně přepsala.
 
 ## 6. Obnova zálohy
 
 Otevřete záložku **Zálohy**, vyberte zálohu, kterou chcete, a spusťte obnovu. Protože
-obnova je destruktivní akce, VDBackup vás nejprve požádá o **potvrzení**, a
+obnova je destruktivní akce, Magnus Backup vás nejprve požádá o **potvrzení**, a
 zaznamená akci do lokálního auditního logu.
 
-Obnova je **věrná**: VDBackup vymaže aktuální stav aplikace a rozbalí
+Obnova je **věrná**: Magnus Backup vymaže aktuální stav aplikace a rozbalí
 zálohu, takže je aplikace vrácena do **přesného stavu** zachyceného v té záloze
 (včetně vlastnictví, režimů, SELinux kontextů a xattr). Není to sloučení, je to
-pravá obnova do bodu v čase zálohy. Protože obnova běží jako root, VDBackup také zkontroluje
+pravá obnova do bodu v čase zálohy. Protože obnova běží jako root, Magnus Backup také zkontroluje
 každý archiv, než cokoli rozbalí, a odmítne manipulovaný, který se pokouší zapisovat mimo svůj
 cíl, takže upravená záloha nikdy nemůže přepsat zbytek vašeho systému.
 
@@ -398,7 +398,7 @@ Užitečné volby obnovy:
   a zdroj balíčku aplikace vypadajícími jako instalované z Play, upravuje systémovou databázi
   balíčků (nejprve zálohovanou) a projeví se po restartu.
 - **Obnovit jako systémovou aplikaci**: u aplikace, která byla systémová, zaškrtněte na obrazovce
-  obnovy **Obnovit jako systémovou aplikaci**. Místo instalace do `/data` VDBackup připojí
+  obnovy **Obnovit jako systémovou aplikaci**. Místo instalace do `/data` Magnus Backup připojí
   zálohované APK (a jeho splity) pod `/system`, takže ji systém při **příštím restartu** rozpozná
   jako skutečnou systémovou aplikaci a tehdy se použijí její data. Je potřeba jeden restart a data
   šifrované zálohy se po tomto restartu obnoví ručně. Stejně jako u každé aplikace připojené jako
@@ -415,12 +415,12 @@ jste vybrali, a obnovují se jedna po druhé.
 také omezit, kolik záloh na aplikaci zachovat (retence), aby se staré automaticky prořezávaly.
 
 **Připojení nainstalované aplikace jako systémové.** Z historie záloh aplikace **Mount as
-system** připraví APK aplikace do overlay podmodulu VDBackup, aby jej správce root podával
+system** připraví APK aplikace do overlay podmodulu Magnus Backup, aby jej správce root podával
 z `/system/app` (nebo `/system/priv-app`), skutečného oddílu `/system` se to nikdy nedotkne. Privilegovaná aplikace také automaticky dostane zapsán svůj seznam povolení privapp-permissions, takže její privilegovaná oprávnění jsou udělena na ROM, které je vynucují.
 S **NoMount** na KernelSU se to projeví živě, jinak se to projeví po restartu. Toto nikdy
 nezávisí na tom, zda je NoMount nainstalován. Seznam **Připojené systémové aplikace** na kartě Zálohy
 ukazuje každou takto připojenou aplikaci, umožňuje jednu **odpojit** a kontroluje, zda je každá
-skutečně skryta v HMA-OSS. Po připojení VDBackup navrhne skrýt aplikaci pomocí **HMA-OSS** a její
+skutečně skryta v HMA-OSS. Po připojení Magnus Backup navrhne skrýt aplikaci pomocí **HMA-OSS** a její
 přípojnou cestu pomocí **SUSFS**, aby systémová aplikace, kterou jste přidali, neprozradila root.
 
 **Nastavení nebo vymazání zdroje instalace nainstalované aplikace.** Z historie záloh aplikace **Install source** otevře dialog, který ukazuje, co systém aktuálně eviduje jako instalátora aplikace, a upozorní vás, pokud je aplikace prozrazujícím znakem: systémová aplikace, která stále nese instalátor obchodu, což žádná skutečná systémová aplikace nemá. Zdroj můžete **vymazat** (aby vypadala jako skutečná systémová aplikace) nebo jej **nastavit na Play Store** (aby vypadala nainstalovaná z obchodu). Databáze balíčků se nejprve zálohuje a změna se projeví po restartu. Vymazání zdroje je přirozeným pokračováním připojení aplikace jako systémové.
@@ -469,7 +469,7 @@ přenos, manuální nebo naplánovaný, upload nebo obnova, nejprve zkontroluje 
 a odmítne běžet na nesprávném, takže politika pouze-Wi-Fi nikdy neutratí mobilní data.
 Lokální zálohy nejsou nikdy ovlivněny.
 
-**Ponechte si místní kopii, nebo jděte jen-vzdáleně.** Když záloha jde na vzdálený cíl, který si VDBackup umí sám vylistovat a stáhnout zpět (Telegram nebo rclone remote), je **ve výchozím stavu jen-vzdálená**: záloha se nahraje a na tomto zařízení nezůstane nic, což šetří místo a nezanechává žádnou místní stopu. Zapněte v Settings **"Ponechat místní kopii, když záloha míří do cíle"**, abyste kopii navíc ponechali i v zařízení pro okamžitou místní obnovu. Tak či tak můžete vzdálenou zálohu dostat zpět pomocí **Obnovit z cloudového úložiště** v záložce Backups, která vylistuje vaše vzdálené zálohy a stáhne tu, kterou zvolíte.
+**Ponechte si místní kopii, nebo jděte jen-vzdáleně.** Když záloha jde na vzdálený cíl, který si Magnus Backup umí sám vylistovat a stáhnout zpět (Telegram nebo rclone remote), je **ve výchozím stavu jen-vzdálená**: záloha se nahraje a na tomto zařízení nezůstane nic, což šetří místo a nezanechává žádnou místní stopu. Zapněte v Settings **"Ponechat místní kopii, když záloha míří do cíle"**, abyste kopii navíc ponechali i v zařízení pro okamžitou místní obnovu. Tak či tak můžete vzdálenou zálohu dostat zpět pomocí **Obnovit z cloudového úložiště** v záložce Backups, která vylistuje vaše vzdálené zálohy a stáhne tu, kterou zvolíte.
 
 **Google Drive.** Máte dva způsoby, jak se dostat ke Google Drive:
 
@@ -481,13 +481,13 @@ Lokální zálohy nejsou nikdy ovlivněny.
    Google přihlášení a Drive upload. Instaluje se **pouze když explicitně zvolíte
    cíl Google Drive companion**, nikdy ve výchozím stavu, a odebere se, když
    ji zakážete. Jednorázová obrazovka Google souhlasu je jediný krok, který se děje
-   mimo WebUI. Když je companion nainstalován, VDBackup vám připomíná, abyste jej
+   mimo WebUI. Když je companion nainstalován, Magnus Backup vám připomíná, abyste jej
    **vždy skryli pomocí [HMA-OSS](https://github.com/frknkrc44/HMA-OSS)**, aby jeho přítomnost neprozradila root nebo
-   odemčený bootloader, a nabídne přidat jej do seznamu [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) za vás. VDBackup vám také, když máte místní zálohy, připomene skrýt složku se zálohami (/sdcard/VDBackup) pomocí SUSFS ze stejného důvodu.
+   odemčený bootloader, a nabídne přidat jej do seznamu [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) za vás. Magnus Backup vám také, když máte místní zálohy, připomene skrýt složku se zálohami (/sdcard/VDBackup) pomocí SUSFS ze stejného důvodu.
 
 ### 7.1 Záloha vašich nastavení
 
-Samotné nastavení VDBackup, tedy cíle, plány, předvolby a uložené přihlašovací údaje, lze zapsat do jednoho souboru a přenést na jiné zařízení nebo obnovit po čisté instalaci. V **Nastavení**, v části **Záloha nastavení**:
+Samotné nastavení Magnus Backup, tedy cíle, plány, předvolby a uložené přihlašovací údaje, lze zapsat do jednoho souboru a přenést na jiné zařízení nebo obnovit po čisté instalaci. V **Nastavení**, v části **Záloha nastavení**:
 
 - **Exportovat nastavení** zapíše šifrovaný soubor do `VDBackup/.export`. Vždy vyžaduje heslovou frázi, protože soubor obsahuje vaše vzdálená hesla.
 - **Importovat nastavení** takový soubor načte zpět a sloučí jej s tímto zařízením, aniž by odstranil cokoli, co už tam je.
@@ -495,7 +495,7 @@ Samotné nastavení VDBackup, tedy cíle, plány, předvolby a uložené přihla
 
 ## 8. Plánování a retence
 
-VDBackup může spouštět zálohy, i obnovy, automaticky podle rozvrhu. V plánovači
+Magnus Backup může spouštět zálohy, i obnovy, automaticky podle rozvrhu. V plánovači
 definujete úlohu s:
 
 - **cílem úlohy**: jednou aplikací, sadou aplikací nebo **všemi aplikacemi** (bez seznamu
@@ -553,7 +553,7 @@ protokolu (ve složce záloh), který můžete přiložit ke zpětné vazbě neb
 Pokud přicházíte z Neo-Backup nebo Android-DataBackup, nemusíte začínat
 znovu. Ze záložky **Zálohy** můžete **importovat** své stávající zálohy:
 
-1. Nasměrujte VDBackup na umístění vašich stávajících záloh Neo-Backup nebo Android-DataBackup
+1. Nasměrujte Magnus Backup na umístění vašich stávajících záloh Neo-Backup nebo Android-DataBackup
    (import-scan vypíše, co tam najde).
 2. Zvolte, které zálohy importovat.
 3. Spusťte import. Jako jiné dlouhé operace běží oddělený s živým průběhem.
@@ -565,17 +565,17 @@ potřeba, a heslo je použito pouze k dešifrování, nikdy uloženo v příkazo
 ## 10. SSAID (ANDROID_ID zařízení)
 
 SSAID je per-aplikační `ANDROID_ID`, identifikátor na úrovni zařízení, který některé aplikace čtou.
-VDBackup jej dokáže zálohovat a obnovit, ale toto je ta nejcitlivější věc, které se
+Magnus Backup jej dokáže zálohovat a obnovit, ale toto je ta nejcitlivější věc, které se
 dotýká, takže je zpracována s extra péčí:
 
-- **Je VOLITELNÉ a ve výchozím stavu VYPNUTÉ.** VDBackup **nikdy** nezachytí ani neobnoví
+- **Je VOLITELNÉ a ve výchozím stavu VYPNUTÉ.** Magnus Backup **nikdy** nezachytí ani neobnoví
   SSAID, pokud to pro danou úlohu explicitně nezapnete. WebUI zobrazuje jasně
   označené, zvýrazněné oznámení "Optional" všude, kde se SSAID objevuje (backup, restore a
   import), a zůstává vypnuté, dokud se nepřihlásíte.
 - **Při obnově se uplatní až po restartu.** Android settings provider cachuje
   tyto hodnoty, takže obnovené SSAID nabude účinnosti až po restartu zařízení.
 - **Předchozí hodnota je vždy nejprve zálohována.** Před přepsáním jakéhokoli SSAID
-  VDBackup zkopíruje živý `settings_ssaid.xml` byte-za-bytem do zálohy s časovým razítkem
+  Magnus Backup zkopíruje živý `settings_ssaid.xml` byte-za-bytem do zálohy s časovým razítkem
   (která není nikdy automaticky smazána). Pokud tuto bezpečnostní kopii nelze vytvořit, přepsání
   se neuskuteční. K rollbacku obnovte ten uložený soubor a restartujte.
 
@@ -587,7 +587,7 @@ záměrně). Pro běžné zálohy aplikací a dat ho nepotřebujete.
 
 Vaše zálohy **nejsou uzamčené do tohoto modulu** a **nikdy nejsou vázané na hardware**.
 Vše používá standardní formáty, takže zálohu můžete otevřít na Windows, macOS nebo Linux
-bez nainstalovaného VDBackup.
+bez nainstalovaného Magnus Backup.
 
 Složka Full zálohy obsahuje `manifest.json` (zdroj pravdy popisující každý
 soubor, verzi aplikace a původního vlastníka/kontext), APK jako `*.apk.zst`, a
@@ -610,9 +610,9 @@ Všimněte si, že SELinux kontexty, uid/gid a režimy jsou uloženy uvnitř tar
 správně znovu aplikovány, pouze když obnovujete na Androidu, na PC stále dostanete všechny své soubory,
 jen bez vynucování Android-specifického vlastnictví.
 
-## 12. Ovládání VDBackup z AI asistenta
+## 12. Ovládání Magnus Backup z AI asistenta
 
-VDBackup je postaven tak, aby byl přívětivý k AI asistentům a agentům, nejen k lidem. WebUI
+Magnus Backup je postaven tak, aby byl přívětivý k AI asistentům a agentům, nejen k lidem. WebUI
 je jen jedním klientem malého JSON API, agent dokáže spravovat **každou** akci
 modulu bezhlavě přes to samé API (každý příkaz vrací jeden JSON
 objekt, dlouhé operace běží oddělené a vy se dotazujete na jejich průběh, a platí stejné bezpečnostní
@@ -662,7 +662,7 @@ pro obnovu, záměrně, passphrase je to, co chrání zálohu. Uchovejte ji v be
 
 ## 14. Odinstalace
 
-Odinstalujte VDBackup jako kterýkoli jiný modul ze správce KernelSU / APatch / Magisk. Odinstalace **zachová vaše nastavení** a odstraní jen přechodný stav, takže pozdější přeinstalace převezme vaši konfiguraci, cíle a plány. Ponechá vaše zálohy v `/sdcard/VDBackup` (standardní formáty, otevíratelné na PC bez modulu), vaši konfiguraci v `/data/adb/vdbackup` a vaše uložené přihlašovací údaje, rclone.conf a klíč age v úložišti šifrovaném přihlašovacími údaji `/data/misc_ce/0/vdbackup` (zamčeno až do prvního odemknutí). Chcete-li některý z nich také odstranit, smažte po odinstalaci příslušný adresář ručně.
+Odinstalujte Magnus Backup jako kterýkoli jiný modul ze správce KernelSU / APatch / Magisk. Odinstalace **zachová vaše nastavení** a odstraní jen přechodný stav, takže pozdější přeinstalace převezme vaši konfiguraci, cíle a plány. Ponechá vaše zálohy v `/sdcard/VDBackup` (standardní formáty, otevíratelné na PC bez modulu), vaši konfiguraci v `/data/adb/vdbackup` a vaše uložené přihlašovací údaje, rclone.conf a klíč age v úložišti šifrovaném přihlašovacími údaji `/data/misc_ce/0/vdbackup` (zamčeno až do prvního odemknutí). Chcete-li některý z nich také odstranit, smažte po odinstalaci příslušný adresář ručně.
 
 <!-- doc-footer -->
 

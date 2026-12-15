@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,14 +27,14 @@
 
 ---
 
-# المساهمة في VDBackup
+# المساهمة في Magnus Backup
 
-شكرا على مساعدتك! صُمم VDBackup ليكون سهل المساهمة. يرشدك هذا الدليل
+شكرا على مساعدتك! صُمم Magnus Backup ليكون سهل المساهمة. يرشدك هذا الدليل
 إلى مواضع الأشياء والأعراف القليلة التي نتبعها.
 
 ## المشروع في لمحة
 
-VDBackup هو **وحدة WebUI لـ KernelSU/APatch/Magisk**: نصوص صدفية + واجهة
+Magnus Backup هو **وحدة WebUI لـ KernelSU/APatch/Magisk**: نصوص صدفية + واجهة
 WebUI بـ vanilla-JS + ملفات تنفيذية ساكنة لكل ABI. لا حاجة إلى تطبيق للميزات الأساسية. انظر
 [ARCHITECTURE.md](ARCHITECTURE.md) و[docs/FILE-STRUCTURE.md](FILE-STRUCTURE.md).
 
@@ -54,7 +54,7 @@ Android-DataBackup**: اتحاد ميزاتها تحت رخصة AGPLv3، مع ا
   [docs/AI-AGENTS.md](AI-AGENTS.md).
 - تُراجع الرقع المدعومة بالذكاء الاصطناعي وتُقبل بالشروط ذاتها كأي رقعة أخرى, بحسب
   الصحة والوضوح والأعراف أدناه، لا بحسب من (أو ما) كتبها.
-- إذا كنت تقود VDBackup من وكيل، فاستخدم مخرجات JSON لـ `helper.sh`
+- إذا كنت تقود Magnus Backup من وكيل، فاستخدم مخرجات JSON لـ `helper.sh`
   بوصفها العقد؛ لا تكشط واجهة WebUI.
 - المعيار ذاته للجميع: الميزات الحقيقية لا تُضعَف أبدا، والأسرار وبيانات الجهاز
   لا تدخل المستودع أبدا (انظر [.gitignore](../../.gitignore) الصارم)، وتبقى
@@ -63,7 +63,7 @@ Android-DataBackup**: اتحاد ميزاتها تحت رخصة AGPLv3، مع ا
 ## إعداد التطوير
 
 - تحتاج إلى جهاز/محاكي مروَّت (KernelSU أو APatch أو Magisk) للاختبار.
-- ابن الملف المضغوط القابل للفلاش: `cd module && zip -r9 ../VD-Backup-dev.zip .` ثم افلشه.
+- ابن الملف المضغوط القابل للفلاش: `cd module && zip -r9 ../MAGNUS-BACKUP-dev.zip .` ثم افلشه.
 - واجهة WebUI موجودة في `module/webroot/` (افتحها من مدير الجذر). الخلفية هي
   `module/helper.sh` (الموزع) و`module/worker.sh` (المحرك المنفصل).
 - الملفات التنفيذية الأصيلة تقيم في `module/bin/<abi>/` وتنتجها CI

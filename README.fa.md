@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -23,17 +23,17 @@
   ======================================================================
 -->
 
-# VD Backup
+# Magnus Backup
 
 <p align="center">
-  <img src="module/webroot/assets/logo-wordmark.png" alt="VD Backup" width="320">
+  <img src="module/webroot/assets/logo-wordmark.png" alt="Magnus Backup" width="320">
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases/latest"><img src="https://img.shields.io/github/v/release/VD171/VD-Backup?label=release&color=0969da" alt="Release"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases/latest"><img src="https://img.shields.io/github/v/release/Satyam8873/MAGNUS-BACKUP?label=release&color=0969da" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-1a7f37" alt="License"></a>
-  <a href="https://github.com/VD171/VD-Backup/releases"><img src="https://img.shields.io/github/downloads/VD171/VD-Backup/total?label=downloads&color=8250df" alt="Downloads"></a>
-  <a href="https://github.com/VD171/VD-Backup/stargazers"><img src="https://img.shields.io/github/stars/VD171/VD-Backup?color=d29922" alt="Stars"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases"><img src="https://img.shields.io/github/downloads/Satyam8873/MAGNUS-BACKUP/total?label=downloads&color=8250df" alt="Downloads"></a>
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/stargazers"><img src="https://img.shields.io/github/stars/Satyam8873/MAGNUS-BACKUP?color=d29922" alt="Stars"></a>
 </p>
 
 <p align="center">
@@ -42,13 +42,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VD171/VD-Backup/releases">Releases</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/fa-Home">Wiki</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/fa-USER-GUIDE">راهنمای کاربر</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/fa-AI-AGENTS">عامل‌های هوش مصنوعی</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/fa-ARCHITECTURE">معماری</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/fa-BINARIES">باینری‌های همراه</a> ·
-  <a href="https://github.com/VD171/VD-Backup/wiki/fa-CHANGELOG">تغییرات</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/releases">Releases</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-Home">Wiki</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-USER-GUIDE">راهنمای کاربر</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-AI-AGENTS">عامل‌های هوش مصنوعی</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-ARCHITECTURE">معماری</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-BINARIES">باینری‌های همراه</a> ·
+  <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-CHANGELOG">تغییرات</a> ·
   <a href="https://xdaforums.com/t/VD-Backup.4807267/">XDA thread</a>
 </p>
 
@@ -64,7 +64,7 @@
 
 ## چرا
 
-VDBackup یک **ماژول WebUI** روت‌شده است که از برنامه‌ها و داده‌هایشان پشتیبان می‌گیرد و آن‌ها را
+Magnus Backup یک **ماژول WebUI** روت‌شده است که از برنامه‌ها و داده‌هایشان پشتیبان می‌گیرد و آن‌ها را
 بازیابی می‌کند، **بدون برنامهٔ همراه برای قابلیت‌های اصلی**: چون خودِ ماژول روت است، چیزی برای
 "اجازه دادن" وجود ندارد. هدفش پوشش هر کاری است که برنامه‌های محبوب پشتیبان‌گیری انجام می‌دهند،
 در یک جا، با یک WebUI تمیز.
@@ -114,7 +114,7 @@ Android-DataBackup** طراحی شده است: اجتماعِ کاری که آن
 
 ## عامل‌های هوش مصنوعی
 
-VDBackup طوری ساخته شده که نه‌فقط برای مردم، بلکه برای دستیارها و عامل‌های هوش مصنوعی نیز
+Magnus Backup طوری ساخته شده که نه‌فقط برای مردم، بلکه برای دستیارها و عامل‌های هوش مصنوعی نیز
 پذیرا باشد. موتور JSON صحبت می‌کند (هر فعلِ `helper.sh` یک شیء JSON واحد برمی‌گرداند)، و کد،
 مستندات و ساختار فایل برای خواندنِ ماشینی چیده شده‌اند، و مشارکت‌های یاری‌شده با هوش مصنوعی مانند
 هر مشارکت دیگری بازبینی و پذیرفته می‌شوند. یک عامل می‌تواند **هر** عملِ ماژول را بدون رابط از طریق
@@ -124,17 +124,17 @@ VDBackup طوری ساخته شده که نه‌فقط برای مردم، بل�
 
 ## نصب
 
-1. آخرین `VD-Backup-vX.Y.zip` را از [نسخه‌ها](https://github.com/VD171/VD-Backup/releases) دانلود کنید.
+1. آخرین `MAGNUS-BACKUP-vX.Y.zip` را از [نسخه‌ها](https://github.com/Satyam8873/MAGNUS-BACKUP/releases) دانلود کنید.
 2. آن را در مدیرِ KernelSU / APatch / Magisk فلش کنید, بی‌درنگ قابل استفاده، بدون نیاز به راه‌اندازی مجدد.
 3. **WebUI** ماژول را باز کنید تا پشتیبان‌ها را پیکربندی و اجرا کنید. همین.
 
-**نسخه‌ها.** هر انتشار شامل شش فایل zip است. `universal-full`, همهٔ معماری‌ها و همهٔ باینری‌ها به‌صورت تعبیه‌شده (شامل `rclone` برای ارائه‌دهندگان ابری و `restic` برای عکس‌های فوری)، کاملاً آفلاین و هرگز چیزی دانلود نمی‌شود، روی هر دستگاهی کار می‌کند، بزرگ‌ترین. `universal-lite`, همهٔ معماری‌ها بدون دو باینری بزرگ‌تر (`rclone`، `restic`)، کوچک‌ترین؛ همچنان پشتیبان‌گیری محلی، SSH/SFTP و `rsync` را بدون هیچ دانلودی انجام می‌دهد، و نخستین باری که از یک مقصد ابری (`rclone`) یا حالت عکس فوری (`restic`) استفاده کنید، پیشنهاد می‌دهد آن افزونهٔ کوچکِ مخصوص معماری را یک بار دانلود کند (تأییدشده با SHA-256) و آن را کَش می‌کند، تا آن قابلیت‌ها نیز کار کنند. `<abi>-full` (`arm64-v8a`، `armeabi-v7a`، `x86`، `x86_64`), یک معماری واحد با همهٔ باینری‌ها به‌صورت تعبیه‌شده، کوچک‌تر از `universal-full`. معماری خود را می‌دانید؟ `<abi>-full` را انتخاب کنید؛ کوچک‌ترین را می‌خواهید و با یک دانلود یک‌باره برای ابر یا عکس‌های فوری مشکلی ندارید؟ `universal-lite`؛ همه‌چیز را تعبیه‌شده و بدون هیچ دانلودی می‌خواهید (آفلاین / بازیابی)؟ یک نسخهٔ full. [نسخه‌ها](https://github.com/VD171/VD-Backup/releases) را ببینید.
+**نسخه‌ها.** هر انتشار شامل شش فایل zip است. `universal-full`, همهٔ معماری‌ها و همهٔ باینری‌ها به‌صورت تعبیه‌شده (شامل `rclone` برای ارائه‌دهندگان ابری و `restic` برای عکس‌های فوری)، کاملاً آفلاین و هرگز چیزی دانلود نمی‌شود، روی هر دستگاهی کار می‌کند، بزرگ‌ترین. `universal-lite`, همهٔ معماری‌ها بدون دو باینری بزرگ‌تر (`rclone`، `restic`)، کوچک‌ترین؛ همچنان پشتیبان‌گیری محلی، SSH/SFTP و `rsync` را بدون هیچ دانلودی انجام می‌دهد، و نخستین باری که از یک مقصد ابری (`rclone`) یا حالت عکس فوری (`restic`) استفاده کنید، پیشنهاد می‌دهد آن افزونهٔ کوچکِ مخصوص معماری را یک بار دانلود کند (تأییدشده با SHA-256) و آن را کَش می‌کند، تا آن قابلیت‌ها نیز کار کنند. `<abi>-full` (`arm64-v8a`، `armeabi-v7a`، `x86`، `x86_64`), یک معماری واحد با همهٔ باینری‌ها به‌صورت تعبیه‌شده، کوچک‌تر از `universal-full`. معماری خود را می‌دانید؟ `<abi>-full` را انتخاب کنید؛ کوچک‌ترین را می‌خواهید و با یک دانلود یک‌باره برای ابر یا عکس‌های فوری مشکلی ندارید؟ `universal-lite`؛ همه‌چیز را تعبیه‌شده و بدون هیچ دانلودی می‌خواهید (آفلاین / بازیابی)؟ یک نسخهٔ full. [نسخه‌ها](https://github.com/Satyam8873/MAGNUS-BACKUP/releases) را ببینید.
 
 تازه‌واردید؟ [راهنمای کاربر](docs/USER-GUIDE.md) شما را از نصب تا بازیابی همراهی می‌کند.
 
 ## امنیت
 
-VDBackup با دسترسی root اجرا می‌شود و داده‌های برنامه‌های شما و به‌صورت اختیاری اعتبارنامه‌ها و گذرواژه‌های رمزگذاری شما را مدیریت می‌کند؛ یک پشتیبان می‌تواند داده‌های حساس داشته باشد، پس آن را با یک گذرواژه محافظت کنید و در جایی که به آن اعتماد دارید نگه دارید. اعتبارنامه‌ها در حالت سکون به‌صورت رمزگذاری‌شده ذخیره می‌شوند، هرگز به‌صورت متن ساده، و رمزگذاری هرگز به سخت‌افزار دستگاه گره نمی‌خورد، بنابراین این گذرواژه است که از یک پشتیبان رمزگذاری‌شده محافظت می‌کند. آسیب‌پذیری را مطابق [SECURITY.md](SECURITY.md) گزارش کنید.
+Magnus Backup با دسترسی root اجرا می‌شود و داده‌های برنامه‌های شما و به‌صورت اختیاری اعتبارنامه‌ها و گذرواژه‌های رمزگذاری شما را مدیریت می‌کند؛ یک پشتیبان می‌تواند داده‌های حساس داشته باشد، پس آن را با یک گذرواژه محافظت کنید و در جایی که به آن اعتماد دارید نگه دارید. اعتبارنامه‌ها در حالت سکون به‌صورت رمزگذاری‌شده ذخیره می‌شوند، هرگز به‌صورت متن ساده، و رمزگذاری هرگز به سخت‌افزار دستگاه گره نمی‌خورد، بنابراین این گذرواژه است که از یک پشتیبان رمزگذاری‌شده محافظت می‌کند. آسیب‌پذیری را مطابق [SECURITY.md](SECURITY.md) گزارش کنید.
 
 ## ساخت
 
@@ -151,7 +151,7 @@ VDBackup با دسترسی root اجرا می‌شود و داده‌های بر
 
 ## به‌روزرسانی‌های تدریجی (VDLU)
 
-VD Backup با موتور **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** عرضه می‌شود (تعبیه‌شده در `vdlu/`): ماژول با گرفتن فقط فایل‌هایی که تغییر کرده‌اند خود را به‌روز می‌کند (بلاب‌های آدرس‌دهی‌شده بر پایهٔ محتوا + یک `manifest.json` امضاشده)، به جای دانلود دوبارهٔ کل `.zip`. نمایه **سخت‌سازی‌شده**: امضای ed25519 اجباری است و بازگشت به نسخهٔ پایین‌تر مسدود می‌شود؛ `.zip` کامل همچنان به‌عنوان جایگزین معتبر می‌ماند.
+Magnus Backup با موتور **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate) (VDLU)** عرضه می‌شود (تعبیه‌شده در `vdlu/`): ماژول با گرفتن فقط فایل‌هایی که تغییر کرده‌اند خود را به‌روز می‌کند (بلاب‌های آدرس‌دهی‌شده بر پایهٔ محتوا + یک `manifest.json` امضاشده)، به جای دانلود دوبارهٔ کل `.zip`. نمایه **سخت‌سازی‌شده**: امضای ed25519 اجباری است و بازگشت به نسخهٔ پایین‌تر مسدود می‌شود؛ `.zip` کامل همچنان به‌عنوان جایگزین معتبر می‌ماند.
 
 - **فقط LIVE** (بدون راه‌اندازی مجدد): به‌روزرسانی‌ها در بوت بعدی از طریق `service.sh` در پس‌زمینه اعمال می‌شوند، و وقتی هیچ feed در دسترس نباشد کاری انجام نمی‌دهند.
 - **وضعیت** در `/data/adb/vdbackup/vdlu/`، بیرون از ماژول، تا پس از فلش مجدد باقی بماند.
@@ -159,14 +159,14 @@ VD Backup با موتور **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate
 
 ## مستندات
 
-- **[ویکی](https://github.com/VD171/VD-Backup/wiki/fa-Home)**: مستندات، قابل مرور به‌صورت آنلاین.
-- **[راهنمای کاربر](https://github.com/VD171/VD-Backup/wiki/fa-USER-GUIDE)**: سرتاسری، از نصب تا بازیابی.
-- **[عامل‌های هوش مصنوعی](https://github.com/VD171/VD-Backup/wiki/fa-AI-AGENTS)**: هر عمل را بدون رابط از طریق API مبتنی بر JSON هدایت کنید.
-- **[معماری](https://github.com/VD171/VD-Backup/wiki/fa-ARCHITECTURE)** و **[ساختار فایل](https://github.com/VD171/VD-Backup/wiki/fa-FILE-STRUCTURE)**: چگونه کار می‌کند.
-- **[باینری‌های همراه](https://github.com/VD171/VD-Backup/wiki/fa-BINARIES)**: منشأ و SHA-256 هر باینری از پیش‌کامپایل‌شده، برای حسابرسی کامل.
-- **[بازیابی](https://github.com/VD171/VD-Backup/wiki/fa-RECOVERY)**: یک پشتیبان را روی رایانه و بدون ماژول باز و رمزگشایی کنید.
-- **[مشارکت](https://github.com/VD171/VD-Backup/wiki/fa-CONTRIBUTING)** و **[امنیت](https://github.com/VD171/VD-Backup/wiki/fa-SECURITY)**.
-- **[تغییرات](https://github.com/VD171/VD-Backup/wiki/fa-CHANGELOG)** و **[مرامنامه](https://github.com/VD171/VD-Backup/wiki/fa-CODE_OF_CONDUCT)**.
+- **[ویکی](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-Home)**: مستندات، قابل مرور به‌صورت آنلاین.
+- **[راهنمای کاربر](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-USER-GUIDE)**: سرتاسری، از نصب تا بازیابی.
+- **[عامل‌های هوش مصنوعی](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-AI-AGENTS)**: هر عمل را بدون رابط از طریق API مبتنی بر JSON هدایت کنید.
+- **[معماری](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-ARCHITECTURE)** و **[ساختار فایل](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-FILE-STRUCTURE)**: چگونه کار می‌کند.
+- **[باینری‌های همراه](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-BINARIES)**: منشأ و SHA-256 هر باینری از پیش‌کامپایل‌شده، برای حسابرسی کامل.
+- **[بازیابی](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-RECOVERY)**: یک پشتیبان را روی رایانه و بدون ماژول باز و رمزگشایی کنید.
+- **[مشارکت](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-CONTRIBUTING)** و **[امنیت](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-SECURITY)**.
+- **[تغییرات](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-CHANGELOG)** و **[مرامنامه](https://github.com/Satyam8873/MAGNUS-BACKUP/wiki/fa-CODE_OF_CONDUCT)**.
 
 <!-- /vd-docs -->
 
@@ -202,7 +202,7 @@ VD Backup با موتور **[VDLiveUpdate](https://github.com/VD171/VDLiveUpdate
 
 ## علائم تجاری
 
-VD Backup یک پروژهٔ مستقل و غیررسمی است. این پروژه به Google LLC یا هیچ فروشندهٔ دیگری وابسته نیست و مورد تأیید یا پشتیبانی مالی آن‌ها نیز قرار ندارد. "Google Drive"، "Android" و نام‌ها و نشان‌های مرتبط، علامت‌های تجاری صاحبان مربوط به خود هستند. VD Backup روی دستگاه شما اجرا می‌شود و فقط در مقصدهایی که پیکربندی می‌کنید بارگذاری می‌کند.
+Magnus Backup یک پروژهٔ مستقل و غیررسمی است. این پروژه به Google LLC یا هیچ فروشندهٔ دیگری وابسته نیست و مورد تأیید یا پشتیبانی مالی آن‌ها نیز قرار ندارد. "Google Drive"، "Android" و نام‌ها و نشان‌های مرتبط، علامت‌های تجاری صاحبان مربوط به خود هستند. Magnus Backup روی دستگاه شما اجرا می‌شود و فقط در مقصدهایی که پیکربندی می‌کنید بارگذاری می‌کند.
 
 ## Tags
 

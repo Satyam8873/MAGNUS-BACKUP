@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,7 +27,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>VDBackup</title>
+  <title>Magnus Backup</title>
   <link rel="icon" href="assets/logo-icon.svg">
   <script src="ns.js"></script>
   <script src="boot.js"></script>
@@ -38,9 +38,9 @@
 </head>
 <body>
   <header class="topbar">
-    <img class="logo" src="assets/logo-icon.svg" alt="VDBackup">
+    <img class="logo" src="assets/logo-icon.svg" alt="Magnus Backup">
     <div class="brand">
-      <h1>VDBackup</h1>
+      <h1>Magnus Backup</h1>
       <span class="ver" id="ver"></span>
     </div>
     <span class="spacer"></span>
@@ -396,11 +396,11 @@
         <div class="field check">
           <input type="checkbox" class="switch" id="set-thermal"><span data-i18n="settings_thermal">Pause to cool down when the device gets hot</span>
         </div>
-        <div class="muted" data-i18n="settings_thermal_hint">During a long backup, VDBackup waits a moment between apps if the device is running hot, so a big batch cannot overheat it. On by default.</div>
+        <div class="muted" data-i18n="settings_thermal_hint">During a long backup, Magnus Backup waits a moment between apps if the device is running hot, so a big batch cannot overheat it. On by default.</div>
         <div class="field check">
           <input type="checkbox" class="switch" id="set-space-preflight"><span data-i18n="settings_space_preflight">Check free space before a batch backup</span>
         </div>
-        <div class="muted" data-i18n="settings_space_preflight_hint">Before backing up many apps to local storage, VDBackup estimates whether they fit and stops up front with a clear message if not, instead of filling the disk partway through. On by default.</div>
+        <div class="muted" data-i18n="settings_space_preflight_hint">Before backing up many apps to local storage, Magnus Backup estimates whether they fit and stops up front with a clear message if not, instead of filling the disk partway through. On by default.</div>
       </div>
 
       <div class="card">
@@ -609,19 +609,19 @@
 
     <section id="about" class="panel about">
       <div class="about-hero">
-        <img src="assets/logo-icon.svg" alt="VDBackup">
+        <img src="assets/logo-icon.svg" alt="Magnus Backup">
         <div>
-          <div class="n">VDBackup</div>
+          <div class="n">Magnus Backup</div>
           <div class="v" id="about-ver"></div>
         </div>
       </div>
       <p data-i18n="about_what">Full app and data backup and restore as root, driven entirely from a WebUI. The open, root-native successor to Swift Backup, Neo-Backup and Android-DataBackup.</p>
       <h2 class="section-head"><span class="sh-ic"><svg viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 5.66 0l2.5-2.5a4 4 0 0 0-5.66-5.66l-1.2 1.2"/><path d="M14 11a4 4 0 0 0-5.66 0l-2.5 2.5a4 4 0 0 0 5.66 5.66l1.2-1.2"/></svg></span><span class="sh-t" data-i18n="about_links">Project</span></h2>
       <div class="links">
-        <a href="https://github.com/VD171/VD-Backup"><span class="k">GitHub</span><span class="val">github.com/VD171/VD-Backup</span></a>
-        <a href="https://github.com/VD171/VD-Backup/wiki"><span class="k" data-i18n="about_wiki">Wiki &amp; docs</span><span class="val">github.com/VD171/VD-Backup/wiki</span></a>
+        <a href="https://github.com/Satyam8873/MAGNUS-BACKUP"><span class="k">GitHub</span><span class="val">github.com/Satyam8873/MAGNUS-BACKUP</span></a>
+        <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/wiki"><span class="k" data-i18n="about_wiki">Wiki &amp; docs</span><span class="val">github.com/Satyam8873/MAGNUS-BACKUP/wiki</span></a>
         <a href="https://xdaforums.com/t/VD-Backup.4807267/"><span class="k">XDA</span><span class="val">xdaforums.com/t/VD-Backup.4807267</span></a>
-        <a href="https://github.com/VD171/VD-Backup/blob/main/docs/BINARIES.md"><span class="k" data-i18n="about_binaries">Bundled binaries (audit)</span><span class="val">docs/BINARIES.md</span></a>
+        <a href="https://github.com/Satyam8873/MAGNUS-BACKUP/blob/main/docs/BINARIES.md"><span class="k" data-i18n="about_binaries">Bundled binaries (audit)</span><span class="val">docs/BINARIES.md</span></a>
         <a href="https://t.me/VD_Priv8"><span class="k">Telegram</span><span class="val">@VD_Priv8</span></a>
         <a href="https://t.me/Priv8_VD"><span class="k" data-i18n="about_channel">Channel</span><span class="val">@Priv8_VD</span></a>
         <a href="https://discord.com/users/1296831918989639721"><span class="k">Discord</span><span class="val">@VD.Priv8</span></a>
@@ -641,8 +641,8 @@
       </div>
       <button id="prov-open" class="btn block" data-i18n="about_prov_btn">View bundled-binary manifest</button>
       <h2 class="section-head"><span class="sh-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="sh-t" data-i18n="about_disclaimer">Disclaimer</span></h2>
-      <p class="muted" data-i18n="about_disclaimer_safety">VD Backup is free software provided as is, with no warranty of any kind. Restoring overwrites what is currently on your device and can cause data loss, so review each operation before you run it and keep your own copy of anything you cannot afford to lose. Your backups contain your personal data, so store them somewhere you trust.</p>
-      <p class="muted" data-i18n="about_disclaimer_tm">VD Backup is an independent, unofficial project. It is not affiliated with, endorsed by, or sponsored by Google LLC or any other vendor. "Google Drive", "Android" and related names and logos are trademarks of their respective owners. VD Backup runs on your device and uploads only to the destinations you configure.</p>
+      <p class="muted" data-i18n="about_disclaimer_safety">Magnus Backup is free software provided as is, with no warranty of any kind. Restoring overwrites what is currently on your device and can cause data loss, so review each operation before you run it and keep your own copy of anything you cannot afford to lose. Your backups contain your personal data, so store them somewhere you trust.</p>
+      <p class="muted" data-i18n="about_disclaimer_tm">Magnus Backup is an independent, unofficial project. It is not affiliated with, endorsed by, or sponsored by Google LLC or any other vendor. "Google Drive", "Android" and related names and logos are trademarks of their respective owners. Magnus Backup runs on your device and uploads only to the destinations you configure.</p>
       <div class="foot" data-i18n="about_foot">GNU AGPL-3.0-or-later. Copyright (C) 2026 VD171</div>
     </section>
 
@@ -901,7 +901,7 @@
     </div>
   </div>
 
-  <!-- mount an installed app as a system app (systemless, via a VDBackup sub-module) -->
+  <!-- mount an installed app as a system app (systemless, via a Magnus Backup sub-module) -->
   <div id="sysmount-modal" class="modal" hidden role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-title" data-i18n="ui_sysmount_title">Mount as system app</div>
@@ -910,7 +910,7 @@
         <label><input type="radio" name="sysmount-loc" id="sysmount-app" checked><span data-i18n="ui_sysmount_app">Regular system app (/system/app)</span></label>
         <label><input type="radio" name="sysmount-loc" id="sysmount-priv"><span data-i18n="ui_sysmount_priv">Privileged system app (/system/priv-app)</span></label>
       </div>
-      <div class="muted" data-i18n="ui_sysmount_note">This never changes the real /system partition. It adds the app through a VDBackup sub-module that the root manager mounts. A privileged app gets its privapp-permissions allowlist written automatically.</div>
+      <div class="muted" data-i18n="ui_sysmount_note">This never changes the real /system partition. It adds the app through a Magnus Backup sub-module that the root manager mounts. A privileged app gets its privapp-permissions allowlist written automatically.</div>
       <div class="notice">
         <div class="notice-msg" data-i18n="ui_mount_hide_note">A system app you add can reveal root. After mounting, hide it with HMA-OSS so it does not show in app lists, and add its mount path to SUSFS so the mount itself stays hidden.</div>
       </div>

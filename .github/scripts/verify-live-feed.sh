@@ -1,6 +1,6 @@
 #!/bin/sh
 # ======================================================================
-#  VD BACKUP  ::  root backup & restore, no grant prompt
+#  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
 #  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 #
 #  Copyright (C) 2026  VD171
@@ -30,7 +30,7 @@
 #
 # TRAP: <feed-name> is the DIRECTORY NAME under VD-Modules (vd171.github.io/VD-Modules/<feed-name>/), which
 # is the REPO name, NOT the module id. They diverge across the fleet: id=vddropbear feeds VD-dropbear,
-# id=vdinstaller feeds VD-Installer, id=vdbackup feeds VD-Backup; only COPG-VD matches. Pass the feed dir.
+# id=vdinstaller feeds VD-Installer, id=vdbackup feeds MAGNUS-BACKUP; only COPG-VD matches. Pass the feed dir.
 #
 # Usage: verify-live-feed.sh <feed-name> <expected_versionCode>
 # Checks BOTH the GitHub Pages manifest head AND every raw per-variant update feed the repo ships

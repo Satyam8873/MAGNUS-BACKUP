@@ -1,6 +1,6 @@
 #!/bin/sh
 # ======================================================================
-#  VD BACKUP  ::  root backup & restore, no grant prompt
+#  MAGNUS BACKUP  ::  root backup & restore, no grant prompt
 #  Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 #
 #  Copyright (C) 2026  VD171
@@ -37,11 +37,11 @@ VER="${1:-$VER}"
 : "${NOTES:=}"
 [ -n "$VER" ] || { echo "package-variants: need a version name (\$VER or \$1)" >&2; exit 2; }
 WS="${GITHUB_WORKSPACE:-$(pwd)}"
-base="https://github.com/VD171/VD-Backup/releases/download/${VER}"
-RAW="https://raw.githubusercontent.com/VD171/VD-Backup/main/module"
+base="https://github.com/Satyam8873/MAGNUS-BACKUP/releases/download/${VER}"
+RAW="https://raw.githubusercontent.com/Satyam8873/MAGNUS-BACKUP/main/module"
 
 # update.json -> the universal-full asset (superset; every ABI + every binary).
-url="${base}/VD-Backup-${VER}-universal-full.zip"
+url="${base}/MAGNUS-BACKUP-${VER}-universal-full.zip"
 sed -i "s#\"zipUrl\": \".*\"#\"zipUrl\": \"${url}\"#" module/update.json
 
 # On-demand cloud addons: one per-ABI archive (rclone + restic + lib closure) the
@@ -86,14 +86,14 @@ seed_baseline() {
 cp -a module _m_unifull
 seed_baseline _m_unifull
 sh .github/scripts/gen-sha256.sh _m_unifull
-( cd _m_unifull && zip -r9 "../VD-Backup-${VER}-universal-full.zip" . -x 'bin/*/.gitkeep' )
+( cd _m_unifull && zip -r9 "../MAGNUS-BACKUP-${VER}-universal-full.zip" . -x 'bin/*/.gitkeep' )
 # 2. universal-lite: all ABIs, without the two largest binaries (rclone, restic)
 cp -a module _m_unilite
 rm -f _m_unilite/bin/*/rclone _m_unilite/bin/*/restic
 set_updatejson _m_unilite update-universal-lite.json
 seed_baseline _m_unilite
 sh .github/scripts/gen-sha256.sh _m_unilite
-( cd _m_unilite && zip -r9 "../VD-Backup-${VER}-universal-lite.zip" . -x 'bin/*/.gitkeep' )
+( cd _m_unilite && zip -r9 "../MAGNUS-BACKUP-${VER}-universal-lite.zip" . -x 'bin/*/.gitkeep' )
 # 3-6. per-ABI full: one ABI dir only, every binary for that architecture
 for abi in arm64-v8a armeabi-v7a x86 x86_64; do
   cp -a module "_m_$abi"
@@ -101,15 +101,15 @@ for abi in arm64-v8a armeabi-v7a x86 x86_64; do
   set_updatejson "_m_$abi" "update-$abi.json"
   seed_baseline "_m_$abi"
   sh .github/scripts/gen-sha256.sh "_m_$abi"
-  ( cd "_m_$abi" && zip -r9 "../VD-Backup-${VER}-$abi-full.zip" . -x 'bin/*/.gitkeep' )
+  ( cd "_m_$abi" && zip -r9 "../MAGNUS-BACKUP-${VER}-$abi-full.zip" . -x 'bin/*/.gitkeep' )
 done
 
 # Orphan .sha256 guard on the FINAL zips (a dropped target would abort the flash).
 command -v unzip >/dev/null 2>&1 || sudo apt-get install -y unzip
-sh .github/scripts/zip-orphan-check.sh VD-Backup-${VER}-*.zip
+sh .github/scripts/zip-orphan-check.sh MAGNUS-BACKUP-${VER}-*.zip
 
 # Fill update.json size/sha256/notes from the universal-full zip.
-zip="VD-Backup-${VER}-universal-full.zip"
+zip="MAGNUS-BACKUP-${VER}-universal-full.zip"
 sz=$(stat -c%s "$zip"); shx=$(sha256sum "$zip" | cut -d' ' -f1)
 tmp=$(mktemp)
 jq --argjson size "$sz" --arg sha "$shx" --arg notes "$NOTES" \
@@ -119,7 +119,7 @@ mv "$tmp" module/update.json
 # Per-variant update manifests: each zip's module.prop points to its own manifest,
 # so the root manager keeps the installed variant on update.
 gen() {
-  zip="VD-Backup-${VER}-$1.zip"
+  zip="MAGNUS-BACKUP-${VER}-$1.zip"
   sz=$(stat -c%s "$zip"); shx=$(sha256sum "$zip" | cut -d' ' -f1)
   jq --arg url "${base}/${zip}" --argjson size "$sz" --arg sha "$shx" \
      '.zipUrl=$url | .size=$size | .sha256=$sha' module/update.json > "module/$2"
@@ -132,7 +132,7 @@ gen x86_64-full      update-x86_64.json
 
 # MMRL serves the universal-lite directly (no 50MB cap); cloud binaries fetched on
 # demand via the signed VDLU feed. The in-app update.json stays on the full zip.
-zip="VD-Backup-${VER}-universal-lite.zip"
+zip="MAGNUS-BACKUP-${VER}-universal-lite.zip"
 sz=$(stat -c%s "$zip"); shx=$(sha256sum "$zip" | cut -d' ' -f1)
 jq --arg url "${base}/${zip}" --argjson size "$sz" --arg sha "$shx" \
    '.zipUrl=$url | .size=$size | .sha256=$sha' module/update.json > module/update-mmrl.json

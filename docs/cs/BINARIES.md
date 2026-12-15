@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,7 +29,7 @@
 
 # Přibalené binární soubory: původ a audit
 
-Soukromí a bezpečnost nejsou ve VDBackup volitelné. Nástroj pro zálohování běží jako root nad
+Soukromí a bezpečnost nejsou ve Magnus Backup volitelné. Nástroj pro zálohování běží jako root nad
 vašimi nejosobnějšími daty, takže musíte být schopni přesně vidět, co je uvnitř něj. Tato
 stránka dokumentuje každý předkompilovaný binární soubor a knihovnu, které modul nese, odkud každý pochází,
 a jak ověřit, že nebylo nic neprůhledného podstrčeno.

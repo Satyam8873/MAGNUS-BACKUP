@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,7 +29,7 @@
 
 # Architecture
 
-VDBackup est un module WebUI root. Il comporte trois couches : la **WebUI** (ce que vous voyez),
+Magnus Backup est un module WebUI root. Il comporte trois couches : la **WebUI** (ce que vous voyez),
 le **backend shell** (ce qui fait le travail, en tant que root) et les **binaires embarqués**
 (les archiveurs et les transports). Tout s'exécute déjà-root, donc il n'y a pas de
 prompt de permission ni d'application compagnon pour les fonctions centrales.
@@ -107,11 +107,11 @@ sont pas couvertes. À partir de la première version publique, la promesse ci-d
   déplacée vers un autre appareil y reste listable). Le répertoire garde son nom `<package>/<timestamp>`, donc
   le package est la seule chose que le chemin révèle encore, et tout le reste est scellé.
 - **Restauration compatible en avant.** La restauration ne rejette jamais une sauvegarde parce qu'elle est ancienne, et un
-  VDBackup plus ancien ignore silencieusement les types d'élément qu'il ne connaît pas plutôt que d'échouer. Un VDBackup plus récent
+  Magnus Backup plus ancien ignore silencieusement les types d'élément qu'il ne connaît pas plutôt que d'échouer. Un Magnus Backup plus récent
   restaure donc n'importe quelle sauvegarde plus ancienne, et les archives au format standard restent
   restaurables à la main de toute façon.
 
-En bref : tout ce que VDBackup a jamais écrit, tout VDBackup futur (et un PC ordinaire)
+En bref : tout ce que Magnus Backup a jamais écrit, tout Magnus Backup futur (et un PC ordinaire)
 peut encore le restaurer. Changer le format d'une manière qui casse une sauvegarde antérieure n'est pas
 autorisé, les nouvelles capacités sont ajoutées derrière `format_version` et de nouveaux champs additifs.
 

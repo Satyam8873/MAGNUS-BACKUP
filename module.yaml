@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/KernelSU-Modules/tools/main/schemas/module.schema.json
 schemaVersion: 1
 id: vdbackup
-name: VD Backup
+name: Magnus Backup
 summary: Full app and data backup and restore as root, driven from a KernelSU/APatch/Magisk WebUI with no grant prompt.
 description: README.md
 icon: module/webroot/icon.png
 license: AGPL-3.0-or-later
-homepage: https://github.com/VD171/VD-Backup
+homepage: https://github.com/Satyam8873/MAGNUS-BACKUP
 support: https://xdaforums.com/t/4807267
 tags:
   - kernelsu

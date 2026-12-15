@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -29,7 +29,7 @@
 
 # Paketlenmiş ikili dosyalar: köken ve denetim
 
-Gizlilik ve güvenlik VDBackup'ta isteğe bağlı değildir. Bir yedekleme aracı en kişisel
+Gizlilik ve güvenlik Magnus Backup'ta isteğe bağlı değildir. Bir yedekleme aracı en kişisel
 verilerinizin üzerinde root olarak çalışır, bu yüzden içinde tam olarak neyin sevk
 edildiğini görebilmeniz gerekir. Bu sayfa, modülün taşıdığı her önceden derlenmiş ikili
 dosyayı ve kütüphaneyi, her birinin nereden geldiğini ve içine opak hiçbir şeyin

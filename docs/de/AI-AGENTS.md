@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# VDBackup von einem KI-Agenten aus steuern
+# Magnus Backup von einem KI-Agenten aus steuern
 
-VDBackup ist so gebaut, dass ein KI-Assistent oder -Agent **jeden** Inhalt und
+Magnus Backup ist so gebaut, dass ein KI-Assistent oder -Agent **jeden** Inhalt und
 jede Aktion des Moduls kopflos verwalten kann, genauso wie ein Mensch es über die
 WebUI tut. Die WebUI ist nur ein Client einer kleinen JSON-API, dein Agent ist ein
 weiterer. Nutze die API, scrape nicht die WebUI.
@@ -374,7 +374,7 @@ standardmäßig aus, nur auf eine direkte, bewusste Nutzeranfrage hin.
 
 `path-backup` / `path-restore` sichern und stellen **jeden absoluten Pfad** wieder her, einen Ordner
 oder eine einzelne Datei, auf dem geteilten Speicher oder unter `/data`, außerhalb des
-App-bezogenen Modells. Das Archiv wird als `tar.zst` plus eine `manifest.json` in VDBackups eigenem
+App-bezogenen Modells. Das Archiv wird als `tar.zst` plus eine `manifest.json` in Magnus Backups eigenem
 Format geschrieben (SHA-256-versiegelt, mit einem RECOVERY-Kit, wenn verschlüsselt) unter `.paths/`
 im Backup-Verzeichnis.
 

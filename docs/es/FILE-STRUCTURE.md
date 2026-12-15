@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -32,7 +32,7 @@
 Un mapa comentado del repositorio, para que sepas por dónde empezar.
 
 ```
-VD-Backup/
+MAGNUS-BACKUP/
 ├── module/                         # the flashable module (this IS the zip root)
 │   ├── module.prop                 # id, name, version (v1.0, v1.01...), versionCode, author
 │   ├── customize.sh                # install: guards, seed config, set permissions
@@ -65,7 +65,7 @@ VD-Backup/
 ├── tools/screenshots/              # dev harness: renders the WebUI -> docs/screenshots (not shipped)
 └── .github/
     ├── workflows/ci.yml            # build/sanity on every push & PR
-    ├── workflows/VD-Backup.yml     # manual release (workflow_dispatch)
+    ├── workflows/MAGNUS-BACKUP.yml     # manual release (workflow_dispatch)
     ├── workflows/refresh-release-notes.yml  # re-publish a release's notes (bot, no rebuild)
     ├── scripts/version.sh          # version bump (v1.0 -> v1.01 ...) + update.json
     ├── scripts/build_bin.sh        # build the per-ABI static binaries
@@ -85,7 +85,7 @@ VD-Backup/
 ```
 docs/                               # all public documentation
 ├── USER-GUIDE.md                   # end-user guide
-├── ARCHITECTURE.md                 # how VDBackup works internally
+├── ARCHITECTURE.md                 # how Magnus Backup works internally
 ├── FILE-STRUCTURE.md               # this file
 ├── BINARIES.md                     # bundled binaries: origin, version, sha256
 ├── AI-AGENTS.md                    # notes for AI agents working on the repo

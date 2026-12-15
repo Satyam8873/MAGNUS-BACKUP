@@ -1,6 +1,6 @@
 <!--
   ======================================================================
-   VD BACKUP  ::  root backup & restore, no grant prompt
+   MAGNUS BACKUP  ::  root backup & restore, no grant prompt
    Full app/data backup & restore as root: KernelSU/APatch/Magisk WebUI.
 
    Copyright (C) 2026  VD171
@@ -27,9 +27,9 @@
 
 ---
 
-# 通过 AI 智能体驱动 VDBackup
+# 通过 AI 智能体驱动 Magnus Backup
 
-VDBackup 的设计让 AI 助手或智能体能够以无界面的方式管理模块的**每一项**内容和操作，方式与人
+Magnus Backup 的设计让 AI 助手或智能体能够以无界面的方式管理模块的**每一项**内容和操作，方式与人
 通过 WebUI 操作完全一致。WebUI 只是一个小型 JSON API 的其中一个客户端；你的智能体是另一个
 客户端。请使用该 API，不要抓取 WebUI。
 
@@ -331,7 +331,7 @@ config 字段 `network_policy` 控制云端传输可使用哪种连接：`any`�
 ### 独立路径备份
 
 `path-backup` / `path-restore` 在按应用模型之外，备份和恢复共享存储上或 `/data` 下的**任意绝对路径**
-- 一个文件夹或单个文件。归档以 VDBackup 自有格式写为 `tar.zst` 加一个 `manifest.json`（经 SHA-256
+- 一个文件夹或单个文件。归档以 Magnus Backup 自有格式写为 `tar.zst` 加一个 `manifest.json`（经 SHA-256
 密封，加密时附带 RECOVERY 套件），存于 backups 目录下的 `.paths/` 中。
 
 ```json
