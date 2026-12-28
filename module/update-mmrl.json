@@ -1,9 +1,9 @@
 {
-  "version": "v1.26.2",
-  "versionCode": 102602,
-  "zipUrl": "https://github.com/Satyam8873/MAGNUS-BACKUP/releases/download/v1.26.2/MAGNUS-BACKUP-v1.26.2-universal-lite.zip",
+  "version": "v1.26.3",
+  "versionCode": 102603,
+  "zipUrl": "https://github.com/Satyam8873/MAGNUS-BACKUP/releases/download/v1.26.3/MAGNUS-BACKUP-v1.26.3-universal-lite.zip",
   "changelog": "https://raw.githubusercontent.com/Satyam8873/MAGNUS-BACKUP/main/CHANGELOG.md",
   "notes": "Binary refresh: the bundled, pre-compiled upstream tools (rclone, restic, tar, ...) were updated to their latest versions. No app or feature changes from the previous release; per-binary source and SHA-256 are in bin/<abi>/PROVENANCE.json (see docs/BINARIES.md).",
-  "size": 66426890,
-  "sha256": "65ff33062ebdec010ee0bf5156b5886bb612d339000da7483cba9bf510fdd378"
+  "size": 66566425,
+  "sha256": "8c1d82a5eef749246d4cdd8fbca678953aefc95d6162ddff564ad30e4e39e6bb"
 }

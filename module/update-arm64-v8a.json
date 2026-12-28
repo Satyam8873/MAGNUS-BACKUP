@@ -1,9 +1,9 @@
 {
-  "version": "v1.26.2",
-  "versionCode": 102602,
-  "zipUrl": "https://github.com/Satyam8873/MAGNUS-BACKUP/releases/download/v1.26.2/MAGNUS-BACKUP-v1.26.2-arm64-v8a-full.zip",
+  "version": "v1.26.3",
+  "versionCode": 102603,
+  "zipUrl": "https://github.com/Satyam8873/MAGNUS-BACKUP/releases/download/v1.26.3/MAGNUS-BACKUP-v1.26.3-arm64-v8a-full.zip",
   "changelog": "https://raw.githubusercontent.com/Satyam8873/MAGNUS-BACKUP/main/CHANGELOG.md",
   "notes": "Binary refresh: the bundled, pre-compiled upstream tools (rclone, restic, tar, ...) were updated to their latest versions. No app or feature changes from the previous release; per-binary source and SHA-256 are in bin/<abi>/PROVENANCE.json (see docs/BINARIES.md).",
-  "size": 60728595,
-  "sha256": "bd5b540905ab3bbcc59e4fcadc200de319f4edaf33a63804ea4f53a64e0df029"
+  "size": 60764958,
+  "sha256": "8b9b2fa3001d93a9094908ff9e3f1b9499ae6800af1cda41777d1237e75993d6"
 }
